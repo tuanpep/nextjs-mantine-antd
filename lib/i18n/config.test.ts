@@ -33,7 +33,7 @@ describe("locale configuration", () => {
 
   it("formats Vietnamese home strings", () => {
     const t = createTranslator({ locale: "vi", messages: vi });
-    expect(t("Home.title")).toBe("Chào mừng");
+    expect(t("Showcase.title")).toBe("Trang mẫu");
     expect(t("App.name")).toBe("Ứng dụng");
   });
 });

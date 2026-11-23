@@ -3,12 +3,117 @@
     "name": "Ứng dụng",
     "language": "Ngôn ngữ",
     "languageError": "Không thể đổi ngôn ngữ. Vui lòng thử lại.",
-    "lightTheme": "Chuyển sang giao diện sáng",
-    "darkTheme": "Chuyển sang giao diện tối",
     "skipToContent": "Chuyển đến nội dung chính"
   },
-  "Home": {
-    "title": "Chào mừng",
-    "body": "Mẫu Next.js với Mantine và theme GitLab Pajamas. Thêm route mỏng trong app/ và màn hình trong modules/."
+  "Showcase": {
+    "title": "Trang mẫu",
+    "navigation": "Điều hướng trang mẫu",
+    "openNavigation": "Mở điều hướng",
+    "closeNavigation": "Đóng điều hướng",
+    "components": "Xem mẫu thành phần",
+    "demoNote": "Các trang này dùng dữ liệu mẫu. Thay đổi sẽ không được lưu.",
+    "openExample": "Mở: {title}",
+    "examples": {
+      "forms": "Cập nhật cài đặt đã lưu của Website refresh.",
+      "dashboard": "Xem doanh thu, đơn hàng và nguồn truy cập.",
+      "list": "Tìm dự án theo tên, mã, người phụ trách hoặc trạng thái.",
+      "conversation": "Hỏi về kế hoạch ra mắt Website refresh."
+    },
+    "forms": {
+      "title": "Cài đặt dự án",
+      "projectDetails": "Thông tin dự án",
+      "name": "Tên dự án",
+      "namePlaceholder": "Nhập tên dự án",
+      "nameRequired": "Nhập tên dự án",
+      "email": "Email liên hệ",
+      "emailPlaceholder": "ten@example.com",
+      "emailInvalid": "Nhập địa chỉ email hợp lệ",
+      "description": "Mô tả",
+      "descriptionPlaceholder": "Mô tả dự án",
+      "preferences": "Tùy chọn",
+      "visibility": "Quyền xem",
+      "visibilityPlaceholder": "Chọn quyền xem",
+      "visibilityRequired": "Chọn quyền xem",
+      "visibilityTeam": "Nhóm",
+      "visibilityPrivate": "Riêng tư",
+      "clearVisibility": "Xóa quyền xem",
+      "updates": "Nhận cập nhật qua email",
+      "enabled": "Bật",
+      "disabled": "Tắt",
+      "previewUpdated": "Đã cập nhật bản xem trước. Không có dữ liệu nào được gửi đi.",
+      "reset": "Đặt lại",
+      "submit": "Cập nhật bản xem trước"
+    },
+    "dashboard": {
+      "title": "Phân tích bán hàng",
+      "period": "Khoảng thời gian",
+      "sevenDays": "7 ngày",
+      "thirtyDays": "30 ngày",
+      "revenue": "Doanh thu",
+      "orders": "Đơn hàng",
+      "customers": "Khách hàng",
+      "conversion": "Tỷ lệ chuyển đổi",
+      "activity": "Hoạt động đặt hàng",
+      "activityDay": "Ngày {number, number}",
+      "activityInterval": "Khoảng {number, number}",
+      "activityValue": "{value, number} đơn hàng",
+      "channels": "Nguồn truy cập",
+      "recent": "Đơn hàng gần đây",
+      "order": "Đơn hàng",
+      "customer": "Khách hàng",
+      "amount": "Số tiền",
+      "source": "Nguồn",
+      "direct": "Trực tiếp",
+      "organic": "Tìm kiếm tự nhiên",
+      "referral": "Liên kết giới thiệu",
+      "other": "Khác"
+    },
+    "list": {
+      "title": "Danh sách dự án",
+      "search": "Tìm kiếm",
+      "searchPlaceholder": "Tìm theo tên, mã dự án hoặc người phụ trách",
+      "status": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái",
+      "statuses": {
+        "active": "Đang thực hiện",
+        "planned": "Đã lên kế hoạch",
+        "completed": "Đã hoàn thành"
+      },
+      "noResults": "Không tìm thấy dự án.",
+      "clearFilters": "Xóa bộ lọc",
+      "tableLabel": "Dự án",
+      "id": "Mã",
+      "project": "Dự án",
+      "owner": "Người phụ trách",
+      "updated": "Cập nhật",
+      "resultCount": "{count, number} dự án",
+      "previous": "Trang trước",
+      "pageCount": "Trang {page} trên {total}",
+      "next": "Trang sau"
+    },
+    "conversation": {
+      "title": "Trò chuyện với AI",
+      "reset": "Cuộc trò chuyện mới",
+      "transcript": "Cuộc trò chuyện",
+      "assistant": "Trợ lý mẫu",
+      "you": "Bạn",
+      "welcome": "Tôi có thể giúp gì cho bạn?",
+      "intro": "Tôi có thể giúp bạn rà soát kế hoạch ra mắt một trang web mẫu. Bạn muốn xem phần nào?",
+      "suggestions": "Câu hỏi gợi ý",
+      "message": "Tin nhắn của bạn",
+      "send": "Gửi tin nhắn",
+      "scripted": "Câu trả lời được soạn sẵn. Không kết nối với dịch vụ AI.",
+      "prompts": {
+        "summary": "Tóm tắt dự án",
+        "risks": "Có những rủi ro nào?",
+        "checklist": "Lập danh sách việc cần làm"
+      },
+      "replies": {
+        "summary": "Trang web đã sẵn sàng để rà soát lần cuối. Các trang và thanh điều hướng mới đã hoàn tất; vẫn cần kiểm tra khả năng tiếp cận và duyệt nội dung.",
+        "risks": "Hai việc có thể làm chậm ngày ra mắt: nội dung chưa được duyệt và các đường dẫn chuyển hướng chưa được kiểm tra. Hãy phân công người phụ trách từng việc trước khi chốt ngày ra mắt.",
+        "checklist": "1. Duyệt nội dung cuối cùng.\n2. Kiểm tra điều hướng, biểu mẫu và đường dẫn chuyển hướng.\n3. Xác nhận phương án khôi phục.\n4. Kiểm tra trang web sau khi ra mắt.",
+        "fallback": "Bản mẫu chỉ có câu trả lời soạn sẵn cho các câu hỏi gợi ý. Hãy chọn một câu hỏi để xem phản hồi mẫu."
+      }
+    }
   }
 }

@@ -3,12 +3,117 @@
     "name": "App",
     "language": "Language",
     "languageError": "Could not change language. Please try again.",
-    "lightTheme": "Switch to light theme",
-    "darkTheme": "Switch to dark theme",
     "skipToContent": "Skip to content"
   },
-  "Home": {
-    "title": "Welcome",
-    "body": "Next.js starter with Mantine and GitLab Pajamas theming. Add thin routes under app/ and screens under modules/."
+  "Showcase": {
+    "title": "Showcase",
+    "navigation": "Showcase navigation",
+    "openNavigation": "Open navigation",
+    "closeNavigation": "Close navigation",
+    "components": "Component preview",
+    "demoNote": "These examples use sample data. Changes are not saved.",
+    "openExample": "Open {title}",
+    "examples": {
+      "forms": "Update the saved Website refresh settings.",
+      "dashboard": "Review store revenue, orders, and traffic.",
+      "list": "Find a client project by name, ID, owner, or status.",
+      "conversation": "Ask about the Website refresh launch."
+    },
+    "forms": {
+      "title": "Project settings",
+      "projectDetails": "Project details",
+      "name": "Project name",
+      "namePlaceholder": "Enter a project name",
+      "nameRequired": "Enter a project name",
+      "email": "Contact email",
+      "emailPlaceholder": "name@example.com",
+      "emailInvalid": "Enter a valid email address",
+      "description": "Description",
+      "descriptionPlaceholder": "Describe the project",
+      "preferences": "Preferences",
+      "visibility": "Visibility",
+      "visibilityPlaceholder": "Select visibility",
+      "visibilityRequired": "Select visibility",
+      "visibilityTeam": "Team",
+      "visibilityPrivate": "Private",
+      "clearVisibility": "Clear visibility",
+      "updates": "Receive email updates",
+      "enabled": "On",
+      "disabled": "Off",
+      "previewUpdated": "Preview updated. Nothing was sent.",
+      "reset": "Reset",
+      "submit": "Update preview"
+    },
+    "dashboard": {
+      "title": "Commerce analytics",
+      "period": "Time period",
+      "sevenDays": "7 days",
+      "thirtyDays": "30 days",
+      "revenue": "Revenue",
+      "orders": "Orders",
+      "customers": "Customers",
+      "conversion": "Conversion rate",
+      "activity": "Order activity",
+      "activityDay": "Day {number, number}",
+      "activityInterval": "Period {number, number}",
+      "activityValue": "{value, plural, one {# order} other {# orders}}",
+      "channels": "Traffic sources",
+      "recent": "Recent orders",
+      "order": "Order",
+      "customer": "Customer",
+      "amount": "Amount",
+      "source": "Source",
+      "direct": "Direct",
+      "organic": "Organic search",
+      "referral": "Referral",
+      "other": "Other"
+    },
+    "list": {
+      "title": "Project queue",
+      "search": "Search",
+      "searchPlaceholder": "Search by project, ID, or owner",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "statuses": {
+        "active": "Active",
+        "planned": "Planned",
+        "completed": "Completed"
+      },
+      "noResults": "No projects found.",
+      "clearFilters": "Clear filters",
+      "tableLabel": "Projects",
+      "id": "ID",
+      "project": "Project",
+      "owner": "Owner",
+      "updated": "Updated",
+      "resultCount": "{count, plural, one {# project} other {# projects}}",
+      "previous": "Previous",
+      "pageCount": "Page {page} of {total}",
+      "next": "Next"
+    },
+    "conversation": {
+      "title": "AI conversation",
+      "reset": "New chat",
+      "transcript": "Conversation",
+      "assistant": "Demo assistant",
+      "you": "You",
+      "welcome": "How can I help?",
+      "intro": "I can help you review a sample website launch. What would you like to look at?",
+      "suggestions": "Suggested prompts",
+      "message": "Your message",
+      "send": "Send message",
+      "scripted": "Replies are scripted. No AI service is connected.",
+      "prompts": {
+        "summary": "Summarize the project",
+        "risks": "What are the risks?",
+        "checklist": "Draft a launch checklist"
+      },
+      "replies": {
+        "summary": "The website refresh is ready for final review. The new pages and navigation are in place; accessibility testing and content approval are still open.",
+        "risks": "Two items could delay launch: outstanding content approval and untested redirects. Assign an owner to each before setting a launch date.",
+        "checklist": "1. Approve the final content.\n2. Test navigation, forms, and redirects.\n3. Confirm the rollback plan.\n4. Check the live site after launch.",
+        "fallback": "This demo has scripted replies for the suggested prompts. Pick one to see an example response."
+      }
+    }
   }
 }

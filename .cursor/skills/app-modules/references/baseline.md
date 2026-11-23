@@ -12,27 +12,27 @@
 
 ## Absent until needed
 
-| Path | When |
-| ---- | ---- |
-| `app/(workspace)/` | Signed-in shell |
-| `modules/account/` | Auth, `apiFetch` |
-| `modules/portal/` | `usePortal()` records |
-| `modules/projects/` | Catalog, breadcrumbs |
-| `modules/<record>/` | Record routes |
-| `proxy.ts` | Redirects/headers last resort |
+| Path                | When                          |
+| ------------------- | ----------------------------- |
+| `app/(workspace)/`  | Signed-in shell               |
+| `modules/account/`  | Auth, `apiFetch`              |
+| `modules/portal/`   | `usePortal()` records         |
+| `modules/projects/` | Catalog, breadcrumbs          |
+| `modules/<record>/` | Record routes                 |
+| `proxy.ts`          | Redirects/headers last resort |
 
 Normative rules: [placement](placement.md) even if folder missing.
 
 ## Write path
 
-| Stage | Record writes |
-| ----- | ------------- |
-| Starter | `lib/i18n/actions.ts` only |
+| Stage              | Record writes                                       |
+| ------------------ | --------------------------------------------------- |
+| Starter            | `lib/i18n/actions.ts` only                          |
 | Workspace + portal | Portal methods; `actions.ts` when persisting to API |
 
 ## Scaffold order (workspace)
 
-`(workspace)` layout → `account`? → `projects`? → `portal`? → first record + routes → `en`/`vi` namespaces. Shell: [gitlab-pajamas](../../gitlab-pajamas/SKILL.md).
+`(workspace)` layout → `account`? → `projects`? → `portal`? → first record + routes → `en`/`vi` namespaces. Theme: `lib/theme/`.
 
 ## Maintain
 

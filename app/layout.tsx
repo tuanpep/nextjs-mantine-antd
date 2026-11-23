@@ -1,5 +1,5 @@
-import "@mantine/core/styles.css";
-import "@/pajamas.module.css";
+import "@mantine/core/styles.layer.css";
+import "@/antd.css";
 
 import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
 import type { Metadata } from "next";
@@ -7,7 +7,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { Suspense, type ReactNode } from "react";
 
-import { fontClassName } from "@/lib/fonts";
 import { AppProviders } from "./providers";
 
 export const metadata: Metadata = {
@@ -28,12 +27,16 @@ async function LocalizedDocument({ children }: { children: ReactNode }) {
   const messages = await getMessages();
 
   return (
-    <html lang={locale} {...mantineHtmlProps} className={fontClassName}>
+    <html lang={locale} {...mantineHtmlProps}>
       <head>
-        <ColorSchemeScript defaultColorScheme="light" />
+        <ColorSchemeScript forceColorScheme="light" />
       </head>
       <body>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider
+          locale={locale}
+          messages={messages}
+          timeZone="UTC"
+        >
           <AppProviders>{children}</AppProviders>
         </NextIntlClientProvider>
       </body>

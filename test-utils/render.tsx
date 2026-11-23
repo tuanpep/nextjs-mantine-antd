@@ -17,7 +17,7 @@ export function render(ui: ReactNode) {
       <MantineProvider
         theme={theme}
         cssVariablesResolver={cssVariablesResolver}
-        defaultColorScheme="light"
+        forceColorScheme="light"
       >
         <QueryClientProvider client={queryClient}>
           {children}

@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("persists locale in cookie after reload", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("combobox", { name: "Ngôn ngữ" }).selectOption("en");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.reload();
   await expect(page.getByRole("combobox", { name: "Language" })).toHaveValue(
     "en",

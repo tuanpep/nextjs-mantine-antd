@@ -6,7 +6,7 @@ import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
 
 import { getQueryClient } from "@/lib/query/get-query-client";
-import { cssVariablesResolver, theme } from "@/theme";
+import { ANTD_COLOR_PRIMARY, cssVariablesResolver, theme } from "@/theme";
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const queryClient = getQueryClient();
@@ -15,10 +15,10 @@ export function AppProviders({ children }: { children: ReactNode }) {
     <MantineProvider
       theme={theme}
       cssVariablesResolver={cssVariablesResolver}
-      defaultColorScheme="light"
+      forceColorScheme="light"
     >
       <NextTopLoader
-        color="var(--gl-loader-color)"
+        color={ANTD_COLOR_PRIMARY}
         height={2}
         shadow={false}
         showSpinner={false}

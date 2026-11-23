@@ -6,28 +6,31 @@ import messages from "@/messages/en.json";
 import vi from "@/messages/vi.json";
 import { render } from "@/test-utils/render";
 
-import { LandingPage } from "./landing-page";
+import { ShowcaseIndex } from "./showcase-layout";
 
 afterEach(cleanup);
 
-test("renders localized welcome copy", () => {
+test("renders the showcase index and example links in English", () => {
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <LandingPage />
+      <ShowcaseIndex />
     </NextIntlClientProvider>,
   );
   expect(
-    screen.getByRole("heading", { name: messages.Home.title }),
+    screen.getByRole("heading", { level: 1, name: messages.Showcase.title }),
   ).toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: "Open Project settings" }),
+  ).toHaveAttribute("href", "/showcase/forms");
 });
 
 test("renders Vietnamese copy", () => {
   render(
     <NextIntlClientProvider locale="vi" messages={vi}>
-      <LandingPage />
+      <ShowcaseIndex />
     </NextIntlClientProvider>,
   );
   expect(
-    screen.getByRole("heading", { name: vi.Home.title }),
+    screen.getByRole("heading", { level: 1, name: vi.Showcase.title }),
   ).toBeInTheDocument();
 });

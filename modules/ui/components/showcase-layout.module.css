@@ -1,0 +1,10 @@
+.example {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.example:hover {
+  border-color: var(--mantine-color-blue-filled);
+}
