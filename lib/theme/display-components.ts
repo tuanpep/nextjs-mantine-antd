@@ -21,6 +21,7 @@ export const displayComponents = {
     defaultProps: {
       withBorder: true,
       radius: "lg",
+      shadow: "xs",
       padding: antdScalars.paddingLG,
     },
   }),

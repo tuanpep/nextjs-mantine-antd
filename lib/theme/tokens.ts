@@ -1,6 +1,7 @@
 import { createTheme } from "@mantine/core";
 
 import { ANTD_PRIMARY_SHADE, antdPalettes, antdScalars } from "./antd-tokens";
+import { antdVariantColorResolver } from "./variant-colors";
 
 /** Ant Design UI font stack. Weights in product chrome stay 400 and 600. */
 const adminFontStack = `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif`;
@@ -19,6 +20,8 @@ export const themeTokens = createTheme({
   autoContrast: true,
   focusRing: "auto",
   cursorType: "pointer",
+  respectReducedMotion: true,
+  variantColorResolver: antdVariantColorResolver,
   fontFamily: adminFontStack,
   fontFamilyMonospace:
     '"SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace',
@@ -26,15 +29,17 @@ export const themeTokens = createTheme({
     xs: `${antdScalars.fontSizeSM}px`,
     sm: `${antdScalars.fontSize}px`,
     md: `${antdScalars.fontSizeLG}px`,
-    lg: "1.125rem",
-    xl: "1.25rem",
+    lg: `${antdScalars.fontSizeXL}px`,
+    xl: `${antdScalars.fontSizeHeading3}px`,
   },
   lineHeights: {
-    xs: "1.5",
+    xs: String((antdScalars.fontSizeSM + 8) / antdScalars.fontSizeSM),
     sm: String(antdScalars.lineHeight),
-    md: "1.5",
-    lg: "1.55",
-    xl: "1.6",
+    md: String((antdScalars.fontSizeLG + 8) / antdScalars.fontSizeLG),
+    lg: String((antdScalars.fontSizeXL + 8) / antdScalars.fontSizeXL),
+    xl: String(
+      (antdScalars.fontSizeHeading3 + 8) / antdScalars.fontSizeHeading3,
+    ),
   },
   radius: {
     xs: `${borderRadiusXS}px`,
@@ -56,19 +61,29 @@ export const themeTokens = createTheme({
     },
   },
   colors: {
-    cyan: [...antdPalettes.cyan],
     blue: [...antdPalettes.blue],
-    green: [...antdPalettes.green],
-    red: [...antdPalettes.red],
-    orange: [...antdPalettes.orange],
+    cyan: [...antdPalettes.cyan],
+    grape: [...antdPalettes.grape],
     gray: [...antdPalettes.gray],
+    green: [...antdPalettes.green],
+    indigo: [...antdPalettes.indigo],
+    lime: [...antdPalettes.lime],
+    orange: [...antdPalettes.orange],
+    pink: [...antdPalettes.pink],
+    red: [...antdPalettes.red],
+    teal: [...antdPalettes.teal],
+    violet: [...antdPalettes.violet],
+    yellow: [...antdPalettes.yellow],
   },
   shadows: {
     xs: antdScalars.boxShadowTertiary,
     sm: antdScalars.boxShadowTertiary,
     md: antdScalars.boxShadowSecondary,
     lg: antdScalars.boxShadowSecondary,
-    xl: antdScalars.boxShadowSecondary,
+    xl: antdScalars.boxShadowCard,
+  },
+  other: {
+    antd: antdScalars,
   },
   spacing: {
     xs: `${antdScalars.paddingXS}px`,

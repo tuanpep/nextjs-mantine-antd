@@ -4,15 +4,6 @@ body {
 }
 
 .mantine-Button-root {
-  --button-height-xs: var(--antd-control-height-sm);
-  --button-height-sm: var(--antd-control-height);
-  --button-height-md: var(--antd-control-height-lg);
-  --button-height-lg: 48px;
-  --button-height-xl: 56px;
-  --button-padding-x-xs: var(--antd-button-padding-sm);
-  --button-padding-x-sm: var(--antd-button-padding);
-  --button-padding-x-md: var(--antd-button-padding);
-
   font-weight: 400;
   transition:
     background-color var(--antd-motion-duration-mid) var(--antd-motion-ease),
@@ -45,22 +36,6 @@ body {
   }
 }
 
-.mantine-Input-wrapper {
-  --input-height-xs: var(--antd-control-height-sm);
-  --input-height-sm: var(--antd-control-height);
-  --input-height-md: var(--antd-control-height-lg);
-  --input-height-lg: 48px;
-  --input-height-xl: 56px;
-}
-
-.mantine-ActionIcon-root {
-  --ai-size-input-xs: var(--antd-control-height-sm);
-  --ai-size-input-sm: var(--antd-control-height);
-  --ai-size-input-md: var(--antd-control-height-lg);
-  --ai-size-input-lg: 48px;
-  --ai-size-input-xl: 56px;
-}
-
 :is(.mantine-Modal-close, .mantine-Drawer-close) {
   --cb-size-md: var(--antd-control-height);
   --cb-icon-size: var(--mantine-font-size-md);
@@ -86,19 +61,6 @@ body {
   flex: 0 0 auto;
   width: auto;
   max-width: 100%;
-}
-
-.mantine-Input-wrapper[data-variant="default"]:not(
-    [data-error],
-    [data-success]
-  ) {
-  --input-bd: var(--antd-color-border);
-  --input-bd-focus: var(--antd-input-focus-border);
-  --input-padding: var(--antd-input-padding);
-
-  &[data-size="xs"] {
-    --input-padding: var(--antd-input-padding-sm);
-  }
 }
 
 .mantine-Input-input[data-variant="default"]:not(

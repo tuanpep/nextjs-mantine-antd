@@ -38,6 +38,8 @@ import {
   ANTD_PRIMARY_SHADE,
   antdComponentTokens,
   antdScalars,
+  isAntdPaletteName,
+  paletteActiveColor,
 } from "./antd-tokens";
 import { displayComponents } from "./display-components";
 import {
@@ -54,10 +56,24 @@ const OVERLAY_Z_INDEX = {
   modal: 1300,
   menu: dropdownZIndex,
   popover: dropdownZIndex,
-  stackedModal: 1400,
-  tooltip: 1500,
-  notification: 1600,
+  stackedModal: 1500,
+  tooltip: 1600,
+  notification: 1700,
 } as const;
+
+/** Sizes above Ant's 40px large control, kept for Mantine's lg and xl. */
+const extendedControlSize = {
+  lg: "48px",
+  xl: "56px",
+} as const;
+
+const controlSizeVariables = (prefix: string) => ({
+  [`--${prefix}-xs`]: `${antdScalars.controlHeightSM}px`,
+  [`--${prefix}-sm`]: `${antdScalars.controlHeight}px`,
+  [`--${prefix}-md`]: `${antdScalars.controlHeightLG}px`,
+  [`--${prefix}-lg`]: extendedControlSize.lg,
+  [`--${prefix}-xl`]: extendedControlSize.xl,
+});
 
 /** Ant elevated panels use `borderRadiusLG` (theme `lg`). */
 const elevatedRadius = "lg" as const;
@@ -93,6 +109,27 @@ export const themeComponents = createTheme({
     }),
     Input: Input.extend({
       defaultProps: inputDefaults,
+      styles: (_theme, props) => {
+        const variant = props.variant ?? "default";
+        const quiet = variant === "default" && !props.error && !props.success;
+        return {
+          wrapper: {
+            ...controlSizeVariables("input-height"),
+            ...(quiet
+              ? {
+                  "--input-bd": antdScalars.colorBorder,
+                  "--input-bd-focus":
+                    antdComponentTokens.Input.activeBorderColor,
+                  "--input-padding": `${
+                    props.size === "xs"
+                      ? antdComponentTokens.Input.paddingInlineSM
+                      : antdComponentTokens.Input.paddingInline
+                  }px`,
+                }
+              : {}),
+          },
+        };
+      },
     }),
     InputBase: InputBase.extend({ defaultProps: inputDefaults }),
     Button: Button.extend({
@@ -100,27 +137,34 @@ export const themeComponents = createTheme({
         size: defaultControlSize,
         variant: "default",
       },
-      vars: (_theme, { variant, color }) => ({
+      vars: (_theme, { variant }) => ({
         root: {
+          ...controlSizeVariables("button-height"),
+          "--button-padding-x-xs": `${buttonTokens.paddingInlineSM}px`,
+          "--button-padding-x-sm": `${buttonTokens.paddingInline}px`,
+          "--button-padding-x-md": `${buttonTokens.paddingInline}px`,
           "--button-hover":
-            variant === "default"
-              ? antdScalars.colorBgContainer
-              : variant === "filled" && !color
-                ? buttonTokens.defaultHoverColor
-                : undefined,
+            variant === "default" ? antdScalars.colorBgContainer : undefined,
           "--button-hover-color":
             variant === "default" ? buttonTokens.defaultHoverColor : undefined,
         },
       }),
-      styles: (_theme, { variant, color }) =>
-        variant === "filled" && !color
-          ? {
-              root: {
-                "--antd-button-active-bg": buttonTokens.defaultActiveColor,
-                "--antd-button-elevation": buttonTokens.primaryShadow,
-              },
-            }
-          : {},
+      styles: (theme, { variant, color }) => {
+        if (variant !== "filled") {
+          return {};
+        }
+        const name = typeof color === "string" ? color : theme.primaryColor;
+        return {
+          root: {
+            ...(isAntdPaletteName(name)
+              ? { "--antd-button-active-bg": paletteActiveColor(name) }
+              : {}),
+            ...(color
+              ? {}
+              : { "--antd-button-elevation": buttonTokens.primaryShadow }),
+          },
+        };
+      },
     }),
     SegmentedControl: SegmentedControl.extend({
       defaultProps: {
@@ -145,6 +189,9 @@ export const themeComponents = createTheme({
         size: "sm",
         variant: "subtle",
       },
+      vars: () => ({
+        root: controlSizeVariables("ai-size-input"),
+      }),
     }),
     CloseButton: CloseButton.extend({
       defaultProps: { radius: "sm" },
@@ -232,6 +279,7 @@ export const themeComponents = createTheme({
     Paper: Paper.extend({
       defaultProps: {
         radius: elevatedRadius,
+        shadow: "xs",
         withBorder: true,
       },
       styles: {
@@ -245,6 +293,11 @@ export const themeComponents = createTheme({
       defaultProps: {
         size: "md",
       },
+      vars: () => ({
+        root: {
+          "--pagination-control-fz": `${antdScalars.fontSize}px`,
+        },
+      }),
     }),
     Modal: Modal.extend({
       defaultProps: {
@@ -400,6 +453,9 @@ export const themeComponents = createTheme({
         navbar: {
           backgroundColor: antdScalars.colorBgContainer,
           borderRight: `1px solid ${antdScalars.colorBorderSecondary}`,
+        },
+        main: {
+          backgroundColor: antdScalars.colorBgContainer,
         },
       },
     }),
