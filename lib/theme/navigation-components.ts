@@ -47,7 +47,6 @@ export const navigationComponents = {
         color: antdScalars.colorTextTertiary,
         marginInline: antdScalars.marginXS,
       },
-      breadcrumb: { color: antdScalars.colorTextSecondary },
     },
   }),
   NavLink: NavLink.extend({
@@ -74,8 +73,7 @@ export const navigationComponents = {
   Stepper: Stepper.extend({
     defaultProps: { size: "sm", iconSize: antdScalars.controlHeight },
     styles: {
-      stepLabel: { fontWeight: 600 },
-      stepDescription: { color: antdScalars.colorTextSecondary },
+      stepDescription: { color: antdScalars.colorTextDescription },
     },
   }),
   Tree: Tree.extend({

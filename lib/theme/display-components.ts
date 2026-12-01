@@ -21,7 +21,6 @@ export const displayComponents = {
     defaultProps: {
       withBorder: true,
       radius: "lg",
-      shadow: "xs",
       padding: antdScalars.paddingLG,
     },
   }),
@@ -31,7 +30,7 @@ export const displayComponents = {
       root: {
         padding: `${antdScalars.paddingXS}px ${antdScalars.paddingSM}px`,
       },
-      label: { fontSize: antdScalars.fontSize, fontWeight: 600 },
+      label: { fontSize: antdScalars.fontSize },
       message: {
         fontSize: antdScalars.fontSize,
         lineHeight: antdScalars.lineHeight,
@@ -42,7 +41,7 @@ export const displayComponents = {
     defaultProps: { radius: "lg", withBorder: false },
     styles: {
       root: { boxShadow: antdScalars.boxShadowSecondary },
-      title: { fontSize: antdScalars.fontSizeLG, fontWeight: 600 },
+      title: { fontSize: antdScalars.fontSizeLG },
       description: {
         fontSize: antdScalars.fontSize,
         lineHeight: antdScalars.lineHeight,
@@ -62,11 +61,10 @@ export const displayComponents = {
   }),
   DataList: DataList.extend({
     styles: {
-      itemLabel: { color: antdScalars.colorTextSecondary },
+      itemLabel: { color: antdScalars.colorTextDescription },
     },
   }),
   Timeline: Timeline.extend({
     defaultProps: { bulletSize: 10, lineWidth: 2 },
-    styles: { itemTitle: { fontWeight: 600 } },
   }),
 };

@@ -52,9 +52,9 @@ export const formComponents = {
       },
     },
   }),
-  Slider: Slider.extend({ defaultProps: { size: 4, thumbSize: 12 } }),
-  RangeSlider: RangeSlider.extend({ defaultProps: { size: 4, thumbSize: 12 } }),
-  Rating: Rating.extend({ defaultProps: { color: antdScalars.colorWarning } }),
+  Slider: Slider.extend({ defaultProps: { size: 4, thumbSize: 10 } }),
+  RangeSlider: RangeSlider.extend({ defaultProps: { size: 4, thumbSize: 10 } }),
+  Rating: Rating.extend({ defaultProps: { color: "yellow" } }),
   ColorPicker: ColorPicker.extend(controlSize),
   Fieldset: Fieldset.extend({
     styles: { root: { borderColor: antdScalars.colorBorder } },

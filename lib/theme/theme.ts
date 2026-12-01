@@ -21,6 +21,7 @@ export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
       "--antd-motion-ease": "cubic-bezier(0.645, 0.045, 0.355, 1)",
       "--antd-color-border": antd.colorBorder,
       "--antd-color-border-secondary": antd.colorBorderSecondary,
+      "--antd-color-bg-text-hover": antd.colorFillSecondary,
       "--antd-icon-color": antd.colorTextTertiary,
       "--antd-icon-hover-bg": antd.colorFillSecondary,
       "--antd-primary-active": Button.defaultActiveColor,

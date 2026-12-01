@@ -279,7 +279,6 @@ export const themeComponents = createTheme({
     Paper: Paper.extend({
       defaultProps: {
         radius: elevatedRadius,
-        shadow: "xs",
         withBorder: true,
       },
       styles: {
@@ -318,7 +317,9 @@ export const themeComponents = createTheme({
         },
         header: {
           backgroundColor: modalTokens.contentBg,
-          paddingBlock: modalTokens.paddingBlock,
+          minHeight: "auto",
+          paddingTop: modalTokens.paddingBlock,
+          paddingBottom: modalTokens.headerMarginBottom,
           paddingInline: modalTokens.paddingInline,
         },
         title: {
@@ -344,6 +345,8 @@ export const themeComponents = createTheme({
         header: {
           backgroundColor: antdScalars.colorBgContainer,
           borderBottom: `1px solid ${antdScalars.colorBorderSecondary}`,
+          minHeight: "auto",
+          paddingBlock: antdScalars.padding,
         },
         title: {
           fontSize: modalTokens.titleFontSize,
@@ -389,13 +392,13 @@ export const themeComponents = createTheme({
       defaultProps: {
         zIndex: OVERLAY_Z_INDEX.popover,
         ...elevatedDropdownProps,
-        radius: "sm",
+        radius: elevatedRadius,
       },
       styles: {
         dropdown: {
           ...elevatedDropdownPanelStyles.dropdown,
           padding: antdScalars.paddingSM,
-          borderRadius: antdScalars.borderRadiusSM,
+          borderRadius: antdScalars.borderRadiusLG,
         },
       },
     }),
@@ -403,7 +406,7 @@ export const themeComponents = createTheme({
       defaultProps: {
         zIndex: OVERLAY_Z_INDEX.popover,
         ...elevatedDropdownProps,
-        radius: "sm",
+        radius: elevatedRadius,
       },
     }),
     Dialog: Dialog.extend({
@@ -433,16 +436,21 @@ export const themeComponents = createTheme({
     Tooltip: Tooltip.extend({
       defaultProps: {
         zIndex: OVERLAY_Z_INDEX.tooltip,
-        openDelay: 500,
-        closeDelay: 200,
+        openDelay: 100,
+        closeDelay: 100,
         offset: 4,
-        radius: "sm",
+        radius: "md",
         withArrow: true,
         color: antdScalars.colorBgSpotlight,
         transitionProps: elevatedDropdownProps.transitionProps,
         events: { hover: true, focus: true, touch: false },
       },
-      styles: tooltipPanelStyles,
+      styles: {
+        tooltip: {
+          ...tooltipPanelStyles.tooltip,
+          maxWidth: 250,
+        },
+      },
     }),
     AppShell: AppShell.extend({
       styles: {

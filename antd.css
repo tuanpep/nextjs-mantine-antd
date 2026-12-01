@@ -37,10 +37,17 @@ body {
 }
 
 :is(.mantine-Modal-close, .mantine-Drawer-close) {
-  --cb-size-md: var(--antd-control-height);
   --cb-icon-size: var(--mantine-font-size-md);
 
   color: var(--antd-icon-color);
+}
+
+.mantine-Modal-close {
+  --cb-size-md: var(--antd-control-height);
+}
+
+.mantine-Drawer-close {
+  --cb-size-md: calc(var(--mantine-font-size-md) + var(--mantine-spacing-xs));
 }
 
 @media (hover: hover) {
@@ -106,17 +113,31 @@ body {
 
 .mantine-Pagination-control:not(:disabled, [data-disabled]) {
   border-color: transparent;
-  background-color: transparent;
+  background-color: var(--mantine-color-default);
 
   &[data-active] {
     border-color: var(--pagination-active-bg);
     background-color: var(--mantine-color-default);
     color: var(--pagination-active-bg);
+    font-weight: 600;
+  }
+
+  &[data-active]:hover {
+    border-color: var(--antd-button-hover);
+    color: var(--antd-button-hover);
   }
 
   &:hover:not([data-active]) {
-    background-color: var(--antd-control-item-bg-hover);
+    background-color: var(--antd-color-bg-text-hover);
   }
+}
+
+.mantine-Breadcrumbs-breadcrumb {
+  color: var(--mantine-color-dimmed);
+}
+
+.mantine-Breadcrumbs-breadcrumb:last-child {
+  color: var(--mantine-color-text);
 }
 
 @media (hover: hover) {

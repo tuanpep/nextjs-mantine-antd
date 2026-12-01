@@ -93,6 +93,22 @@ test("styles line tabs and table headers like Ant", () => {
 
   expect(tableStyles?.th?.fontWeight).toBe(600);
   expect(tableStyles?.th?.fontSize).toBe(`${antdScalars.fontSize}px`);
+
+  const tableDefaults = theme.components?.Table?.defaultProps as
+    { highlightOnHoverColor?: string } | undefined;
+
+  expect(tableDefaults?.highlightOnHoverColor).toBe(
+    antdScalars.colorFillAlterSolid,
+  );
+
+  const resolved = mergeMantineTheme(DEFAULT_THEME, theme);
+  const variables = cssVariablesResolver(resolved);
+
+  expect(variables.variables["--antd-tab-gap"]).toBe("32px");
+  expect(variables.variables["--antd-tab-color"]).toBe(antdScalars.colorText);
+  expect(variables.variables["--antd-tab-hover-color"]).toBe(
+    antdPalettes.blue[4],
+  );
 });
 
 test("resolves light text, borders, and 32px controls", () => {

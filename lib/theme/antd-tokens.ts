@@ -43,6 +43,11 @@ export const antdScalars = {
   colorFillSecondary: "rgba(0, 0, 0, 0.06)",
   /** Table header and collapse header (`colorFillAlter`). */
   colorFillAlter: "rgba(0, 0, 0, 0.02)",
+  /**
+   * `colorFillAlter` composited on `colorBgContainer`.
+   * Ant table header and row hover use this solid (`colorFillAlterSolid`).
+   */
+  colorFillAlterSolid: "#fafafa",
   colorBgMask: "rgba(0, 0, 0, 0.45)",
   /** Tooltip surface (`colorBgSpotlight`). */
   colorBgSpotlight: "rgba(0, 0, 0, 0.85)",
@@ -337,16 +342,17 @@ export const antdComponentTokens = {
     optionHeight: antdScalars.controlHeight,
   },
   Tabs: {
-    itemColor: antdScalars.colorTextSecondary,
-    itemHoverColor: antdScalars.colorPrimary,
+    itemColor: antdScalars.colorText,
+    itemHoverColor: antdPalettes.blue[4],
     itemSelectedColor: antdScalars.colorPrimary,
-    horizontalItemGutter: antdScalars.margin,
+    /** Ant fixes this at 32. It is not `margin`. */
+    horizontalItemGutter: 32,
     horizontalItemPadding: `${antdScalars.paddingSM}px 0`,
   },
   Table: {
-    headerBg: antdScalars.colorFillAlter,
+    headerBg: antdScalars.colorFillAlterSolid,
     headerColor: antdScalars.colorText,
-    rowHoverBg: antdScalars.colorFillSecondary,
+    rowHoverBg: antdScalars.colorFillAlterSolid,
     borderColor: antdScalars.colorBorderSecondary,
   },
   Segmented: {
@@ -358,7 +364,10 @@ export const antdComponentTokens = {
   Modal: {
     contentBg: antdScalars.colorBgElevated,
     titleFontSize: antdScalars.fontSizeLG,
+    /** Ant `paddingMD`, the block half of `contentPadding`. */
     paddingBlock: 20,
     paddingInline: antdScalars.paddingLG,
+    /** Ant `headerMarginBottom` (`marginXS`). */
+    headerMarginBottom: antdScalars.marginXS,
   },
 } as const;
