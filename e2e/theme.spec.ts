@@ -128,10 +128,7 @@ test("preview applies shared feedback and navigation styling", async ({
   await expect(toggle).toBeChecked();
 
   const accordion = page.getByRole("button", { name: "Project details" });
-  await expect(accordion).toHaveCSS(
-    "background-color",
-    "rgba(0, 0, 0, 0.02)",
-  );
+  await expect(accordion).toHaveCSS("background-color", "rgba(0, 0, 0, 0.02)");
   await accordion.press("Enter");
   await expect(accordion).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByText("Visible to all team members.")).toBeVisible();
