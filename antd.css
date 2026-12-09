@@ -4,28 +4,26 @@ body {
 }
 
 .mantine-Button-root {
-  font-weight: 400;
+  font-weight: var(--antd-button-font-weight);
   transition:
     background-color var(--antd-motion-duration-mid) var(--antd-motion-ease),
     border-color var(--antd-motion-duration-mid) var(--antd-motion-ease),
     color var(--antd-motion-duration-mid) var(--antd-motion-ease);
 
   &[data-variant="default"]:not([data-loading], [data-disabled], :disabled) {
-    box-shadow: var(--antd-button-shadow);
-
     &:hover {
-      border-color: var(--antd-button-hover);
+      border-color: var(--antd-button-hover-border);
+      color: var(--antd-button-hover-color);
     }
 
     &:active {
-      border-color: var(--antd-primary-active);
-      color: var(--antd-primary-active);
+      border-color: var(--antd-button-active-border);
+      color: var(--antd-button-active-color);
+      background-color: var(--antd-button-active-bg-default);
     }
   }
 
   &[data-variant="filled"]:not([data-loading], [data-disabled], :disabled) {
-    box-shadow: var(--antd-button-elevation, none);
-
     &:active {
       background-color: var(--antd-button-active-bg, var(--button-hover));
     }
@@ -95,19 +93,19 @@ body {
   [data-error],
   [data-indeterminate]
 ) {
-  border-color: var(--antd-color-border);
+  border-color: var(--antd-stroke-accessible);
 
   &:hover {
-    border-color: var(--antd-input-hover-border);
+    border-color: var(--mantine-color-text);
   }
 }
 
 .mantine-Badge-root {
-  --badge-height-sm: 22px;
+  --badge-height-sm: 20px;
   --badge-fz-sm: var(--mantine-font-size-xs);
-  --badge-padding-x-sm: 7px;
+  --badge-padding-x-sm: 6px;
 
-  font-weight: 400;
+  font-weight: 600;
   text-transform: none;
 }
 
@@ -123,8 +121,7 @@ body {
   }
 
   &[data-active]:hover {
-    border-color: var(--antd-button-hover);
-    color: var(--antd-button-hover);
+    background-color: var(--antd-button-hover-bg);
   }
 
   &:hover:not([data-active]) {
@@ -213,7 +210,11 @@ body {
 }
 
 .mantine-Tabs-tab[data-variant="default"][data-active] {
+  border-color: transparent;
+  box-shadow: inset 0 calc(-1 * var(--antd-tab-ink-height)) 0 0
+    var(--antd-tab-ink);
   color: var(--antd-tab-selected-color);
+  font-weight: 600;
 }
 
 @media (hover: hover) {
@@ -222,7 +223,36 @@ body {
       [data-disabled]
     ) {
     border-color: transparent;
+    box-shadow: inset 0 calc(-1 * var(--antd-tab-ink-height)) 0 0
+      var(--antd-tab-ink-hover);
     color: var(--antd-tab-hover-color);
+  }
+}
+
+/* Selected nav item: neutral fill plus a brand bar on the leading edge. */
+.mantine-NavLink-root {
+  position: relative;
+
+  &[data-active]::before {
+    position: absolute;
+    inset-block: 8px;
+    inset-inline-start: 0;
+    width: var(--antd-nav-indicator-width);
+    border-radius: var(--antd-nav-indicator-width);
+    background-color: var(--antd-nav-indicator);
+    content: "";
+  }
+}
+
+@media (hover: hover) {
+  .mantine-NavLink-root:hover:not([data-active], [data-disabled]) {
+    background-color: var(--antd-nav-hover-bg);
+  }
+
+  /* Cards that are links lift slightly on hover. */
+  a.mantine-Card-root:hover {
+    border-color: var(--antd-card-hover-border);
+    box-shadow: var(--antd-card-hover-shadow);
   }
 }
 

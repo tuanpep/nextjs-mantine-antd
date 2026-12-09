@@ -51,14 +51,15 @@ Similarly named components can differ: Mantine `Collapse` is an expand/collapse 
 
 1. For a single use, prefer component props, variants and the [Mantine Styles API](https://mantine.dev/styles/styles-api/) (`classNames` / `styles`). Preserve focus, disabled and error states.
 2. For shared design values, use `lib/theme/antd-tokens.ts` and the theme exports in `theme.ts`. Layout primitives and typography such as Title can inherit shared tokens without a bespoke component skin.
-3. For reusable component defaults and styles, use the existing theme registry in `lib/theme/components.ts` and its form, display and navigation component files. `antd.css` supplies shared CSS and interaction-state overrides on top of Mantine CSS. Check inheritance before adding an override to a primitive such as CloseButton; it may affect multiple owners.
+3. For reusable component defaults and styles, use the existing theme registry in `lib/theme/components.ts` and its form, display, navigation and overlay component files. `antd.css` supplies shared CSS and interaction-state overrides on top of Mantine CSS. Check inheritance before adding an override to a primitive such as CloseButton; it may affect multiple owners.
 4. For a missing visual treatment, such as an icon-only control or Burger, compare the intended state and context before adding a shared override. ThemeIcon is an icon container, not automatically an Ant component equivalent. Test all affected sizes and states rather than assuming visual equivalence.
 
 When translating a design from [Ant's theme docs](https://ant.design/docs/react/customize-theme/), use `ConfigProvider.theme.token` and `theme.components` as references for shared and component-specific values, respectively. Apply those values through Mantine's theme rather than copying Ant configuration. Ant's semantic `classNames` and `styles` slots are not interchangeable with Mantine's Styles API slots; check the component's own docs before targeting one.
 
-### Showcase coverage
+### Console coverage
 
 - **Component-level customization:** ActionIcon, Accordion, Alert, Anchor, AppShell, Avatar, Badge, Burger, Button, Card, Checkbox, CloseButton (including Drawer and Modal), Divider, Drawer, Modal, NativeSelect, NavLink, Paper, Progress, Radio, SegmentedControl, Select, Switch, Table, Tabs, Text, Textarea, TextInput, ThemeIcon, Tooltip.
+- **Used with shared tokens in console screens:** ActionBar, Avatar.Group, Breadcrumbs, Checkbox.Card, Chip, CopyButton, DataList, EmptyState, FileInput, Highlight, Kbd, Menu, Pagination, PasswordInput, Radio.Card, RingProgress, Slider, Spoiler, Stepper, TagsInput, Timeline.
 - **Shared tokens and composition only:** Box, Container, Flex, Grid, Group, ScrollArea, SimpleGrid, Stack, Title. These retain Mantine layout, scrolling and heading behavior; overriding them just to copy another library's defaults could change responsive layouts.
 
-Use `/components` to inspect the shared styles. Bare Button uses the outlined default; use `variant="filled"` for a primary action. Do not introduce an `antd` runtime import solely to reproduce its appearance.
+The console pages exercise the shared styles. Bare Button uses the outlined default; use `variant="filled"` for a primary action. Do not introduce an `antd` runtime import solely to reproduce its appearance.

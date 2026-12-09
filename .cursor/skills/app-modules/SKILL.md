@@ -20,7 +20,7 @@ paths:
   - "lib/theme/**"
   - "antd.css"
   - "next.config.ts"
-  - "proxy.ts"
+  - "proxy.ts" # add when needed; not on disk
 ---
 
 # App modules (placement & boundaries)
@@ -82,7 +82,7 @@ Read [baseline](references/baseline.md) and [placement](references/placement.md)
 
 ## Commands
 
-`npm run dev` (4202) · `npm run check` · `npm run test:e2e`
+`bun run dev` · `bun run check` · `bun run test:e2e`
 
 ## Stack
 

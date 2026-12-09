@@ -3,11 +3,13 @@
 Foundation: **Next.js 16**, **Mantine** themed from **Ant Design** tokens (`lib/theme/`, `antd.css`), **TanStack Query**, **next-intl** (Vietnamese default, English). **App / modules** layout and placement: `.cursor/skills/app-modules/SKILL.md` (Cursor skill `@app-modules`).
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
-http://localhost:4202
+http://localhost:3000
+
+`bun run build` requires Next.js 16.5.1 or later (security floor).
 
 ## i18n
 
@@ -21,16 +23,33 @@ http://localhost:4202
 - `app/providers.tsx` wraps the app in `QueryClientProvider`
 - `lib/query/get-query-client.ts` — server-safe client factory (one browser singleton)
 
+## Errors and security
+
+- `app/not-found.tsx`, `app/error.tsx` and `app/global-error.tsx` render localized fallback pages
+- `next.config.ts` sets security headers on all responses
+
 ## Theming
 
-Mantine renders the UI. The light theme maps [Ant Design design tokens](https://ant.design/docs/react/customize-theme/) to [Mantine's theme and Styles API](https://mantine.dev/styles/styles-api/) without installing `antd`. The snapshot uses Ant Design’s default seeds: blue `#1677ff`, green `#52c41a`, warning `#faad14`, and error `#ff4d4f`. Page background is `#f5f5f5`; cards and elevated surfaces are `#ffffff`. Standard controls are 32px with a 6px radius.
+Mantine renders the UI. The light theme maps [Ant Design design tokens](https://ant.design/docs/react/customize-theme/) to [Mantine's theme and Styles API](https://mantine.dev/styles/styles-api/) without installing `antd`. Token values follow the classic light theme of Databricks’ DuBois design system (`@databricks/design-system`): primary blue `#2272B4` (hover `#0E538B`), neutral text and borders (`#161616`, `#6F6F6F`, `#CBCBCB`, `#EBEBEB`), a system font stack, 13px body text, 32px controls (24px small, 40px large), 32px navigation rows, a 4px radius and a 4px spacing grid (4–24px). Status colors are DuBois green `#277C43`, warning `#DE7921` and danger `#C82D4C`. Default buttons and inputs turn blue on hover, as in DuBois. All of these come from `lib/theme/antd-tokens.ts`.
 
-Open [`/components`](http://localhost:4202/components) to try the shared component styles. Bare `Button` uses the outlined Ant-style default; set `variant="filled"` for a primary action.
+Bare `Button` uses the outlined Ant-style default; set `variant="filled"` for a primary action.
 
-The [home page](http://localhost:4202/) is a showcase for four interactive examples: project settings, commerce analytics, a project work queue, and an AI chat workspace with scripted replies. The examples use sample data and do not persist changes. The shared shell also links to the component preview.
+## Demo console
+
+The app is an AI platform console for one project (“Support Copilot”):
+
+- [Overview](http://localhost:3000/) — get-started checklist, 7-day usage, deployments by traffic, regional quota, recent activity and team
+- [Model catalog](http://localhost:3000/models) — search, provider, task chips and sort (kept in the URL), side-by-side comparison of up to 3 models, model details with benchmarks
+- [Playground](http://localhost:3000/playground) — chat with a running deployment; instructions, parameters, stop sequences, streaming with Stop, prompt starters and “View code” in cURL, Python and JavaScript
+- [Evaluations](http://localhost:3000/evaluations) — paged run list; a 4-step wizard (target, sample or uploaded JSONL/CSV dataset, metrics, review); results with metric scores, pass rate and per-row details
+- [Deployments](http://localhost:3000/deployments) — deploy, filter, bulk delete; each deployment has endpoint, key, metrics, sample code and settings (rate limit, dynamic quota, version upgrade policy)
+- [Settings](http://localhost:3000/settings) — project details, members (invite, roles, remove), connections (API keys keep only their last 4 characters) and resetting the demo data
+
+All data is fictional. Records live in the in-memory portal (`modules/portal/`) and reset on reload; playground replies and evaluation scores are simulated and no request reaches a model.
 
 - `lib/theme/antd-tokens.ts` — palette, shared tokens, and component-specific tokens (Input, Select, Tabs, Table)
-- `lib/theme/components.ts` — theme registry and shared styles for buttons, tables and overlays
+- `lib/theme/components.ts` — theme registry and shared styles for buttons and tables
+- `lib/theme/overlay-components.ts` — modals, drawers, popovers and other overlays
 - `lib/theme/{form,display,navigation}-components.ts` — overrides by component family
 - `theme.ts` — public exports, including `theme` and `cssVariablesResolver`
 - `antd.css` — control sizing and interaction states layered over Mantine CSS
@@ -47,7 +66,7 @@ Components without a direct Ant counterpart keep their Mantine behavior and inhe
 | UI     | `modules/<feature>/components/` or `modules/ui/` |
 | Copy   | `messages/*.json` namespaces                     |
 
-| Script             | Purpose                                    |
-| ------------------ | ------------------------------------------ |
-| `npm run check`    | Format, lint, stylelint, types, unit tests |
-| `npm run test:e2e` | Playwright (i18n smoke)                    |
+| Script             | Purpose                                        |
+| ------------------ | ---------------------------------------------- |
+| `bun run check`    | Format, lint, stylelint, types, unit tests     |
+| `bun run test:e2e` | Playwright on port 3100 (override with `PORT`) |

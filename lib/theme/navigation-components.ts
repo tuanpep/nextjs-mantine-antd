@@ -10,7 +10,9 @@ import {
   Tree,
 } from "@mantine/core";
 
-import { antdScalars } from "./antd-tokens";
+import { antdComponentTokens, antdScalars } from "./antd-tokens";
+
+const { NavLink: navTokens } = antdComponentTokens;
 
 export const navigationComponents = {
   Burger: Burger.extend({
@@ -33,10 +35,10 @@ export const navigationComponents = {
             item: { borderColor: antdScalars.colorBorder },
             control: {
               backgroundColor: antdScalars.colorFillAlter,
-              padding: `${antdScalars.paddingSM}px ${antdScalars.padding}px`,
+              padding: `${antdScalars.paddingXS}px ${antdScalars.paddingSM}px`,
             },
             panel: { backgroundColor: antdScalars.colorBgContainer },
-            content: { padding: antdScalars.padding },
+            content: { padding: antdScalars.paddingSM },
           }
         : {},
   }),
@@ -49,19 +51,25 @@ export const navigationComponents = {
       },
     },
   }),
+  /** Neutral selected fill with a brand indicator bar (see `antd.css`). */
   NavLink: NavLink.extend({
     defaultProps: { variant: "subtle" },
     styles: (_theme, { active }) => ({
       root: {
-        minHeight: antdScalars.controlHeightLG,
-        borderRadius: antdScalars.borderRadiusLG,
-        backgroundColor: active ? antdScalars.controlItemBgActive : undefined,
-        color: active ? antdScalars.colorPrimary : antdScalars.colorText,
+        minHeight: navTokens.height,
+        borderRadius: antdScalars.borderRadius,
+        backgroundColor: active ? navTokens.selectedBg : undefined,
+        color: active ? navTokens.selectedColor : antdScalars.colorText,
       },
       label: {
         fontSize: antdScalars.fontSize,
-        fontWeight: 400,
-        color: active ? antdScalars.colorPrimary : undefined,
+        fontWeight: active ? 600 : 400,
+        color: active ? navTokens.selectedColor : undefined,
+      },
+      section: {
+        color: active
+          ? navTokens.indicatorColor
+          : antdScalars.colorTextSecondary,
       },
     }),
   }),

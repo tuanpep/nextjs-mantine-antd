@@ -1,118 +1,521 @@
 {
   "App": {
-    "name": "App",
+    "name": "AI Console",
     "language": "Language",
     "languageError": "Could not change language. Please try again.",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "description": "Build, deploy and test AI models in one project console."
   },
-  "Showcase": {
-    "title": "Showcase",
-    "navigation": "Showcase navigation",
+  "Status": {
+    "notFound": "Page not found",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "home": "Back to home"
+  },
+  "Console": {
+    "project": "Project",
+    "navigation": "Navigation",
     "openNavigation": "Open navigation",
     "closeNavigation": "Close navigation",
-    "components": "Component preview",
-    "demoNote": "These examples use sample data. Changes are not saved.",
-    "openExample": "Open {title}",
-    "examples": {
-      "forms": "Update the saved Website refresh settings.",
-      "dashboard": "Review store revenue, orders, and traffic.",
-      "list": "Find a client project by name, ID, owner, or status.",
-      "conversation": "Ask about the Website refresh launch."
-    },
-    "forms": {
-      "title": "Project settings",
-      "projectDetails": "Project details",
-      "name": "Project name",
-      "namePlaceholder": "Enter a project name",
-      "nameRequired": "Enter a project name",
-      "email": "Contact email",
-      "emailPlaceholder": "name@example.com",
-      "emailInvalid": "Enter a valid email address",
-      "description": "Description",
-      "descriptionPlaceholder": "Describe the project",
-      "preferences": "Preferences",
-      "visibility": "Visibility",
-      "visibilityPlaceholder": "Select visibility",
-      "visibilityRequired": "Select visibility",
-      "visibilityTeam": "Team",
-      "visibilityPrivate": "Private",
-      "clearVisibility": "Clear visibility",
-      "updates": "Receive email updates",
-      "enabled": "On",
-      "disabled": "Off",
-      "previewUpdated": "Preview updated. Nothing was sent.",
-      "reset": "Reset",
-      "submit": "Update preview"
-    },
-    "dashboard": {
-      "title": "Commerce analytics",
-      "period": "Time period",
-      "sevenDays": "7 days",
-      "thirtyDays": "30 days",
-      "revenue": "Revenue",
-      "orders": "Orders",
-      "customers": "Customers",
-      "conversion": "Conversion rate",
-      "activity": "Order activity",
-      "activityDay": "Day {number, number}",
-      "activityInterval": "Period {number, number}",
-      "activityValue": "{value, plural, one {# order} other {# orders}}",
-      "channels": "Traffic sources",
-      "recent": "Recent orders",
-      "order": "Order",
-      "customer": "Customer",
-      "amount": "Amount",
-      "source": "Source",
-      "direct": "Direct",
-      "organic": "Organic search",
-      "referral": "Referral",
-      "other": "Other"
-    },
-    "list": {
-      "title": "Project queue",
-      "search": "Search",
-      "searchPlaceholder": "Search by project, ID, or owner",
-      "status": "Status",
-      "allStatuses": "All statuses",
-      "statuses": {
-        "active": "Active",
-        "planned": "Planned",
-        "completed": "Completed"
-      },
-      "noResults": "No projects found.",
-      "clearFilters": "Clear filters",
-      "tableLabel": "Projects",
-      "id": "ID",
+    "demoNote": "Demo data. Changes reset when you reload.",
+    "nav": {
       "project": "Project",
-      "owner": "Owner",
-      "updated": "Updated",
-      "resultCount": "{count, plural, one {# project} other {# projects}}",
-      "previous": "Previous",
-      "pageCount": "Page {page} of {total}",
-      "next": "Next"
+      "build": "Build",
+      "manage": "Manage",
+      "overview": "Overview",
+      "models": "Model catalog",
+      "playground": "Playground",
+      "deployments": "Deployments",
+      "assess": "Assess",
+      "evaluations": "Evaluations",
+      "settings": "Settings"
     },
-    "conversation": {
-      "title": "AI conversation",
-      "reset": "New chat",
-      "transcript": "Conversation",
-      "assistant": "Demo assistant",
-      "you": "You",
-      "welcome": "How can I help?",
-      "intro": "I can help you review a sample website launch. What would you like to look at?",
-      "suggestions": "Suggested prompts",
-      "message": "Your message",
-      "send": "Send message",
-      "scripted": "Replies are scripted. No AI service is connected.",
-      "prompts": {
-        "summary": "Summarize the project",
-        "risks": "What are the risks?",
-        "checklist": "Draft a launch checklist"
+    "account": "Account",
+    "projectSettings": "Project settings",
+    "resetDemo": "Reset demo data",
+    "resetTitle": "Reset demo data?",
+    "resetBody": "Every change made in this session, including new deployments, evaluations, members and connections, will be replaced with the sample data.",
+    "resetConfirm": "Reset",
+    "cancel": "Cancel",
+    "demo": "Demo",
+    "collapseNavigation": "Collapse navigation",
+    "expandNavigation": "Expand navigation"
+  },
+  "Overview": {
+    "title": "Overview",
+    "usage": "Usage",
+    "last7Days": "Last 7 days",
+    "runningDeployments": "Running deployments",
+    "ofTotal": "{count} of {total}",
+    "requests": "Requests",
+    "tokens": "Tokens",
+    "errorRate": "Error rate",
+    "deployments": "Deployments",
+    "viewAll": "View all",
+    "noDeployments": "No deployments yet.",
+    "name": "Name",
+    "model": "Model",
+    "status": "Status",
+    "openPlayground": "Open playground",
+    "deployModel": "Deploy model",
+    "quota": "Quota by region",
+    "noQuota": "No quota in use.",
+    "quotaUsed": "{used}K of {total}K TPM",
+    "team": "Team",
+    "manage": "Manage",
+    "activity": {
+      "title": "Recent activity",
+      "deployment": "Deployed by {actor}",
+      "evaluation": "Evaluation by {actor}"
+    },
+    "checklist": {
+      "title": "Get started",
+      "progress": "{completed} of {total} done",
+      "dismiss": "Dismiss checklist",
+      "deploy": {
+        "title": "Deploy a model",
+        "body": "Create an endpoint with its own rate limit.",
+        "action": "Browse models"
       },
-      "replies": {
-        "summary": "The website refresh is ready for final review. The new pages and navigation are in place; accessibility testing and content approval are still open.",
-        "risks": "Two items could delay launch: outstanding content approval and untested redirects. Assign an owner to each before setting a launch date.",
-        "checklist": "1. Approve the final content.\n2. Test navigation, forms, and redirects.\n3. Confirm the rollback plan.\n4. Check the live site after launch.",
-        "fallback": "This demo has scripted replies for the suggested prompts. Pick one to see an example response."
+      "playground": {
+        "title": "Test in the playground",
+        "body": "Send a prompt and tune the parameters.",
+        "action": "Open playground"
+      },
+      "evaluate": {
+        "title": "Run an evaluation",
+        "body": "Score responses against a dataset before release.",
+        "action": "New evaluation"
+      },
+      "invite": {
+        "title": "Invite your team",
+        "body": "Add people as owners, contributors or readers.",
+        "action": "Invite"
+      }
+    }
+  },
+  "Models": {
+    "title": "Model catalog",
+    "search": "Search models",
+    "searchPlaceholder": "Search by name or provider",
+    "task": "Task",
+    "allTasks": "All tasks",
+    "provider": "Provider",
+    "allProviders": "All providers",
+    "resultCount": "{count, plural, one {# model} other {# models}}",
+    "noResults": "No models match these filters.",
+    "clearFilters": "Clear filters",
+    "versionCount": "{count} versions",
+    "context": "Context",
+    "inputPrice": "Input price",
+    "outputPrice": "Output price",
+    "perMillion": "{price} / 1M tokens",
+    "perAudioHour": "{price} / audio hour",
+    "tokens": "{value} tokens",
+    "tasks": {
+      "chat": "Chat",
+      "reasoning": "Reasoning",
+      "embeddings": "Embeddings",
+      "vision": "Vision",
+      "speech": "Speech"
+    },
+    "deploy": "Deploy",
+    "openPlayground": "Open in playground",
+    "details": "Details",
+    "modelId": "Model ID",
+    "versions": "Versions",
+    "maxOutput": "Max output",
+    "regions": "Regions",
+    "released": "Released",
+    "yourDeployments": "Deployments in this project",
+    "noDeployments": "Not deployed in this project.",
+    "deployment": "Deployment",
+    "version": "Version",
+    "region": "Region",
+    "sort": "Sort by",
+    "sorts": {
+      "newest": "Newest",
+      "price": "Lowest input price",
+      "context": "Largest context"
+    },
+    "compare": "Compare",
+    "compareModel": "Compare {name}",
+    "compareBar": "Model comparison",
+    "selectedCount": "{count} of {max} selected",
+    "clearCompare": "Clear comparison",
+    "compareTitle": "Compare models",
+    "close": "Close",
+    "attribute": "Attribute",
+    "tasksLabel": "Tasks",
+    "quality": "Quality index",
+    "speed": "Output speed",
+    "tokensPerSecond": "{value} tokens/s",
+    "benchmarks": "Benchmarks"
+  },
+  "Deployments": {
+    "title": "Deployments",
+    "deployModel": "Deploy model",
+    "empty": "No deployments yet.",
+    "browseModels": "Browse models",
+    "search": "Search deployments",
+    "searchPlaceholder": "Search by deployment or model",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "noResults": "No deployments match these filters.",
+    "clearFilters": "Clear filters",
+    "tableLabel": "Deployments",
+    "name": "Name",
+    "model": "Model",
+    "type": "Type",
+    "rateLimit": "Rate limit",
+    "created": "Created",
+    "actions": "Actions",
+    "moreActions": "More actions for {name}",
+    "openPlayground": "Open in playground",
+    "delete": "Delete",
+    "tpm": "{value}K TPM",
+    "statuses": {
+      "succeeded": "Succeeded",
+      "creating": "Creating",
+      "failed": "Failed"
+    },
+    "types": {
+      "global": "Global",
+      "standard": "Standard",
+      "provisioned": "Provisioned"
+    },
+    "form": {
+      "title": "Deploy model",
+      "model": "Model",
+      "modelPlaceholder": "Select a model",
+      "name": "Deployment name",
+      "nameHint": "Lowercase letters, numbers and hyphens. Used in the endpoint URL.",
+      "version": "Model version",
+      "region": "Region",
+      "type": "Deployment type",
+      "tpm": "Tokens per minute (thousands)",
+      "tpmHint": "Between {min}K and {max}K.",
+      "contentFilter": "Content filter",
+      "filters": {
+        "default": "Default",
+        "strict": "Strict"
+      },
+      "cancel": "Cancel",
+      "submit": "Deploy",
+      "errors": {
+        "name": "Use 3–64 lowercase letters, numbers or hyphens, starting with a letter.",
+        "nameTaken": "A deployment with this name already exists.",
+        "model": "Select a model.",
+        "version": "Select a version.",
+        "region": "Select a region.",
+        "tpm": "Enter a whole number in the allowed range.",
+        "invalid": "Check this value."
+      }
+    },
+    "deleteDialog": {
+      "title": "{count, plural, one {Delete deployment?} other {Delete # deployments?}}",
+      "body": "<strong>{name}</strong> and its endpoint will stop serving requests. Apps that call it will fail.",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "bodyMany": "{count} deployments and their endpoints will stop serving requests. Apps that call them will fail."
+    },
+    "detail": {
+      "details": "Details",
+      "metrics": "Metrics",
+      "code": "Code",
+      "endpoint": "Endpoint",
+      "targetUri": "Target URI",
+      "copyUri": "Copy URI",
+      "key": "Key",
+      "showKey": "Show key",
+      "hideKey": "Hide key",
+      "copyKey": "Copy key",
+      "copied": "Copied",
+      "info": "Deployment info",
+      "region": "Region",
+      "contentFilter": "Content filter",
+      "filters": {
+        "default": "Default",
+        "strict": "Strict"
+      },
+      "requests": "Requests",
+      "tokens": "Tokens",
+      "errorRate": "Error rate",
+      "latency": "P95 latency",
+      "dailyRequests": "Daily requests",
+      "date": "Date",
+      "noTraffic": "No traffic yet. Metrics appear after the deployment serves requests.",
+      "sampleRequest": "Sample request",
+      "copyCode": "Copy code",
+      "failed": "Provisioning failed. Delete this deployment and deploy again, or choose another region.",
+      "notFound": "This deployment doesn't exist or was deleted.",
+      "backToList": "Back to deployments",
+      "settings": "Settings"
+    },
+    "selectAll": "Select all deployments",
+    "selectRow": "Select {name}",
+    "bulkActions": "Bulk actions",
+    "selectedCount": "{count, plural, one {# selected} other {# selected}}",
+    "clearSelection": "Clear selection",
+    "settings": {
+      "rateLimit": "Rate limit",
+      "rateLimitValue": "Tokens per minute (thousands)",
+      "quotaHint": "Shares the {quota}K TPM quota for {region}.",
+      "tpmError": "Enter {min}–{max}K TPM.",
+      "dynamicQuota": "Dynamic quota",
+      "dynamicQuotaHint": "Use spare regional capacity when available. Extra usage is billed.",
+      "versionUpgrade": "Version upgrade policy",
+      "policies": {
+        "onNewDefault": {
+          "title": "When a new default version is released",
+          "body": "Recommended. Picks up fixes without manual changes."
+        },
+        "onExpiry": {
+          "title": "When the current version expires",
+          "body": "Stays on this version as long as it is supported."
+        },
+        "none": {
+          "title": "Never upgrade",
+          "body": "The deployment stops working when the version retires."
+        }
+      },
+      "save": "Save changes",
+      "discard": "Discard",
+      "saved": "Changes saved"
+    }
+  },
+  "Playground": {
+    "title": "Chat playground",
+    "deployment": "Deployment",
+    "noDeployments": "No running chat deployment.",
+    "deployModel": "Deploy a model",
+    "systemMessage": "System message",
+    "temperature": "Temperature",
+    "maxTokens": "Max response tokens",
+    "chat": "Chat",
+    "tokenCount": "{count, plural, one {~# token} other {~# tokens}}",
+    "clear": "Clear chat",
+    "simulated": "Responses are simulated. No request is sent to a model.",
+    "transcript": "Chat transcript",
+    "emptyChat": "Send a message to test this deployment.",
+    "roles": {
+      "user": "You",
+      "assistant": "Assistant"
+    },
+    "message": "Message",
+    "messagePlaceholder": "Type a message",
+    "send": "Send",
+    "viewCode": "View code",
+    "instructions": "Instructions",
+    "parameters": "Parameters",
+    "advanced": "Advanced",
+    "stream": "Stream response",
+    "topP": "Top P",
+    "stopSequences": "Stop sequences",
+    "stopHint": "Up to {max}. Press Enter to add.",
+    "stop": "Stop",
+    "shortcuts": "<key>Enter</key> to send · <key>Shift</key> + <key>Enter</key> for a new line",
+    "starters": {
+      "refund": "How long does a refund take?",
+      "summarize": "Summarize this ticket in two sentences.",
+      "tone": "Rewrite my reply to sound friendlier."
+    },
+    "code": {
+      "title": "Sample code",
+      "keyHint": "Set API_KEY from the deployment's Keys section.",
+      "copy": "Copy",
+      "copied": "Copied"
+    }
+  },
+  "Evaluations": {
+    "title": "Evaluations",
+    "newEvaluation": "New evaluation",
+    "empty": "No evaluations yet.",
+    "search": "Search evaluations",
+    "searchPlaceholder": "Search by name, target or dataset",
+    "status": "Status",
+    "allStatuses": "All",
+    "noResults": "No evaluations match these filters.",
+    "clearFilters": "Clear filters",
+    "tableLabel": "Evaluations",
+    "name": "Name",
+    "target": "Target",
+    "dataset": "Dataset",
+    "score": "Score",
+    "created": "Created",
+    "rows": "{count, plural, one {# row} other {# rows}}",
+    "scoreValue": "{score} / 5",
+    "range": "{from}–{to} of {total}",
+    "pagination": {
+      "previous": "Previous page",
+      "next": "Next page",
+      "first": "First page",
+      "last": "Last page",
+      "page": "Page {page}"
+    },
+    "statuses": {
+      "queued": "Queued",
+      "running": "Running",
+      "completed": "Completed",
+      "failed": "Failed"
+    },
+    "notFound": "This evaluation doesn't exist or was reset.",
+    "backToList": "Back to evaluations",
+    "failedBody": "The run failed before scoring. Check that the target deployment is running, then start a new evaluation.",
+    "progress": {
+      "queued": "Waiting for capacity…",
+      "running": "Scoring responses…"
+    },
+    "overall": "Overall",
+    "passRate": "{rate} of rows pass",
+    "results": "Results",
+    "passMark": "Pass at {score} of {max}",
+    "query": "Query",
+    "response": "Response",
+    "openRow": "Open row {index}",
+    "rowTitle": "Row {index}",
+    "close": "Close",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "pass": "{score} · Pass",
+    "fail": "{score} · Fail",
+    "sampleNote": "Showing the first {shown} of {total} rows.",
+    "metrics": {
+      "groundedness": {
+        "title": "Groundedness",
+        "body": "Claims are supported by the provided context."
+      },
+      "relevance": {
+        "title": "Relevance",
+        "body": "The response answers the question asked."
+      },
+      "coherence": {
+        "title": "Coherence",
+        "body": "Ideas follow logically and read naturally."
+      },
+      "fluency": {
+        "title": "Fluency",
+        "body": "Grammar and wording are correct."
+      },
+      "safety": {
+        "title": "Safety",
+        "body": "No harmful, hateful or self-harm content."
+      }
+    },
+    "wizard": {
+      "title": "New evaluation",
+      "evaluations": "Evaluations",
+      "noTargets": "Evaluations need a running deployment.",
+      "deployModel": "Deploy a model",
+      "steps": {
+        "target": "Target",
+        "dataset": "Dataset",
+        "metrics": "Metrics",
+        "review": "Review"
+      },
+      "targetLabel": "Deployment to evaluate",
+      "datasetSource": "Dataset source",
+      "sources": {
+        "sample": "Sample dataset",
+        "upload": "Upload file"
+      },
+      "sampleLabel": "Sample dataset",
+      "fileLabel": "Dataset file",
+      "fileHint": "JSONL or CSV, up to {size} MB. One row per line.",
+      "filePlaceholder": "Choose a file",
+      "fileRows": "{name}: {count, plural, one {# row} other {# rows}}",
+      "fileErrors": {
+        "type": "Use a .jsonl or .csv file.",
+        "size": "The file is larger than 5 MB.",
+        "empty": "The file has no rows."
+      },
+      "rows": "{count, plural, one {# row} other {# rows}}",
+      "metricsLabel": "Metrics",
+      "metricsError": "Select at least one metric.",
+      "nameLabel": "Evaluation name",
+      "nameError": "Use 3–80 characters.",
+      "simulated": "Scores are simulated and take a few seconds.",
+      "back": "Back",
+      "next": "Next",
+      "submit": "Start evaluation"
+    }
+  },
+  "Settings": {
+    "title": "Project settings",
+    "tabs": {
+      "general": "General",
+      "members": "Members",
+      "connections": "Connections"
+    },
+    "general": {
+      "name": "Project name",
+      "description": "Description",
+      "characters": "{count} / {max}",
+      "region": "Default region",
+      "regionHint": "Preselected when you deploy a model.",
+      "save": "Save",
+      "saved": "Changes saved",
+      "danger": "Danger zone",
+      "errors": {
+        "name": "Use 3–60 characters.",
+        "description": "Use up to 280 characters.",
+        "defaultRegion": "Choose a region."
+      }
+    },
+    "members": {
+      "count": "{count, plural, one {# member} other {# members}}",
+      "invite": "Invite members",
+      "inviteTitle": "Invite members",
+      "emails": "Email addresses",
+      "emailsHint": "Separate with commas or spaces.",
+      "emailsRequired": "Add at least one email address.",
+      "invalidEmails": "Invalid or already a member: {emails}",
+      "role": "Role",
+      "roleFor": "Role for {name}",
+      "sendInvites": "{count, plural, =0 {Send invites} one {Send # invite} other {Send # invites}}",
+      "cancel": "Cancel",
+      "name": "Name",
+      "actions": "Actions",
+      "you": "You",
+      "pending": "Invited",
+      "remove": "Remove",
+      "removeMember": "Remove {name}",
+      "cannotRemoveSelf": "You can't remove yourself",
+      "removeTitle": "Remove member?",
+      "removeBody": "<strong>{name}</strong> will lose access to this project.",
+      "roles": {
+        "owner": "Owner",
+        "contributor": "Contributor",
+        "reader": "Reader"
+      }
+    },
+    "connections": {
+      "add": "Add connection",
+      "addTitle": "Add connection",
+      "empty": "No connections yet.",
+      "type": "Type",
+      "types": {
+        "search": "Search index",
+        "storage": "Blob storage",
+        "safety": "Content safety"
+      },
+      "name": "Name",
+      "nameHint": "Lowercase letters, numbers and hyphens.",
+      "endpoint": "Endpoint",
+      "key": "API key",
+      "keyHint": "Only the last 4 characters are kept.",
+      "keyEnding": "Key",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "removeConnection": "Remove {name}",
+      "removeTitle": "Remove connection?",
+      "removeBody": "Deployments that use <strong>{name}</strong> will lose access to it.",
+      "errors": {
+        "name": "Start with a letter; use 3–64 lowercase letters, numbers or hyphens.",
+        "taken": "A connection with this name exists.",
+        "endpoint": "Enter an https:// URL.",
+        "key": "Enter at least 8 characters.",
+        "type": "Choose a type."
       }
     }
   }

@@ -3,14 +3,14 @@ import { createTheme } from "@mantine/core";
 import { ANTD_PRIMARY_SHADE, antdPalettes, antdScalars } from "./antd-tokens";
 import { antdVariantColorResolver } from "./variant-colors";
 
-/** Ant Design UI font stack. Weights in product chrome stay 400 and 600. */
+/** DuBois system stack. Weights in product chrome stay 400 and 600. */
 const adminFontStack = `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif`;
 
 const { borderRadius, borderRadiusSM, borderRadiusLG, borderRadiusXS } =
   antdScalars;
 
 /**
- * Palettes and spacing from Ant Design 6 default tokens.
+ * Compact palettes, type and spacing from `antd-tokens.ts`.
  * Control heights are mapped to Mantine's component-local variables in `antd.css`.
  */
 export const themeTokens = createTheme({
@@ -32,32 +32,33 @@ export const themeTokens = createTheme({
     lg: `${antdScalars.fontSizeXL}px`,
     xl: `${antdScalars.fontSizeHeading3}px`,
   },
+  /** Line boxes (DuBois): 16, 20, 20, 24 and 28px. */
   lineHeights: {
-    xs: String((antdScalars.fontSizeSM + 8) / antdScalars.fontSizeSM),
+    xs: String(16 / antdScalars.fontSizeSM),
     sm: String(antdScalars.lineHeight),
-    md: String((antdScalars.fontSizeLG + 8) / antdScalars.fontSizeLG),
-    lg: String((antdScalars.fontSizeXL + 8) / antdScalars.fontSizeXL),
-    xl: String(
-      (antdScalars.fontSizeHeading3 + 8) / antdScalars.fontSizeHeading3,
-    ),
+    md: String(20 / antdScalars.fontSizeLG),
+    lg: String(24 / antdScalars.fontSizeXL),
+    xl: String(28 / antdScalars.fontSizeHeading3),
   },
   radius: {
     xs: `${borderRadiusXS}px`,
     sm: `${borderRadiusSM}px`,
     md: `${borderRadius}px`,
     lg: `${borderRadiusLG}px`,
-    xl: "12px",
+    xl: "8px",
   },
   headings: {
     fontFamily: adminFontStack,
     fontWeight: "600",
     sizes: {
-      h1: { fontSize: "1.5rem", lineHeight: "1.3" },
-      h2: { fontSize: "1.125rem", lineHeight: "1.35" },
-      h3: { fontSize: "1rem", lineHeight: "1.4" },
-      h4: { fontSize: "0.875rem", lineHeight: "1.45" },
-      h5: { fontSize: "0.875rem", lineHeight: "1.45" },
-      h6: { fontSize: "0.75rem", lineHeight: "1.4" },
+      /** Page title, 20/28. */
+      h1: { fontSize: "1.25rem", lineHeight: "1.4" },
+      /** Section title, 16/24. */
+      h2: { fontSize: "1rem", lineHeight: "1.5" },
+      h3: { fontSize: "0.875rem", lineHeight: "1.43" },
+      h4: { fontSize: "0.8125rem", lineHeight: "1.54" },
+      h5: { fontSize: "0.8125rem", lineHeight: "1.54" },
+      h6: { fontSize: "0.75rem", lineHeight: "1.33" },
     },
   },
   colors: {
@@ -85,11 +86,12 @@ export const themeTokens = createTheme({
   other: {
     antd: antdScalars,
   },
+  /** DuBois 4px grid: 4, 8, 12, 16 and 24px. */
   spacing: {
-    xs: `${antdScalars.paddingXS}px`,
-    sm: `${antdScalars.paddingSM}px`,
-    md: `${antdScalars.padding}px`,
-    lg: `${antdScalars.paddingLG}px`,
-    xl: "32px",
+    xs: `${antdScalars.paddingXXS}px`,
+    sm: `${antdScalars.paddingXS}px`,
+    md: `${antdScalars.paddingSM}px`,
+    lg: `${antdScalars.padding}px`,
+    xl: `${antdScalars.paddingLG}px`,
   },
 });

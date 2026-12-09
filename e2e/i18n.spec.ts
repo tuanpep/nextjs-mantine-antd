@@ -14,7 +14,8 @@ test("unsupported cookie falls back to Vietnamese", async ({
   page,
   context,
 }) => {
-  const baseURL = test.info().project.use.baseURL ?? "http://localhost:4202";
+  const { baseURL } = test.info().project.use;
+  if (!baseURL) throw new Error("Playwright baseURL is not configured");
   await context.addCookies([{ name: "DX_LOCALE", value: "fr", url: baseURL }]);
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");

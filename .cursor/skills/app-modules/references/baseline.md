@@ -2,13 +2,13 @@
 
 **Update when the repo tree changes.**
 
-**Active stage:** `Starter` — workspace paths and record modules are not on disk yet.
+**Active stage:** `Workspace` — `app/(workspace)/` hosts the AI console; record modules `models` and `deployments`, plus `portal`, `projects` and `playground`.
 
 **Flip to `Workspace`** in the same PR that adds `app/(workspace)/` and at least one of `modules/portal/`, `modules/projects/`, `modules/account/`, or a `modules/<record>/` feature.
 
 ## Present now
 
-`app/` (layout, page, providers, env) · `lib/i18n`, `lib/query`, `lib/fonts` · `modules/ui/components/` · `messages` (`App`, `Home`) · `test-utils/render.tsx` · root `__tests__/` for lib-only units · port **4202** · `cacheComponents` + `partialPrefetching`
+`app/` (layout, providers, env, `(workspace)/` routes) · `lib/i18n`, `lib/query`, `lib/theme` · `modules/{models,deployments,playground,portal,projects,ui}` · `messages` (`App`, `Status`, `Console`, `Overview`, `Models`, `Deployments`, `Playground`) · `test-utils/render.tsx` · colocated `*.test.ts(x)` · `cacheComponents` + `partialPrefetching`
 
 ## Absent until needed
 
@@ -36,4 +36,4 @@ Normative rules: [placement](placement.md) even if folder missing.
 
 ## Maintain
 
-Same PR as new `portal/` or `(workspace)/`: update **Active stage** above. Bump Next: bundled upgrade doc + `npm run check` + e2e. New dependency: must not violate [SKILL.md](../SKILL.md) bans. Which ref to edit: [maintain](maintain.md). Portal/auth contracts: [portal](portal.md), [account](account.md).
+Same PR as new `portal/` or `(workspace)/`: update **Active stage** above. Bump Next: bundled upgrade doc + `bun run check` + e2e. New dependency: must not violate [SKILL.md](../SKILL.md) bans. Which ref to edit: [maintain](maintain.md). Portal/auth contracts: [portal](portal.md), [account](account.md).

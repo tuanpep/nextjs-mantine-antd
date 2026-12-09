@@ -4,11 +4,10 @@
 
 ## Dependency
 
-Add **`mantine-form-zod-resolver`** when the first validated feature form ships (`npm run check` after install). Do not import `zod4Resolver` until that package is in `package.json`.
+Mantine 9 ships `schemaResolver` (Standard Schema), so Zod 4 schemas plug in without an extra package. Example: [deployment-form.tsx](../../../modules/deployments/components/deployment-form.tsx).
 
 ```tsx
-import { useForm } from "@mantine/form";
-import { zod4Resolver } from "mantine-form-zod-resolver";
+import { schemaResolver, useForm } from "@mantine/form";
 import { z } from "zod/v4";
 
 import { bugReportSchema } from "../lib/schema";

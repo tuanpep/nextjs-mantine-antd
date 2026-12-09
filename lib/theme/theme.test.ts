@@ -11,7 +11,7 @@ import {
 } from "./antd-tokens";
 import { cssVariablesResolver, theme } from "./theme";
 
-test("uses Ant Design default tokens", () => {
+test("uses compact AI-console tokens", () => {
   const resolved = mergeMantineTheme(DEFAULT_THEME, theme);
 
   expect(resolved.primaryColor).toBe("blue");
@@ -21,11 +21,11 @@ test("uses Ant Design default tokens", () => {
   expect(resolved.fontFamily).toContain("-apple-system");
   expect(resolved.fontFamily).toContain("Segoe UI");
   expect(resolved.colors.blue[ANTD_PRIMARY_SHADE]).toBe(ANTD_COLOR_PRIMARY);
-  expect(resolved.colors.blue[0]).toBe("#e6f4ff");
-  expect(resolved.colors.blue[9]).toBe("#001d66");
+  expect(resolved.colors.blue[0]).toBe("#f0f8ff");
+  expect(resolved.colors.blue[9]).toBe("#021a2d");
   expect(resolved.colors.green[ANTD_PRIMARY_SHADE]).toBe(ANTD_COLOR_SUCCESS);
-  expect(resolved.colors.green[9]).toBe("#092b00");
-  expect(resolved.colors.red[4]).toBe(ANTD_COLOR_ERROR);
+  expect(resolved.colors.green[9]).toBe("#041c0c");
+  expect(resolved.colors.red[ANTD_PRIMARY_SHADE]).toBe(ANTD_COLOR_ERROR);
   expect(resolved.colors.yellow[ANTD_PRIMARY_SHADE]).toBe("#fadb14");
   expect(resolved.colors.lime[ANTD_PRIMARY_SHADE]).toBe("#a0d911");
   expect(resolved.colors.teal[ANTD_PRIMARY_SHADE]).toBe("#20c997");
@@ -37,8 +37,8 @@ test("uses Ant Design default tokens", () => {
   expect(resolved.fontSizes.xl).toBe(`${antdScalars.fontSizeHeading3}px`);
   expect(resolved.shadows.xl).toBe(antdScalars.boxShadowCard);
   expect(resolved.respectReducedMotion).toBe(true);
-  expect(antdScalars.colorBgLayout).toBe("#f5f5f5");
-  expect(antdScalars.colorBgInset).toBe("#f5f5f5");
+  expect(antdScalars.colorBgLayout).toBe("#f7f7f7");
+  expect(antdScalars.colorBgInset).toBe("#ebebeb");
   expect(antdScalars.colorBgContainer).toBe("#ffffff");
   expect(antdScalars.colorBgElevated).toBe("#ffffff");
   expect(resolved.shadows.xs).toBe(antdScalars.boxShadowTertiary);
@@ -97,18 +97,20 @@ test("styles line tabs and table headers like Ant", () => {
   const tableDefaults = theme.components?.Table?.defaultProps as
     { highlightOnHoverColor?: string } | undefined;
 
-  expect(tableDefaults?.highlightOnHoverColor).toBe(
-    antdScalars.colorFillAlterSolid,
-  );
+  expect(tableDefaults?.highlightOnHoverColor).toBe(antdScalars.colorFillHover);
 
   const resolved = mergeMantineTheme(DEFAULT_THEME, theme);
   const variables = cssVariablesResolver(resolved);
 
-  expect(variables.variables["--antd-tab-gap"]).toBe("32px");
-  expect(variables.variables["--antd-tab-color"]).toBe(antdScalars.colorText);
-  expect(variables.variables["--antd-tab-hover-color"]).toBe(
-    antdPalettes.blue[4],
+  expect(variables.variables["--antd-tab-gap"]).toBe("16px");
+  expect(variables.variables["--antd-tab-color"]).toBe(
+    antdScalars.colorTextSecondary,
   );
+  expect(variables.variables["--antd-tab-hover-color"]).toBe(
+    antdScalars.colorText,
+  );
+  expect(variables.variables["--antd-tab-ink"]).toBe(ANTD_COLOR_PRIMARY);
+  expect(variables.variables["--antd-tab-ink-height"]).toBe("3px");
 });
 
 test("resolves light text, borders, and 32px controls", () => {
@@ -119,16 +121,16 @@ test("resolves light text, borders, and 32px controls", () => {
   expect(variables.variables["--antd-control-height-sm"]).toBe("24px");
   expect(variables.variables["--antd-control-height-lg"]).toBe("40px");
   expect(variables.light["--mantine-color-body"]).toBe("#ffffff");
-  expect(variables.light["--mantine-color-text"]).toBe("rgba(0, 0, 0, 0.88)");
+  expect(variables.light["--mantine-color-text"]).toBe("#161616");
   expect(variables.light["--mantine-color-anchor"]).toBe(ANTD_COLOR_PRIMARY);
-  expect(variables.light["--mantine-color-default-border"]).toBe("#d9d9d9");
+  expect(variables.light["--mantine-color-default-border"]).toBe("#cbcbcb");
   expect(variables.light["--mantine-color-error"]).toBe(ANTD_COLOR_ERROR);
   expect(variables.light["--mantine-color-success"]).toBe(ANTD_COLOR_SUCCESS);
   expect(variables.light["--mantine-color-blue-filled"]).toBe(
     ANTD_COLOR_PRIMARY,
   );
   expect(variables.light["--mantine-color-blue-filled-hover"]).toBe(
-    antdPalettes.blue[4],
+    antdPalettes.blue[6],
   );
   expect(variables.light["--mantine-color-blue-light"]).toBe(
     antdPalettes.blue[0],
@@ -140,8 +142,11 @@ test("resolves light text, borders, and 32px controls", () => {
   expect(variables.variables["--antd-input-focus-border"]).toBe(
     ANTD_COLOR_PRIMARY,
   );
+  expect(variables.variables["--antd-input-focus-shadow"]).toBe(
+    "0 0 0 2px rgba(34, 114, 180, 0.2)",
+  );
   expect(variables.variables["--antd-tab-selected-color"]).toBe(
-    ANTD_COLOR_PRIMARY,
+    antdScalars.colorText,
   );
 });
 
@@ -177,9 +182,9 @@ test("resolves Ant filled and light variant colors", () => {
   });
 
   expect(primary.background).toBe(ANTD_COLOR_PRIMARY);
-  expect(primary.hover).toBe(antdPalettes.blue[4]);
+  expect(primary.hover).toBe(antdPalettes.blue[6]);
   expect(error.background).toBe(ANTD_COLOR_ERROR);
-  expect(error.hover).toBe(antdPalettes.red[3]);
+  expect(error.hover).toBe(antdPalettes.red[6]);
   expect(info.background).toBe(antdPalettes.blue[0]);
   expect(info.hover).toBe(antdPalettes.blue[1]);
   expect(info.color).toBe(ANTD_COLOR_PRIMARY);

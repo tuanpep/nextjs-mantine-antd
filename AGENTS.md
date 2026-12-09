@@ -18,3 +18,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - State shared limitations once in concise language. Do not repeat disclaimers on every card or expose implementation details as user guidance.
 - Use short empty states with a useful next action. Do not explain obvious alternatives already visible on the page.
 - Review every added sentence: if removing it does not change the user's decision, understanding of an outcome or ability to recover, remove it.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
