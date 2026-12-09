@@ -1,9 +1,8 @@
 import "@testing-library/jest-dom/vitest";
-import { vi } from "vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach, vi } from "vitest";
 
-const { getComputedStyle } = window;
-window.getComputedStyle = (element, pseudoElt) =>
-  getComputedStyle(element, pseudoElt);
+afterEach(cleanup);
 
 window.HTMLElement.prototype.scrollIntoView = () => {};
 

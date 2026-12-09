@@ -1,6 +1,6 @@
 # Account (auth + HTTP)
 
-**Status:** not on disk — `keycloak-js` is in `package.json`; wire-up lives in `modules/account/` when workspace starts. Replace _TBD_ in the same PR as implementation.
+**Status:** not on disk — add `keycloak-js` to `package.json` when `modules/account/` is built; wire-up lives there. Replace _TBD_ in the same PR as implementation.
 
 [placement](placement.md) · [boundaries](boundaries.md) · env: `app/env.ts`
 

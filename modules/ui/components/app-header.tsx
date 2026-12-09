@@ -10,7 +10,17 @@ import { setLocale } from "@/lib/i18n/actions";
 
 import classes from "./app-header.module.css";
 
-export function AppHeader({ leading }: { leading?: ReactNode }) {
+export function AppHeader({
+  leading,
+  context,
+  trailing,
+}: {
+  leading?: ReactNode;
+  /** Shown after the app name, such as the current project. */
+  context?: ReactNode;
+  /** Controls after the language selector, such as the account menu. */
+  trailing?: ReactNode;
+}) {
   const t = useTranslations("App");
   const locale = useLocale();
   const [pending, startTransition] = useTransition();
@@ -30,6 +40,7 @@ export function AppHeader({ leading }: { leading?: ReactNode }) {
               {t("name")}
             </Text>
           </Anchor>
+          {context}
         </Group>
         <Group gap="sm" wrap="nowrap">
           <NativeSelect
@@ -54,6 +65,7 @@ export function AppHeader({ leading }: { leading?: ReactNode }) {
               });
             }}
           />
+          {trailing}
         </Group>
       </Group>
       {languageError && (

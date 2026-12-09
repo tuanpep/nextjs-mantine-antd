@@ -47,7 +47,7 @@ export const formComponents = {
     styles: {
       root: {
         "--switch-height-sm": "22px",
-        "--switch-width-sm": "44px",
+        "--switch-width-sm": "40px",
         "--switch-thumb-size-sm": "18px",
       },
     },

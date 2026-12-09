@@ -7,7 +7,7 @@ import { antdColorSchemeVariables, readAntdScalars } from "./variant-colors";
 
 export const theme = mergeThemeOverrides(themeTokens, themeComponents);
 
-const { Button, Input, Select, Tabs } = antdComponentTokens;
+const { Button, Card, Input, NavLink, Select, Tabs } = antdComponentTokens;
 
 export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
   const antd = readAntdScalars(theme);
@@ -24,12 +24,25 @@ export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
       "--antd-color-bg-text-hover": antd.colorFillSecondary,
       "--antd-icon-color": antd.colorTextTertiary,
       "--antd-icon-hover-bg": antd.colorFillSecondary,
-      "--antd-primary-active": Button.defaultActiveColor,
-      "--antd-button-hover": Button.defaultHoverColor,
-      "--antd-button-shadow": Button.defaultShadow,
+      "--antd-button-hover-bg": Button.defaultHoverBg,
+      "--antd-button-hover-border": Button.defaultHoverBorderColor,
+      "--antd-button-active-bg-default": Button.defaultActiveBg,
+      "--antd-button-active-border": Button.defaultActiveBorderColor,
+      "--antd-button-hover-color": Button.defaultHoverColor,
+      "--antd-button-active-color": Button.defaultActiveColor,
+      "--antd-button-font-weight": String(Button.fontWeight),
       "--antd-input-focus-shadow": Input.activeShadow,
       "--antd-input-focus-border": Input.activeBorderColor,
       "--antd-input-hover-border": Input.hoverBorderColor,
+      "--antd-stroke-accessible": antd.colorStrokeAccessible,
+      "--antd-nav-height": `${NavLink.height}px`,
+      "--antd-nav-hover-bg": NavLink.hoverBg,
+      "--antd-nav-selected-bg": NavLink.selectedBg,
+      "--antd-nav-selected-color": NavLink.selectedColor,
+      "--antd-nav-indicator": NavLink.indicatorColor,
+      "--antd-nav-indicator-width": `${NavLink.indicatorWidth}px`,
+      "--antd-card-hover-border": Card.hoverBorderColor,
+      "--antd-card-hover-shadow": Card.hoverShadow,
       "--antd-control-item-bg-hover": antd.controlItemBgHover,
       "--antd-option-active-bg": Select.optionActiveBg,
       "--antd-option-selected-bg": Select.optionSelectedBg,
@@ -43,6 +56,9 @@ export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
       "--antd-tab-selected-color": Tabs.itemSelectedColor,
       "--antd-tab-gap": `${Tabs.horizontalItemGutter}px`,
       "--antd-tab-padding": Tabs.horizontalItemPadding,
+      "--antd-tab-ink": Tabs.inkBarColor,
+      "--antd-tab-ink-hover": Tabs.inkBarHoverColor,
+      "--antd-tab-ink-height": `${Tabs.inkBarHeight}px`,
     },
     light: {
       "--mantine-color-body": antd.colorBgContainer,

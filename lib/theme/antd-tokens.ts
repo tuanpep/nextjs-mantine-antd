@@ -1,82 +1,106 @@
 /**
- * Ant Design 6.7.1 default light tokens from `theme.getDesignToken()`
- * and `@ant-design/colors` presets. Preset seeds sit at palette index 5.
- * `colorError` is the red preset at index 4 (`#ff4d4f`); the red seed at
- * index 5 stays `#f5222d`.
+ * Compact AI-console tokens modelled on Databricks DuBois (classic light
+ * theme, `@databricks/design-system` `dubois-colors.less`). Ant Design token
+ * names, DuBois values: blue `#2272B4` primary, neutral greys, 4px radius,
+ * 13px body text, 32px controls, 32px nav rows and a 4px spacing grid.
+ * DuBois ramps have 8 steps (100–800); two darker steps are appended so
+ * Mantine gets 10, with the seed at index 5.
  */
 
-/** Default `colorPrimary` / `colorLink` / `colorInfo`. */
-export const ANTD_COLOR_PRIMARY = "#1677ff";
+/** DuBois `blue600`: primary action, link and focus. */
+export const ANTD_COLOR_PRIMARY = "#2272b4";
 
-/** Default `colorSuccess`. */
-export const ANTD_COLOR_SUCCESS = "#52c41a";
+/** DuBois `green600` (`textValidationSuccess`). */
+export const ANTD_COLOR_SUCCESS = "#277c43";
 
-/** Default `colorError`. Red preset index 4, not the dust-red seed. */
-export const ANTD_COLOR_ERROR = "#ff4d4f";
+/** DuBois `red600` (danger primary action and `textValidationDanger`). */
+export const ANTD_COLOR_ERROR = "#c82d4c";
 
-/** Ant `generate()` places a preset seed at palette index 5. */
+/** DuBois `yellow500`. Warning text uses `yellow600`. */
+export const ANTD_COLOR_WARNING = "#de7921";
+
+/** Palette index of each seed color. */
 export const ANTD_PRIMARY_SHADE = 5;
+
+/** DuBois `borderAccessible`: unchecked checkboxes and radios. */
+const strokeAccessible = "#6f6f6f";
 
 const normalizeShadow = (value: string) =>
   value.replace(/\s+/g, " ").replace(/,\s+/g, ", ").trim();
 
-const textTertiary = "rgba(0, 0, 0, 0.45)";
+/** DuBois `textSecondary` / `textPlaceholder`. */
+const textSecondary = "#6f6f6f";
 
 export const antdScalars = {
   colorPrimary: ANTD_COLOR_PRIMARY,
   colorLink: ANTD_COLOR_PRIMARY,
-  colorText: "rgba(0, 0, 0, 0.88)",
-  colorTextSecondary: "rgba(0, 0, 0, 0.65)",
-  colorTextTertiary: textTertiary,
-  colorTextDescription: textTertiary,
-  colorTextPlaceholder: "rgba(0, 0, 0, 0.25)",
-  colorBorder: "#d9d9d9",
-  colorBorderSecondary: "#f0f0f0",
-  /** Ant `colorBgLayout`. Kept for inset fills; the page itself uses `colorBgContainer`. */
-  colorBgLayout: "#f5f5f5",
-  /** Recessed control fill, such as the segmented track. */
-  colorBgInset: "#f5f5f5",
+  /** DuBois `textPrimary`. */
+  colorText: "#161616",
+  colorTextSecondary: textSecondary,
+  colorTextTertiary: textSecondary,
+  colorTextDescription: textSecondary,
+  colorTextPlaceholder: textSecondary,
+  /** DuBois default action border (`neutral300`). */
+  colorBorder: "#cbcbcb",
+  /** DuBois `border` / `borderDecorative` (`neutral100`). */
+  colorBorderSecondary: "#ebebeb",
+  /** Hovered control border: DuBois default action border hover (`blue600`). */
+  colorBorderHover: ANTD_COLOR_PRIMARY,
+  /** Pressed control border (`blue800`). */
+  colorBorderActive: "#04355d",
+  colorStrokeAccessible: strokeAccessible,
+  /** Row and nav hover: DuBois table row hover rgba(82,82,82,0.04) on white. */
+  colorFillHover: "#f8f8f8",
+  /** Pressed fill: DuBois selected row rgba(82,82,82,0.08) on white. */
+  colorFillActive: "#f1f1f1",
+  /** Selected nav item fill (`neutral100`). */
+  colorFillSelected: "#ebebeb",
+  /** DuBois `backgroundSecondary` (`neutral050`). */
+  colorBgLayout: "#f7f7f7",
+  /** Recessed control fill, such as the segmented track (`neutral100`). */
+  colorBgInset: "#ebebeb",
   /** Page, header, sidebar, and cards. One surface so the shell stays consistent. */
   colorBgContainer: "#ffffff",
   /** Elevated floaters (dropdown, menu, modal). */
   colorBgElevated: "#ffffff",
-  colorFillSecondary: "rgba(0, 0, 0, 0.06)",
+  colorFillSecondary: "rgba(82, 82, 82, 0.08)",
   /** Table header and collapse header (`colorFillAlter`). */
-  colorFillAlter: "rgba(0, 0, 0, 0.02)",
-  /**
-   * `colorFillAlter` composited on `colorBgContainer`.
-   * Ant table header and row hover use this solid (`colorFillAlterSolid`).
-   */
-  colorFillAlterSolid: "#fafafa",
-  colorBgMask: "rgba(0, 0, 0, 0.45)",
-  /** Tooltip surface (`colorBgSpotlight`). */
-  colorBgSpotlight: "rgba(0, 0, 0, 0.85)",
+  colorFillAlter: "rgba(82, 82, 82, 0.04)",
+  /** `colorFillAlter` composited on `colorBgContainer`. */
+  colorFillAlterSolid: "#f8f8f8",
+  /** DuBois `overlay`. */
+  colorBgMask: "rgba(0, 0, 0, 0.26)",
+  /** DuBois tooltip surface. */
+  colorBgSpotlight: "#161616",
   colorSuccess: ANTD_COLOR_SUCCESS,
   colorError: ANTD_COLOR_ERROR,
-  colorWarning: "#faad14",
+  colorWarning: ANTD_COLOR_WARNING,
   controlHeight: 32,
   controlHeightSM: 24,
   controlHeightLG: 40,
-  controlItemBgHover: "rgba(0, 0, 0, 0.04)",
-  /** Active option fill (`colorPrimaryBg`, blue-1). */
-  controlItemBgActive: "#e6f4ff",
-  controlItemBgActiveHover: "#bae0ff",
-  /** Focus ring (`controlOutline` / `controlTmpOutline`). */
-  controlOutline: "rgba(5, 145, 255, 0.1)",
+  controlItemBgHover: "rgba(82, 82, 82, 0.04)",
+  /** Active option fill (`blue100`). */
+  controlItemBgActive: "#f0f8ff",
+  controlItemBgActiveHover: "#d7edfe",
+  /** Focus ring around the `blue600` border. */
+  controlOutline: "rgba(34, 114, 180, 0.2)",
   controlTmpOutline: "rgba(0, 0, 0, 0.02)",
   controlOutlineWidth: 2,
-  borderRadius: 6,
-  borderRadiusSM: 4,
+  borderRadius: 4,
+  borderRadiusSM: 2,
   borderRadiusLG: 8,
   borderRadiusXS: 2,
-  fontSize: 14,
+  /** DuBois `font-size-base`. */
+  fontSize: 13,
   fontSizeSM: 12,
-  fontSizeLG: 16,
-  /** Ant `fontSizeXL`. */
-  fontSizeXL: 20,
-  /** Ant `fontSizeHeading3`. */
-  fontSizeHeading3: 24,
-  lineHeight: 1.5714285714285714,
+  /** DuBois `font-size-md`. */
+  fontSizeLG: 14,
+  /** Ant `fontSizeXL`: section titles (DuBois `font-size-xl`). */
+  fontSizeXL: 16,
+  /** Ant `fontSizeHeading3`: page titles (DuBois `font-size-2xl`). */
+  fontSizeHeading3: 20,
+  /** 20px line box on 13px text. */
+  lineHeight: 20 / 13,
   paddingXXS: 4,
   paddingXS: 8,
   paddingSM: 12,
@@ -86,73 +110,74 @@ export const antdScalars = {
   marginSM: 12,
   margin: 16,
   marginLG: 24,
+  /** DuBois `elevation-selected`. */
   boxShadowTertiary: normalizeShadow(
-    "0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px 0 rgba(0, 0, 0, 0.03)",
+    "0 1px 2px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06)",
   ),
-  /**
-   * Popup elevation. Ant `boxShadow` and `boxShadowSecondary` are the same
-   * shadow in 6.7.1.
-   */
+  /** DuBois `elevation-med`: dropdowns, menus and popovers. */
   boxShadowSecondary: normalizeShadow(
-    "0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05)",
+    "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)",
   ),
-  /** Ant `boxShadowCard`, the step above popup elevation. */
+  /** DuBois `elevation-high`: dialogs and drawers. */
   boxShadowCard: normalizeShadow(
-    "0 1px 2px -2px rgba(0, 0, 0, 0.16), 0 3px 6px 0 rgba(0, 0, 0, 0.12), 0 5px 12px 4px rgba(0, 0, 0, 0.09)",
+    "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)",
   ),
 } as const;
 
 export type AntdScalars = typeof antdScalars;
 
 export const antdPalettes = {
+  /** DuBois blue100–800. Hover `blue700`, pressed `blue800`. */
   blue: [
-    "#e6f4ff",
-    "#bae0ff",
-    "#91caff",
-    "#69b1ff",
-    "#4096ff",
+    "#f0f8ff",
+    "#d7edfe",
+    "#bae1fc",
+    "#8acaff",
+    "#4299e0",
     ANTD_COLOR_PRIMARY,
-    "#0958d9",
-    "#003eb3",
-    "#002c8c",
-    "#001d66",
+    "#0e538b",
+    "#04355d",
+    "#03253f",
+    "#021a2d",
   ],
+  /** DuBois green100–800. */
   green: [
-    "#f6ffed",
-    "#d9f7be",
-    "#b7eb8f",
-    "#95de64",
-    "#73d13d",
+    "#f3fcf6",
+    "#d4f7df",
+    "#b1ecc5",
+    "#8ddda8",
+    "#3ba65e",
     ANTD_COLOR_SUCCESS,
-    "#389e0d",
-    "#237804",
-    "#135200",
-    "#092b00",
+    "#115026",
+    "#093919",
+    "#062a12",
+    "#041c0c",
   ],
+  /** DuBois red100–800. Danger hover `red700`, pressed `red800`. */
   red: [
-    "#fff1f0",
-    "#ffccc7",
-    "#ffa39e",
-    "#ff7875",
-    "#ff4d4f",
-    "#f5222d",
-    "#cf1322",
-    "#a8071a",
-    "#820014",
-    "#5c0011",
+    "#fff5f7",
+    "#fde2e8",
+    "#fbd0d8",
+    "#f792a6",
+    "#e65b77",
+    ANTD_COLOR_ERROR,
+    "#9e102c",
+    "#630316",
+    "#45020f",
+    "#2e010a",
   ],
-  /** Ant `gold` preset. `colorWarning` is `#faad14`; Mantine maps it to `orange`. */
+  /** DuBois yellow100–800 (Mantine `orange`). Warning text is `yellow600`. */
   orange: [
-    "#fffbe6",
-    "#fff1b8",
-    "#ffe58f",
-    "#ffd666",
-    "#ffc53d",
-    "#faad14",
-    "#d48806",
-    "#ad6800",
-    "#874d00",
-    "#613400",
+    "#fff9eb",
+    "#fceaca",
+    "#f8d4a5",
+    "#f2be88",
+    ANTD_COLOR_WARNING,
+    "#be501e",
+    "#93320b",
+    "#5f1b02",
+    "#421301",
+    "#2c0d01",
   ],
   cyan: [
     "#e6fffb",
@@ -166,21 +191,18 @@ export const antdPalettes = {
     "#00474f",
     "#002329",
   ],
-  /**
-   * Solid neutral steps for fills and borders. Text roles stay on the rgba
-   * scalars (`colorText`, `colorTextSecondary`, `colorTextTertiary`).
-   */
+  /** DuBois neutral050–800 for fills and borders. Text roles stay on the scalars. */
   gray: [
-    "#fafafa",
-    "#f5f5f5",
-    "#f0f0f0",
-    "#d9d9d9",
-    "#bfbfbf",
-    "#8c8c8c",
-    "#595959",
-    "#434343",
+    "#f7f7f7",
+    "#ebebeb",
+    "#d8d8d8",
+    "#cbcbcb",
+    "#a2a2a2",
+    "#939393",
+    "#6f6f6f",
+    "#525252",
     "#262626",
-    "#141414",
+    "#161616",
   ],
   yellow: [
     "#feffe6",
@@ -283,14 +305,14 @@ export type AntdPaletteName = keyof typeof antdPalettes;
 
 /**
  * Filled color index and on-light text index.
- * Hover is one step lighter than filled. Active is one step darker.
+ * Hover is one step darker than filled. Active is two steps darker.
  * Bright ramps use a darker text step so small type stays readable.
  */
 export const antdPaletteRoles = {
   blue: { filled: ANTD_PRIMARY_SHADE, text: ANTD_PRIMARY_SHADE },
   green: { filled: ANTD_PRIMARY_SHADE, text: ANTD_PRIMARY_SHADE },
-  red: { filled: 4, text: 6 },
-  orange: { filled: ANTD_PRIMARY_SHADE, text: 6 },
+  red: { filled: ANTD_PRIMARY_SHADE, text: ANTD_PRIMARY_SHADE },
+  orange: { filled: 4, text: ANTD_PRIMARY_SHADE },
   cyan: { filled: ANTD_PRIMARY_SHADE, text: 6 },
   yellow: { filled: ANTD_PRIMARY_SHADE, text: 6 },
   lime: { filled: ANTD_PRIMARY_SHADE, text: 6 },
@@ -314,60 +336,88 @@ export const paletteTextColor = (
     : antdPalettes[name][antdPaletteRoles[name].text];
 
 export const paletteActiveColor = (name: AntdPaletteName) =>
-  antdPalettes[name][antdPaletteRoles[name].filled + 1];
+  antdPalettes[name][antdPaletteRoles[name].filled + 2];
 
 /** Ant component token names mapped to this app's light palette. */
 export const antdComponentTokens = {
   Button: {
-    paddingInline: antdScalars.padding - 1,
-    paddingInlineSM: antdScalars.paddingXS - 1,
-    defaultHoverColor: antdPalettes.blue[4],
-    defaultActiveColor: antdPalettes.blue[6],
-    defaultShadow: `0 ${antdScalars.controlOutlineWidth}px 0 ${antdScalars.controlTmpOutline}`,
-    primaryShadow: `0 ${antdScalars.controlOutlineWidth}px 0 ${antdScalars.controlOutline}`,
-  },
-  Input: {
-    activeBorderColor: antdScalars.colorPrimary,
-    hoverBorderColor: antdPalettes.blue[4],
-    activeShadow: `0 0 0 ${antdScalars.controlOutlineWidth}px ${antdScalars.controlOutline}`,
     paddingInline: antdScalars.paddingSM - 1,
     paddingInlineSM: antdScalars.paddingXS - 1,
+    /** DuBois default action: white fill, blue border and dark-blue text on hover. */
+    defaultHoverBg: antdScalars.colorBgContainer,
+    defaultHoverColor: "#0e538b",
+    defaultHoverBorderColor: antdScalars.colorBorderHover,
+    defaultActiveBg: antdScalars.colorBgContainer,
+    defaultActiveColor: "#04355d",
+    defaultActiveBorderColor: antdScalars.colorBorderActive,
+    fontWeight: 600,
+  },
+  Input: {
+    /** Focus turns the whole border brand blue and adds a soft ring. */
+    activeBorderColor: antdScalars.colorPrimary,
+    activeShadow: `0 0 0 ${antdScalars.controlOutlineWidth}px ${antdScalars.controlOutline}`,
+    hoverBorderColor: antdScalars.colorBorderHover,
+    paddingInline: antdScalars.paddingXS - 1,
+    paddingInlineSM: antdScalars.paddingXXS + 3,
   },
   Select: {
     optionActiveBg: antdScalars.controlItemBgHover,
     optionSelectedBg: antdScalars.controlItemBgActive,
     optionSelectedColor: antdScalars.colorText,
     optionSelectedFontWeight: 600,
-    optionPadding: `5px ${antdScalars.paddingSM}px`,
+    optionPadding: `6px ${antdScalars.paddingXS}px`,
     optionHeight: antdScalars.controlHeight,
   },
   Tabs: {
-    itemColor: antdScalars.colorText,
-    itemHoverColor: antdPalettes.blue[4],
-    itemSelectedColor: antdScalars.colorPrimary,
-    /** Ant fixes this at 32. It is not `margin`. */
-    horizontalItemGutter: 32,
-    horizontalItemPadding: `${antdScalars.paddingSM}px 0`,
+    itemColor: antdScalars.colorTextSecondary,
+    itemHoverColor: antdScalars.colorText,
+    itemSelectedColor: antdScalars.colorText,
+    /** Underline under the selected tab; hovered tabs show a neutral one. */
+    inkBarColor: antdScalars.colorPrimary,
+    inkBarHoverColor: antdScalars.colorBorderHover,
+    inkBarHeight: 3,
+    /** Fixed tab gap. It is not `margin`. */
+    horizontalItemGutter: 16,
+    horizontalItemPadding: `${antdScalars.paddingXS}px 0`,
   },
   Table: {
-    headerBg: antdScalars.colorFillAlterSolid,
-    headerColor: antdScalars.colorText,
-    rowHoverBg: antdScalars.colorFillAlterSolid,
+    headerBg: antdScalars.colorBgContainer,
+    headerColor: antdScalars.colorTextSecondary,
+    rowHoverBg: antdScalars.colorFillHover,
     borderColor: antdScalars.colorBorderSecondary,
   },
+  NavLink: {
+    height: 32,
+    hoverBg: antdScalars.colorFillHover,
+    selectedBg: antdScalars.colorFillSelected,
+    selectedColor: antdScalars.colorText,
+    indicatorColor: antdScalars.colorPrimary,
+    indicatorWidth: 3,
+  },
+  Card: {
+    borderColor: antdScalars.colorBorderSecondary,
+    hoverBorderColor: antdScalars.colorBorderHover,
+    hoverShadow: antdScalars.boxShadowTertiary,
+  },
+  /** Selected item is filled with the primary color; the track fits its items. */
   Segmented: {
     trackBg: antdScalars.colorBgInset,
     trackPadding: 2,
-    itemSelectedBg: antdScalars.colorBgContainer,
-    itemSelectedColor: antdScalars.colorText,
+    itemSelectedBg: antdScalars.colorPrimary,
+    itemSelectedColor: "#ffffff",
+    itemColor: antdScalars.colorTextSecondary,
+    /** Item padding so the control matches `controlHeight` (2 + 4 + 20 + 4 + 2). */
+    itemPaddingBlock: 4,
+    itemPaddingInline: antdScalars.paddingXS + 2,
+    itemLineHeight: 20,
   },
   Modal: {
     contentBg: antdScalars.colorBgElevated,
-    titleFontSize: antdScalars.fontSizeLG,
-    /** Ant `paddingMD`, the block half of `contentPadding`. */
-    paddingBlock: 20,
-    paddingInline: antdScalars.paddingLG,
-    /** Ant `headerMarginBottom` (`marginXS`). */
-    headerMarginBottom: antdScalars.marginXS,
+    titleFontSize: antdScalars.fontSizeXL,
+    /** Block half of `contentPadding`. */
+    paddingBlock: antdScalars.padding,
+    paddingInline: antdScalars.padding,
+    /** Gap between the title row and the body. */
+    headerMarginBottom: antdScalars.marginSM,
   },
 } as const;

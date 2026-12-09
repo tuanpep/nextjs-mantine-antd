@@ -4,7 +4,7 @@ Authority: [placement](placement.md).
 
 ```text
 Any change:
-  [ ] npm run check
+  [ ] bun run check
   [ ] placement tree + import matrix + depth budget ([architecture](architecture.md))
   [ ] no forbidden roots
   [ ] en + vi for new copy
@@ -18,7 +18,7 @@ Route / slice:
 Data / write:
   [ ] one source of truth; no action in queryFn
   [ ] Zod + auth in action; one write door ([data](data.md#write-door))
-  [ ] forms: mantine-form-zod-resolver if client validation
+  [ ] forms: `schemaResolver` from `@mantine/form` if client validation
 
 UI / shell:
   [ ] ui.md if chrome/nav

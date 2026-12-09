@@ -15,7 +15,7 @@ New code?
 ├─ Record session store → modules/portal/
 ├─ Workspace shell, breadcrumbs → modules/projects/
 ├─ Unit tests (colocated) → beside source (*.test.tsx / *.test.ts)
-├─ Lib-only unit tests → __tests__/ at repo root
+├─ Cross-cutting unit tests → __tests__/ at repo root
 ├─ Test wrappers → test-utils/
 └─ Feature-agnostic, no modules import → lib/
 ```
@@ -28,6 +28,7 @@ Pick the innermost layer that does not import outward. Depth budget and anti-pat
 app → modules, lib
 record feature → own lib, portal, projects, ui, lib (not other record features)
 portal → record feature lib/ only (state.ts, types, fixtures — not components)
+projects → portal, record feature lib/ (types, pure helpers), ui, lib
 account → lib/, modules/ui/ only (not record features, not app)
 ui, lib → not record features, not app
 ```

@@ -2,12 +2,12 @@ import type { MantineColor, MantineTheme } from "@mantine/core";
 
 import { isAntdPaletteName, paletteTextColor } from "./antd-tokens";
 
+const SHADED_PALETTE = /^([a-z]+)\.(\d+)$/;
+
 /**
  * On-surface semantic text (light background).
  * Indexes live on `antdPaletteRoles`. Gray uses `colorTextSecondary`.
  */
-const SHADED_PALETTE = /^([a-z]+)\.(\d+)$/;
-
 export const semanticTextHex = (
   color: MantineColor | string,
   theme?: MantineTheme,

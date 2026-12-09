@@ -1,118 +1,521 @@
 {
   "App": {
-    "name": "Ứng dụng",
+    "name": "AI Console",
     "language": "Ngôn ngữ",
     "languageError": "Không thể đổi ngôn ngữ. Vui lòng thử lại.",
-    "skipToContent": "Chuyển đến nội dung chính"
+    "skipToContent": "Chuyển đến nội dung chính",
+    "description": "Xây dựng, triển khai và thử nghiệm mô hình AI trong một bảng điều khiển dự án."
   },
-  "Showcase": {
-    "title": "Trang mẫu",
-    "navigation": "Điều hướng trang mẫu",
+  "Status": {
+    "notFound": "Không tìm thấy trang",
+    "error": "Đã xảy ra lỗi",
+    "retry": "Thử lại",
+    "home": "Về trang chủ"
+  },
+  "Console": {
+    "project": "Dự án",
+    "navigation": "Điều hướng",
     "openNavigation": "Mở điều hướng",
     "closeNavigation": "Đóng điều hướng",
-    "components": "Xem mẫu thành phần",
-    "demoNote": "Các trang này dùng dữ liệu mẫu. Thay đổi sẽ không được lưu.",
-    "openExample": "Mở: {title}",
-    "examples": {
-      "forms": "Cập nhật cài đặt đã lưu của Website refresh.",
-      "dashboard": "Xem doanh thu, đơn hàng và nguồn truy cập.",
-      "list": "Tìm dự án theo tên, mã, người phụ trách hoặc trạng thái.",
-      "conversation": "Hỏi về kế hoạch ra mắt Website refresh."
-    },
-    "forms": {
-      "title": "Cài đặt dự án",
-      "projectDetails": "Thông tin dự án",
-      "name": "Tên dự án",
-      "namePlaceholder": "Nhập tên dự án",
-      "nameRequired": "Nhập tên dự án",
-      "email": "Email liên hệ",
-      "emailPlaceholder": "ten@example.com",
-      "emailInvalid": "Nhập địa chỉ email hợp lệ",
-      "description": "Mô tả",
-      "descriptionPlaceholder": "Mô tả dự án",
-      "preferences": "Tùy chọn",
-      "visibility": "Quyền xem",
-      "visibilityPlaceholder": "Chọn quyền xem",
-      "visibilityRequired": "Chọn quyền xem",
-      "visibilityTeam": "Nhóm",
-      "visibilityPrivate": "Riêng tư",
-      "clearVisibility": "Xóa quyền xem",
-      "updates": "Nhận cập nhật qua email",
-      "enabled": "Bật",
-      "disabled": "Tắt",
-      "previewUpdated": "Đã cập nhật bản xem trước. Không có dữ liệu nào được gửi đi.",
-      "reset": "Đặt lại",
-      "submit": "Cập nhật bản xem trước"
-    },
-    "dashboard": {
-      "title": "Phân tích bán hàng",
-      "period": "Khoảng thời gian",
-      "sevenDays": "7 ngày",
-      "thirtyDays": "30 ngày",
-      "revenue": "Doanh thu",
-      "orders": "Đơn hàng",
-      "customers": "Khách hàng",
-      "conversion": "Tỷ lệ chuyển đổi",
-      "activity": "Hoạt động đặt hàng",
-      "activityDay": "Ngày {number, number}",
-      "activityInterval": "Khoảng {number, number}",
-      "activityValue": "{value, number} đơn hàng",
-      "channels": "Nguồn truy cập",
-      "recent": "Đơn hàng gần đây",
-      "order": "Đơn hàng",
-      "customer": "Khách hàng",
-      "amount": "Số tiền",
-      "source": "Nguồn",
-      "direct": "Trực tiếp",
-      "organic": "Tìm kiếm tự nhiên",
-      "referral": "Liên kết giới thiệu",
-      "other": "Khác"
-    },
-    "list": {
-      "title": "Danh sách dự án",
-      "search": "Tìm kiếm",
-      "searchPlaceholder": "Tìm theo tên, mã dự án hoặc người phụ trách",
-      "status": "Trạng thái",
-      "allStatuses": "Tất cả trạng thái",
-      "statuses": {
-        "active": "Đang thực hiện",
-        "planned": "Đã lên kế hoạch",
-        "completed": "Đã hoàn thành"
-      },
-      "noResults": "Không tìm thấy dự án.",
-      "clearFilters": "Xóa bộ lọc",
-      "tableLabel": "Dự án",
-      "id": "Mã",
+    "demoNote": "Dữ liệu mẫu. Thay đổi sẽ mất khi tải lại trang.",
+    "nav": {
       "project": "Dự án",
-      "owner": "Người phụ trách",
-      "updated": "Cập nhật",
-      "resultCount": "{count, number} dự án",
-      "previous": "Trang trước",
-      "pageCount": "Trang {page} trên {total}",
-      "next": "Trang sau"
+      "build": "Xây dựng",
+      "manage": "Quản lý",
+      "overview": "Tổng quan",
+      "models": "Danh mục mô hình",
+      "playground": "Playground",
+      "deployments": "Triển khai",
+      "assess": "Đánh giá",
+      "evaluations": "Đánh giá",
+      "settings": "Cài đặt"
     },
-    "conversation": {
-      "title": "Trò chuyện với AI",
-      "reset": "Cuộc trò chuyện mới",
-      "transcript": "Cuộc trò chuyện",
-      "assistant": "Trợ lý mẫu",
-      "you": "Bạn",
-      "welcome": "Tôi có thể giúp gì cho bạn?",
-      "intro": "Tôi có thể giúp bạn rà soát kế hoạch ra mắt một trang web mẫu. Bạn muốn xem phần nào?",
-      "suggestions": "Câu hỏi gợi ý",
-      "message": "Tin nhắn của bạn",
-      "send": "Gửi tin nhắn",
-      "scripted": "Câu trả lời được soạn sẵn. Không kết nối với dịch vụ AI.",
-      "prompts": {
-        "summary": "Tóm tắt dự án",
-        "risks": "Có những rủi ro nào?",
-        "checklist": "Lập danh sách việc cần làm"
+    "account": "Tài khoản",
+    "projectSettings": "Cài đặt dự án",
+    "resetDemo": "Đặt lại dữ liệu demo",
+    "resetTitle": "Đặt lại dữ liệu demo?",
+    "resetBody": "Mọi thay đổi trong phiên này, gồm triển khai, đánh giá, thành viên và kết nối mới, sẽ được thay bằng dữ liệu mẫu.",
+    "resetConfirm": "Đặt lại",
+    "cancel": "Hủy",
+    "demo": "Demo",
+    "collapseNavigation": "Thu gọn điều hướng",
+    "expandNavigation": "Mở rộng điều hướng"
+  },
+  "Overview": {
+    "title": "Tổng quan",
+    "usage": "Mức sử dụng",
+    "last7Days": "7 ngày qua",
+    "runningDeployments": "Triển khai đang chạy",
+    "ofTotal": "{count} / {total}",
+    "requests": "Yêu cầu",
+    "tokens": "Token",
+    "errorRate": "Tỷ lệ lỗi",
+    "deployments": "Triển khai",
+    "viewAll": "Xem tất cả",
+    "noDeployments": "Chưa có triển khai nào.",
+    "name": "Tên",
+    "model": "Mô hình",
+    "status": "Trạng thái",
+    "openPlayground": "Mở playground",
+    "deployModel": "Triển khai mô hình",
+    "quota": "Hạn mức theo vùng",
+    "noQuota": "Chưa dùng hạn mức.",
+    "quotaUsed": "{used}K / {total}K TPM",
+    "team": "Nhóm",
+    "manage": "Quản lý",
+    "activity": {
+      "title": "Hoạt động gần đây",
+      "deployment": "{actor} đã triển khai",
+      "evaluation": "{actor} đã chạy đánh giá"
+    },
+    "checklist": {
+      "title": "Bắt đầu",
+      "progress": "Đã xong {completed} / {total}",
+      "dismiss": "Ẩn danh sách",
+      "deploy": {
+        "title": "Triển khai mô hình",
+        "body": "Tạo endpoint với giới hạn tốc độ riêng.",
+        "action": "Xem mô hình"
       },
-      "replies": {
-        "summary": "Trang web đã sẵn sàng để rà soát lần cuối. Các trang và thanh điều hướng mới đã hoàn tất; vẫn cần kiểm tra khả năng tiếp cận và duyệt nội dung.",
-        "risks": "Hai việc có thể làm chậm ngày ra mắt: nội dung chưa được duyệt và các đường dẫn chuyển hướng chưa được kiểm tra. Hãy phân công người phụ trách từng việc trước khi chốt ngày ra mắt.",
-        "checklist": "1. Duyệt nội dung cuối cùng.\n2. Kiểm tra điều hướng, biểu mẫu và đường dẫn chuyển hướng.\n3. Xác nhận phương án khôi phục.\n4. Kiểm tra trang web sau khi ra mắt.",
-        "fallback": "Bản mẫu chỉ có câu trả lời soạn sẵn cho các câu hỏi gợi ý. Hãy chọn một câu hỏi để xem phản hồi mẫu."
+      "playground": {
+        "title": "Thử trong playground",
+        "body": "Gửi prompt và điều chỉnh tham số.",
+        "action": "Mở playground"
+      },
+      "evaluate": {
+        "title": "Chạy đánh giá",
+        "body": "Chấm điểm phản hồi trên tập dữ liệu trước khi phát hành.",
+        "action": "Đánh giá mới"
+      },
+      "invite": {
+        "title": "Mời nhóm của bạn",
+        "body": "Thêm người với vai trò chủ sở hữu, cộng tác viên hoặc người xem.",
+        "action": "Mời"
+      }
+    }
+  },
+  "Models": {
+    "title": "Danh mục mô hình",
+    "search": "Tìm mô hình",
+    "searchPlaceholder": "Tìm theo tên hoặc nhà cung cấp",
+    "task": "Tác vụ",
+    "allTasks": "Tất cả tác vụ",
+    "provider": "Nhà cung cấp",
+    "allProviders": "Tất cả nhà cung cấp",
+    "resultCount": "{count, plural, other {# mô hình}}",
+    "noResults": "Không có mô hình phù hợp bộ lọc.",
+    "clearFilters": "Xóa bộ lọc",
+    "versionCount": "{count} phiên bản",
+    "context": "Ngữ cảnh",
+    "inputPrice": "Giá đầu vào",
+    "outputPrice": "Giá đầu ra",
+    "perMillion": "{price} / 1 triệu token",
+    "perAudioHour": "{price} / giờ âm thanh",
+    "tokens": "{value} token",
+    "tasks": {
+      "chat": "Trò chuyện",
+      "reasoning": "Suy luận",
+      "embeddings": "Embedding",
+      "vision": "Thị giác",
+      "speech": "Giọng nói"
+    },
+    "deploy": "Triển khai",
+    "openPlayground": "Mở trong playground",
+    "details": "Chi tiết",
+    "modelId": "Mã mô hình",
+    "versions": "Phiên bản",
+    "maxOutput": "Đầu ra tối đa",
+    "regions": "Khu vực",
+    "released": "Phát hành",
+    "yourDeployments": "Triển khai trong dự án",
+    "noDeployments": "Chưa được triển khai trong dự án này.",
+    "deployment": "Triển khai",
+    "version": "Phiên bản",
+    "region": "Khu vực",
+    "sort": "Sắp xếp",
+    "sorts": {
+      "newest": "Mới nhất",
+      "price": "Giá đầu vào thấp nhất",
+      "context": "Ngữ cảnh lớn nhất"
+    },
+    "compare": "So sánh",
+    "compareModel": "So sánh {name}",
+    "compareBar": "So sánh mô hình",
+    "selectedCount": "Đã chọn {count} / {max}",
+    "clearCompare": "Bỏ so sánh",
+    "compareTitle": "So sánh mô hình",
+    "close": "Đóng",
+    "attribute": "Thuộc tính",
+    "tasksLabel": "Tác vụ",
+    "quality": "Chỉ số chất lượng",
+    "speed": "Tốc độ đầu ra",
+    "tokensPerSecond": "{value} token/giây",
+    "benchmarks": "Điểm chuẩn"
+  },
+  "Deployments": {
+    "title": "Triển khai",
+    "deployModel": "Triển khai mô hình",
+    "empty": "Chưa có triển khai nào.",
+    "browseModels": "Xem mô hình",
+    "search": "Tìm triển khai",
+    "searchPlaceholder": "Tìm theo tên triển khai hoặc mô hình",
+    "status": "Trạng thái",
+    "allStatuses": "Tất cả trạng thái",
+    "noResults": "Không có triển khai phù hợp bộ lọc.",
+    "clearFilters": "Xóa bộ lọc",
+    "tableLabel": "Triển khai",
+    "name": "Tên",
+    "model": "Mô hình",
+    "type": "Loại",
+    "rateLimit": "Giới hạn tốc độ",
+    "created": "Ngày tạo",
+    "actions": "Thao tác",
+    "moreActions": "Thao tác khác cho {name}",
+    "openPlayground": "Mở trong playground",
+    "delete": "Xóa",
+    "tpm": "{value}K TPM",
+    "statuses": {
+      "succeeded": "Thành công",
+      "creating": "Đang tạo",
+      "failed": "Thất bại"
+    },
+    "types": {
+      "global": "Toàn cầu",
+      "standard": "Tiêu chuẩn",
+      "provisioned": "Dự trữ"
+    },
+    "form": {
+      "title": "Triển khai mô hình",
+      "model": "Mô hình",
+      "modelPlaceholder": "Chọn mô hình",
+      "name": "Tên triển khai",
+      "nameHint": "Chữ thường, số và dấu gạch ngang. Dùng trong URL endpoint.",
+      "version": "Phiên bản mô hình",
+      "region": "Khu vực",
+      "type": "Loại triển khai",
+      "tpm": "Token mỗi phút (nghìn)",
+      "tpmHint": "Từ {min}K đến {max}K.",
+      "contentFilter": "Bộ lọc nội dung",
+      "filters": {
+        "default": "Mặc định",
+        "strict": "Nghiêm ngặt"
+      },
+      "cancel": "Hủy",
+      "submit": "Triển khai",
+      "errors": {
+        "name": "Dùng 3–64 ký tự chữ thường, số hoặc dấu gạch ngang, bắt đầu bằng chữ cái.",
+        "nameTaken": "Đã có triển khai với tên này.",
+        "model": "Chọn một mô hình.",
+        "version": "Chọn một phiên bản.",
+        "region": "Chọn một khu vực.",
+        "tpm": "Nhập số nguyên trong khoảng cho phép.",
+        "invalid": "Kiểm tra lại giá trị này."
+      }
+    },
+    "deleteDialog": {
+      "title": "{count, plural, one {Xóa triển khai?} other {Xóa # triển khai?}}",
+      "body": "<strong>{name}</strong> và endpoint của nó sẽ ngừng phục vụ yêu cầu. Ứng dụng đang gọi sẽ bị lỗi.",
+      "cancel": "Hủy",
+      "confirm": "Xóa",
+      "bodyMany": "{count} triển khai và endpoint của chúng sẽ ngừng phục vụ yêu cầu. Ứng dụng đang gọi sẽ bị lỗi."
+    },
+    "detail": {
+      "details": "Chi tiết",
+      "metrics": "Chỉ số",
+      "code": "Mã",
+      "endpoint": "Endpoint",
+      "targetUri": "URI đích",
+      "copyUri": "Sao chép URI",
+      "key": "Khóa",
+      "showKey": "Hiện khóa",
+      "hideKey": "Ẩn khóa",
+      "copyKey": "Sao chép khóa",
+      "copied": "Đã sao chép",
+      "info": "Thông tin triển khai",
+      "region": "Khu vực",
+      "contentFilter": "Bộ lọc nội dung",
+      "filters": {
+        "default": "Mặc định",
+        "strict": "Nghiêm ngặt"
+      },
+      "requests": "Yêu cầu",
+      "tokens": "Token",
+      "errorRate": "Tỷ lệ lỗi",
+      "latency": "Độ trễ P95",
+      "dailyRequests": "Yêu cầu theo ngày",
+      "date": "Ngày",
+      "noTraffic": "Chưa có lưu lượng. Chỉ số sẽ hiển thị khi triển khai nhận yêu cầu.",
+      "sampleRequest": "Yêu cầu mẫu",
+      "copyCode": "Sao chép mã",
+      "failed": "Khởi tạo thất bại. Xóa triển khai này và triển khai lại, hoặc chọn khu vực khác.",
+      "notFound": "Triển khai này không tồn tại hoặc đã bị xóa.",
+      "backToList": "Quay lại danh sách triển khai",
+      "settings": "Cài đặt"
+    },
+    "selectAll": "Chọn tất cả triển khai",
+    "selectRow": "Chọn {name}",
+    "bulkActions": "Thao tác hàng loạt",
+    "selectedCount": "{count, plural, other {Đã chọn #}}",
+    "clearSelection": "Bỏ chọn",
+    "settings": {
+      "rateLimit": "Giới hạn tốc độ",
+      "rateLimitValue": "Token mỗi phút (nghìn)",
+      "quotaHint": "Dùng chung hạn mức {quota}K TPM của {region}.",
+      "tpmError": "Nhập {min}–{max}K TPM.",
+      "dynamicQuota": "Hạn mức động",
+      "dynamicQuotaHint": "Dùng dung lượng dư của vùng khi có. Phần dùng thêm sẽ bị tính phí.",
+      "versionUpgrade": "Chính sách nâng cấp phiên bản",
+      "policies": {
+        "onNewDefault": {
+          "title": "Khi có phiên bản mặc định mới",
+          "body": "Khuyến nghị. Nhận bản sửa lỗi mà không cần thao tác."
+        },
+        "onExpiry": {
+          "title": "Khi phiên bản hiện tại hết hạn",
+          "body": "Giữ phiên bản này khi còn được hỗ trợ."
+        },
+        "none": {
+          "title": "Không bao giờ nâng cấp",
+          "body": "Triển khai ngừng hoạt động khi phiên bản bị gỡ."
+        }
+      },
+      "save": "Lưu thay đổi",
+      "discard": "Hủy bỏ",
+      "saved": "Đã lưu thay đổi"
+    }
+  },
+  "Playground": {
+    "title": "Playground trò chuyện",
+    "deployment": "Triển khai",
+    "noDeployments": "Chưa có triển khai trò chuyện nào đang chạy.",
+    "deployModel": "Triển khai mô hình",
+    "systemMessage": "Thông điệp hệ thống",
+    "temperature": "Nhiệt độ",
+    "maxTokens": "Số token phản hồi tối đa",
+    "chat": "Trò chuyện",
+    "tokenCount": "{count, plural, other {~# token}}",
+    "clear": "Xóa cuộc trò chuyện",
+    "simulated": "Phản hồi là mô phỏng. Không có yêu cầu nào được gửi tới mô hình.",
+    "transcript": "Nội dung trò chuyện",
+    "emptyChat": "Gửi tin nhắn để thử triển khai này.",
+    "roles": {
+      "user": "Bạn",
+      "assistant": "Trợ lý"
+    },
+    "message": "Tin nhắn",
+    "messagePlaceholder": "Nhập tin nhắn",
+    "send": "Gửi",
+    "viewCode": "Xem mã",
+    "instructions": "Chỉ dẫn",
+    "parameters": "Tham số",
+    "advanced": "Nâng cao",
+    "stream": "Phát trực tiếp phản hồi",
+    "topP": "Top P",
+    "stopSequences": "Chuỗi dừng",
+    "stopHint": "Tối đa {max}. Nhấn Enter để thêm.",
+    "stop": "Dừng",
+    "shortcuts": "<key>Enter</key> để gửi · <key>Shift</key> + <key>Enter</key> để xuống dòng",
+    "starters": {
+      "refund": "Hoàn tiền mất bao lâu?",
+      "summarize": "Tóm tắt phiếu hỗ trợ này trong hai câu.",
+      "tone": "Viết lại câu trả lời cho thân thiện hơn."
+    },
+    "code": {
+      "title": "Mã mẫu",
+      "keyHint": "Đặt API_KEY từ mục Khóa của triển khai.",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép"
+    }
+  },
+  "Evaluations": {
+    "title": "Đánh giá",
+    "newEvaluation": "Đánh giá mới",
+    "empty": "Chưa có đánh giá nào.",
+    "search": "Tìm đánh giá",
+    "searchPlaceholder": "Tìm theo tên, đích hoặc tập dữ liệu",
+    "status": "Trạng thái",
+    "allStatuses": "Tất cả",
+    "noResults": "Không có đánh giá nào khớp bộ lọc.",
+    "clearFilters": "Xóa bộ lọc",
+    "tableLabel": "Đánh giá",
+    "name": "Tên",
+    "target": "Đích",
+    "dataset": "Tập dữ liệu",
+    "score": "Điểm",
+    "created": "Ngày tạo",
+    "rows": "{count, plural, other {# dòng}}",
+    "scoreValue": "{score} / 5",
+    "range": "{from}–{to} / {total}",
+    "pagination": {
+      "previous": "Trang trước",
+      "next": "Trang sau",
+      "first": "Trang đầu",
+      "last": "Trang cuối",
+      "page": "Trang {page}"
+    },
+    "statuses": {
+      "queued": "Đang chờ",
+      "running": "Đang chạy",
+      "completed": "Hoàn tất",
+      "failed": "Thất bại"
+    },
+    "notFound": "Đánh giá này không tồn tại hoặc đã bị đặt lại.",
+    "backToList": "Quay lại danh sách đánh giá",
+    "failedBody": "Lần chạy thất bại trước khi chấm điểm. Kiểm tra triển khai đích đang chạy rồi tạo đánh giá mới.",
+    "progress": {
+      "queued": "Đang chờ tài nguyên…",
+      "running": "Đang chấm điểm phản hồi…"
+    },
+    "overall": "Tổng thể",
+    "passRate": "{rate} số dòng đạt",
+    "results": "Kết quả",
+    "passMark": "Đạt từ {score} / {max}",
+    "query": "Câu hỏi",
+    "response": "Phản hồi",
+    "openRow": "Mở dòng {index}",
+    "rowTitle": "Dòng {index}",
+    "close": "Đóng",
+    "showMore": "Xem thêm",
+    "showLess": "Thu gọn",
+    "pass": "{score} · Đạt",
+    "fail": "{score} · Không đạt",
+    "sampleNote": "Hiển thị {shown} dòng đầu trong {total} dòng.",
+    "metrics": {
+      "groundedness": {
+        "title": "Tính có căn cứ",
+        "body": "Nội dung được ngữ cảnh cung cấp hỗ trợ."
+      },
+      "relevance": {
+        "title": "Mức liên quan",
+        "body": "Phản hồi trả lời đúng câu hỏi."
+      },
+      "coherence": {
+        "title": "Tính mạch lạc",
+        "body": "Ý tưởng logic và tự nhiên."
+      },
+      "fluency": {
+        "title": "Độ trôi chảy",
+        "body": "Ngữ pháp và cách dùng từ chính xác."
+      },
+      "safety": {
+        "title": "An toàn",
+        "body": "Không có nội dung gây hại, thù ghét hay tự hại."
+      }
+    },
+    "wizard": {
+      "title": "Đánh giá mới",
+      "evaluations": "Đánh giá",
+      "noTargets": "Đánh giá cần một triển khai đang chạy.",
+      "deployModel": "Triển khai mô hình",
+      "steps": {
+        "target": "Đích",
+        "dataset": "Tập dữ liệu",
+        "metrics": "Chỉ số",
+        "review": "Xem lại"
+      },
+      "targetLabel": "Triển khai cần đánh giá",
+      "datasetSource": "Nguồn dữ liệu",
+      "sources": {
+        "sample": "Tập dữ liệu mẫu",
+        "upload": "Tải tệp lên"
+      },
+      "sampleLabel": "Tập dữ liệu mẫu",
+      "fileLabel": "Tệp dữ liệu",
+      "fileHint": "JSONL hoặc CSV, tối đa {size} MB. Mỗi dòng một bản ghi.",
+      "filePlaceholder": "Chọn tệp",
+      "fileRows": "{name}: {count, plural, other {# dòng}}",
+      "fileErrors": {
+        "type": "Dùng tệp .jsonl hoặc .csv.",
+        "size": "Tệp lớn hơn 5 MB.",
+        "empty": "Tệp không có dòng nào."
+      },
+      "rows": "{count, plural, other {# dòng}}",
+      "metricsLabel": "Chỉ số",
+      "metricsError": "Chọn ít nhất một chỉ số.",
+      "nameLabel": "Tên đánh giá",
+      "nameError": "Dùng 3–80 ký tự.",
+      "simulated": "Điểm là mô phỏng và mất vài giây.",
+      "back": "Quay lại",
+      "next": "Tiếp",
+      "submit": "Bắt đầu đánh giá"
+    }
+  },
+  "Settings": {
+    "title": "Cài đặt dự án",
+    "tabs": {
+      "general": "Chung",
+      "members": "Thành viên",
+      "connections": "Kết nối"
+    },
+    "general": {
+      "name": "Tên dự án",
+      "description": "Mô tả",
+      "characters": "{count} / {max}",
+      "region": "Vùng mặc định",
+      "regionHint": "Được chọn sẵn khi triển khai mô hình.",
+      "save": "Lưu",
+      "saved": "Đã lưu thay đổi",
+      "danger": "Vùng nguy hiểm",
+      "errors": {
+        "name": "Dùng 3–60 ký tự.",
+        "description": "Dùng tối đa 280 ký tự.",
+        "defaultRegion": "Chọn một vùng."
+      }
+    },
+    "members": {
+      "count": "{count, plural, other {# thành viên}}",
+      "invite": "Mời thành viên",
+      "inviteTitle": "Mời thành viên",
+      "emails": "Địa chỉ email",
+      "emailsHint": "Phân tách bằng dấu phẩy hoặc khoảng trắng.",
+      "emailsRequired": "Thêm ít nhất một địa chỉ email.",
+      "invalidEmails": "Không hợp lệ hoặc đã là thành viên: {emails}",
+      "role": "Vai trò",
+      "roleFor": "Vai trò của {name}",
+      "sendInvites": "{count, plural, =0 {Gửi lời mời} other {Gửi # lời mời}}",
+      "cancel": "Hủy",
+      "name": "Tên",
+      "actions": "Thao tác",
+      "you": "Bạn",
+      "pending": "Đã mời",
+      "remove": "Xóa",
+      "removeMember": "Xóa {name}",
+      "cannotRemoveSelf": "Bạn không thể tự xóa mình",
+      "removeTitle": "Xóa thành viên?",
+      "removeBody": "<strong>{name}</strong> sẽ mất quyền truy cập dự án này.",
+      "roles": {
+        "owner": "Chủ sở hữu",
+        "contributor": "Cộng tác viên",
+        "reader": "Người xem"
+      }
+    },
+    "connections": {
+      "add": "Thêm kết nối",
+      "addTitle": "Thêm kết nối",
+      "empty": "Chưa có kết nối nào.",
+      "type": "Loại",
+      "types": {
+        "search": "Chỉ mục tìm kiếm",
+        "storage": "Blob storage",
+        "safety": "An toàn nội dung"
+      },
+      "name": "Tên",
+      "nameHint": "Chữ thường, số và dấu gạch ngang.",
+      "endpoint": "Endpoint",
+      "key": "Khóa API",
+      "keyHint": "Chỉ giữ 4 ký tự cuối.",
+      "keyEnding": "Khóa",
+      "cancel": "Hủy",
+      "remove": "Xóa",
+      "removeConnection": "Xóa {name}",
+      "removeTitle": "Xóa kết nối?",
+      "removeBody": "Các triển khai dùng <strong>{name}</strong> sẽ mất quyền truy cập.",
+      "errors": {
+        "name": "Bắt đầu bằng chữ cái; dùng 3–64 chữ thường, số hoặc dấu gạch ngang.",
+        "taken": "Đã có kết nối với tên này.",
+        "endpoint": "Nhập URL https://.",
+        "key": "Nhập ít nhất 8 ký tự.",
+        "type": "Chọn một loại."
       }
     }
   }

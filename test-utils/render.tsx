@@ -1,11 +1,37 @@
-import { MantineProvider } from "@mantine/core";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient } from "@tanstack/react-query";
 import { render as testingLibraryRender } from "@testing-library/react";
+import { type AbstractIntlMessages, NextIntlClientProvider } from "next-intl";
+import {
+  NuqsTestingAdapter,
+  type OnUrlUpdateFunction,
+} from "nuqs/adapters/testing";
 import type { ReactNode } from "react";
 
-import { cssVariablesResolver, theme } from "@/theme";
+import { BaseProviders } from "@/app/providers";
+import en from "@/messages/en.json";
+import type { Deployment } from "@/modules/deployments/lib/state";
+import { PortalProvider } from "@/modules/portal/provider";
 
-export function render(ui: ReactNode) {
+type RenderOptions = {
+  locale?: string;
+  messages?: AbstractIntlMessages;
+  /** Initial query string, e.g. `"?q=nimbus"`. */
+  searchParams?: string;
+  onUrlUpdate?: OnUrlUpdateFunction;
+  /** Portal seed; defaults to the deployment fixtures. */
+  deployments?: readonly Deployment[];
+};
+
+export function render(
+  ui: ReactNode,
+  {
+    locale = "en",
+    messages = en,
+    searchParams,
+    onUrlUpdate,
+    deployments,
+  }: RenderOptions = {},
+) {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: { retry: false },
@@ -14,15 +40,23 @@ export function render(ui: ReactNode) {
 
   return testingLibraryRender(ui, {
     wrapper: ({ children }) => (
-      <MantineProvider
-        theme={theme}
-        cssVariablesResolver={cssVariablesResolver}
-        forceColorScheme="light"
+      <NextIntlClientProvider
+        locale={locale}
+        messages={messages}
+        timeZone="UTC"
       >
-        <QueryClientProvider client={queryClient}>
-          {children}
-        </QueryClientProvider>
-      </MantineProvider>
+        <BaseProviders queryClient={queryClient}>
+          <NuqsTestingAdapter
+            searchParams={searchParams}
+            onUrlUpdate={onUrlUpdate}
+            hasMemory
+          >
+            <PortalProvider deployments={deployments}>
+              {children}
+            </PortalProvider>
+          </NuqsTestingAdapter>
+        </BaseProviders>
+      </NextIntlClientProvider>
     ),
   });
 }

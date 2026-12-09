@@ -38,7 +38,7 @@ export const antdColorSchemeVariables = (theme: MantineTheme) => {
     }
     variables[`--mantine-color-${name}-filled`] = palette[role.filled] ?? "";
     variables[`--mantine-color-${name}-filled-hover`] =
-      palette[role.filled - 1] ?? "";
+      palette[role.filled + 1] ?? "";
     variables[`--mantine-color-${name}-light`] = palette[0] ?? "";
     variables[`--mantine-color-${name}-light-hover`] = palette[1] ?? "";
     variables[`--mantine-color-${name}-light-color`] = paletteTextColor(
@@ -53,7 +53,8 @@ export const antdColorSchemeVariables = (theme: MantineTheme) => {
 };
 
 /**
- * Filled, light, outline, and subtle colors follow Ant's palette steps.
+ * Filled, light, outline, and subtle colors follow the palette steps;
+ * filled controls darken on hover.
  * Other variants stay on Mantine's resolver.
  */
 export const antdVariantColorResolver: VariantColorsResolver = (input) => {
@@ -73,7 +74,8 @@ export const antdVariantColorResolver: VariantColorsResolver = (input) => {
   const palette = input.theme.colors[parsed.color];
   const role = antdPaletteRoles[parsed.color];
   const filled = palette?.[role.filled];
-  const hover = palette?.[role.filled - 1];
+  /** Filled controls darken on hover. */
+  const hover = palette?.[role.filled + 1];
   const surface = palette?.[0];
   const surfaceHover = palette?.[1];
   if (!filled || !hover || !surface || !surfaceHover) {

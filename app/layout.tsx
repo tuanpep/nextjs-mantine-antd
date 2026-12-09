@@ -4,15 +4,20 @@ import "@/antd.css";
 import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { Suspense, type ReactNode } from "react";
 
 import { AppProviders } from "./providers";
 
-export const metadata: Metadata = {
-  title: { default: "App", template: "%s | App" },
-  description: "Next.js starter with Mantine theming and next-intl.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("App");
+  const name = t("name");
+
+  return {
+    title: { default: name, template: `%s | ${name}` },
+    description: t("description"),
+  };
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
