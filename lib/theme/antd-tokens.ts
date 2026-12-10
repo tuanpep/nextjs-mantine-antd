@@ -35,8 +35,10 @@ export const antdPaletteRoles = Object.fromEntries(
 
 const shade = (name: AntdPaletteName, index: number) =>
   antdPalettes[name][index] ?? BRAND_SEED;
-const role = (name: AntdPaletteName, key: "filled" | "text" | "darkText") =>
-  shade(name, antdPaletteRoles[name][key]);
+const role = (
+  name: AntdPaletteName,
+  key: "filled" | "text" | "darkText" | "darkTintText",
+) => shade(name, antdPaletteRoles[name][key]);
 
 export const ANTD_COLOR_PRIMARY = BRAND_SEED;
 /** Success, error and warning text on the light surface. */
@@ -130,7 +132,7 @@ export const darkColors: SchemeColors = {
   colorTextPlaceholder: d(2),
   colorBgContainerDisabled: d(7),
   colorBorderDisabled: d(6),
-  colorTextDisabled: d(4),
+  colorTextDisabled: d(3),
   colorBorder: d(5),
   colorBorderSecondary: d(6),
   colorBorderHover: shade("blue", 4),
@@ -267,6 +269,12 @@ export const paletteDarkTextColor = (
   name: AntdPaletteName,
   colors: Pick<SchemeColors, "colorTextSecondary"> = darkColors,
 ) => (name === "gray" ? colors.colorTextSecondary : role(name, "darkText"));
+
+/** Colored text on the dark light-variant tint, such as badge labels. */
+export const paletteDarkTintTextColor = (
+  name: AntdPaletteName,
+  colors: Pick<SchemeColors, "colorTextSecondary"> = darkColors,
+) => (name === "gray" ? colors.colorTextSecondary : role(name, "darkTintText"));
 
 export const paletteActiveColor = (name: AntdPaletteName) =>
   shade(name, Math.min(antdPaletteRoles[name].filled + 2, 9));

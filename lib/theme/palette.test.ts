@@ -6,7 +6,7 @@ import {
   contrastRatio,
   DARK_SURFACE,
   LIGHT_SURFACE,
-  MIN_TEXT_CONTRAST,
+  TEXT_CONTRAST_TARGET,
   paletteRoles,
   withAlpha,
 } from "./palette";
@@ -25,10 +25,10 @@ test.each(["#3e57d0", "#e07b16", "#13c2c2", "#fadb14", "#7a4fe0", "#d03a4f"])(
     const { text, darkText } = paletteRoles(palette);
 
     expect(contrastRatio(palette[text]!, LIGHT_SURFACE)).toBeGreaterThanOrEqual(
-      MIN_TEXT_CONTRAST,
+      TEXT_CONTRAST_TARGET,
     );
     expect(
       contrastRatio(palette[darkText]!, DARK_SURFACE),
-    ).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
+    ).toBeGreaterThanOrEqual(TEXT_CONTRAST_TARGET);
   },
 );

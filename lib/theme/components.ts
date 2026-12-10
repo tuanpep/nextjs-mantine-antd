@@ -24,7 +24,6 @@ import {
 } from "@mantine/core";
 
 import {
-  ANTD_PRIMARY_SHADE,
   antdColorVars,
   antdComponentTokens,
   antdSizeVars,
@@ -238,8 +237,8 @@ export const themeComponents = createTheme({
       },
     }),
     Anchor: Anchor.extend({
+      // No default `c`: links use `--mantine-color-anchor`, which follows the scheme.
       defaultProps: {
-        c: `blue.${ANTD_PRIMARY_SHADE}`,
         underline: "hover",
       },
       styles: (theme, { c }) => semanticTextStyle(c, theme),
