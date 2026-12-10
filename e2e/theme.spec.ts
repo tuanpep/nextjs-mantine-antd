@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 import en from "../messages/en.json";
+import { lightColors, rgb } from "./colors";
 
-const primary = "rgb(34, 114, 180)";
+const primary = rgb(lightColors.colorPrimary);
 
 test.beforeEach(async ({ context, baseURL }) => {
   await context.addCookies([{ name: "DX_LOCALE", value: "en", url: baseURL }]);
@@ -48,7 +49,7 @@ test("the compact language selector has a visible keyboard focus border", async 
   await expect(selector).not.toHaveCSS("border-style", "none");
 });
 
-test("dialogs use the console radius and DuBois default buttons", async ({
+test("dialogs use the console radius and outlined default buttons", async ({
   page,
 }) => {
   await page.goto("/deployments");
@@ -67,7 +68,10 @@ test("dialogs use the console radius and DuBois default buttons", async ({
   await expect(cancel).toHaveCSS("font-weight", "600");
   await cancel.hover();
   await expect(cancel).toHaveCSS("border-color", primary);
-  await expect(cancel).toHaveCSS("color", "rgb(14, 83, 139)");
+  await expect(cancel).toHaveCSS(
+    "color",
+    rgb(lightColors.colorPrimaryTextHover),
+  );
   await expect(cancel).toHaveCSS("background-color", "rgb(255, 255, 255)");
 
   const segmented = dialog.locator(".mantine-SegmentedControl-root");
@@ -94,7 +98,10 @@ test("marks the current page with a neutral fill and brand bar", async ({
     exact: true,
   });
   await expect(current).toHaveAttribute("aria-current", "page");
-  await expect(current).toHaveCSS("background-color", "rgb(235, 235, 235)");
+  await expect(current).toHaveCSS(
+    "background-color",
+    rgb(lightColors.colorFillSelected),
+  );
   const bar = await current.evaluate(
     (element) => getComputedStyle(element, "::before").backgroundColor,
   );

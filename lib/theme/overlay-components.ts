@@ -32,7 +32,7 @@ const OVERLAY_Z_INDEX = {
   tooltip: 1600,
 } as const;
 
-/** DuBois overlay behind modals and drawers; the mask color carries the opacity. */
+/** Backdrop behind modals and drawers; the mask color carries the opacity. */
 const maskOverlayProps = {
   color: antdColorVars.colorBgMask,
   backgroundOpacity: 1,
