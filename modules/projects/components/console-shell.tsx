@@ -30,6 +30,7 @@ import {
   IconRocket,
   IconSettings,
   IconSparkles,
+  IconUserCog,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -147,6 +148,13 @@ function AccountMenu() {
         </Menu.Target>
         <Menu.Dropdown>
           <Menu.Label>{me?.email}</Menu.Label>
+          <Menu.Item
+            component={Link}
+            href="/preferences"
+            leftSection={<IconUserCog size={14} aria-hidden />}
+          >
+            {t("personalSettings")}
+          </Menu.Item>
           <Menu.Item
             component={Link}
             href="/settings"

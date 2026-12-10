@@ -1,88 +1,144 @@
 import { DEFAULT_THEME, mergeMantineTheme } from "@mantine/core";
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import {
   ANTD_COLOR_ERROR,
   ANTD_COLOR_PRIMARY,
   ANTD_COLOR_SUCCESS,
   ANTD_PRIMARY_SHADE,
+  antdColorVars,
+  antdPaletteRoles,
   antdPalettes,
   antdScalars,
+  antdSizeVars,
+  darkColors,
+  lightColors,
 } from "./antd-tokens";
-import { cssVariablesResolver, theme } from "./theme";
+import { createAppTheme, cssVariablesResolver, theme } from "./theme";
+import type { ColorScheme } from "./variant-colors";
+
+const resolved = mergeMantineTheme(DEFAULT_THEME, theme);
+const variables = cssVariablesResolver(resolved);
+
+/** Replaces `var(--x)` with the value the scheme assigns, recursively. */
+const resolveVar = (value: string, scheme: ColorScheme): string => {
+  const map: Record<string, string> = {
+    "--mantine-color-white": "#ffffff",
+    "--mantine-color-black": "#000000",
+    "--mantine-scale": "1",
+    ...variables.variables,
+    ...variables[scheme],
+  };
+  const next = value.replace(
+    /var\((--[\w-]+)\)/g,
+    (match, name: string) => map[name] ?? match,
+  );
+  if (next !== value) {
+    return resolveVar(next, scheme);
+  }
+  expect(value).not.toContain("var(");
+  return value;
+};
+
+type Rgba = [number, number, number, number];
+
+const parseColor = (color: string): Rgba => {
+  if (color.startsWith("#")) {
+    const [r = 0, g = 0, b = 0] = [1, 3, 5].map((i) =>
+      parseInt(color.slice(i, i + 2), 16),
+    );
+    return [r, g, b, 1];
+  }
+  const [r = 0, g = 0, b = 0, a = 1] = (color.match(/[\d.]+/g) ?? []).map(
+    Number,
+  );
+  return [r, g, b, a];
+};
+
+/** Paints a translucent color over an opaque surface. */
+const composite = (color: string, surface: string): Rgba => {
+  const [r, g, b, a] = parseColor(color);
+  const [sr, sg, sb] = parseColor(surface);
+  return [r * a + sr * (1 - a), g * a + sg * (1 - a), b * a + sb * (1 - a), 1];
+};
+
+const luminance = ([r, g, b]: Rgba) => {
+  const [lr = 0, lg = 0, lb = 0] = [r, g, b]
+    .map((v) => v / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+};
+
+const contrast = (text: string, background: string, surface: string) => {
+  const bg = composite(background, surface);
+  const fg = composite(text, `rgb(${bg.slice(0, 3).join(", ")})`);
+  const [hi = 0, lo = 0] = [luminance(fg), luminance(bg)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
 
 test("uses compact AI-console tokens", () => {
-  const resolved = mergeMantineTheme(DEFAULT_THEME, theme);
-
   expect(resolved.primaryColor).toBe("blue");
   expect(resolved.primaryShade).toBe(ANTD_PRIMARY_SHADE);
   expect(resolved.defaultRadius).toBe("md");
   expect(resolved.autoContrast).toBe(true);
   expect(resolved.fontFamily).toContain("-apple-system");
-  expect(resolved.fontFamily).toContain("Segoe UI");
   expect(resolved.colors.blue[ANTD_PRIMARY_SHADE]).toBe(ANTD_COLOR_PRIMARY);
-  expect(resolved.colors.blue[0]).toBe("#f0f8ff");
-  expect(resolved.colors.blue[9]).toBe("#021a2d");
   expect(resolved.colors.green[ANTD_PRIMARY_SHADE]).toBe(ANTD_COLOR_SUCCESS);
-  expect(resolved.colors.green[9]).toBe("#041c0c");
   expect(resolved.colors.red[ANTD_PRIMARY_SHADE]).toBe(ANTD_COLOR_ERROR);
-  expect(resolved.colors.yellow[ANTD_PRIMARY_SHADE]).toBe("#fadb14");
-  expect(resolved.colors.lime[ANTD_PRIMARY_SHADE]).toBe("#a0d911");
-  expect(resolved.colors.teal[ANTD_PRIMARY_SHADE]).toBe("#20c997");
-  expect(resolved.colors.indigo[ANTD_PRIMARY_SHADE]).toBe("#2f54eb");
-  expect(resolved.colors.grape[ANTD_PRIMARY_SHADE]).toBe("#722ed1");
-  expect(resolved.colors.violet[ANTD_PRIMARY_SHADE]).toBe("#7c3aed");
-  expect(resolved.colors.pink[ANTD_PRIMARY_SHADE]).toBe("#eb2f96");
+  expect(resolved.colors.dark[8]).toBe(darkColors.colorBgContainer);
+  expect(resolved.fontSizes.sm).toBe("13px");
   expect(resolved.fontSizes.lg).toBe(`${antdScalars.fontSizeXL}px`);
-  expect(resolved.fontSizes.xl).toBe(`${antdScalars.fontSizeHeading3}px`);
-  expect(resolved.shadows.xl).toBe(antdScalars.boxShadowCard);
-  expect(resolved.respectReducedMotion).toBe(true);
-  expect(antdScalars.colorBgLayout).toBe("#f7f7f7");
-  expect(antdScalars.colorBgInset).toBe("#ebebeb");
-  expect(antdScalars.colorBgContainer).toBe("#ffffff");
-  expect(antdScalars.colorBgElevated).toBe("#ffffff");
-  expect(resolved.shadows.xs).toBe(antdScalars.boxShadowTertiary);
-  expect(resolved.shadows.sm).toBe(antdScalars.boxShadowTertiary);
   expect(resolved.radius.md).toBe(`${antdScalars.borderRadius}px`);
-  expect(resolved.shadows.md).toBe(antdScalars.boxShadowSecondary);
-  expect(resolved.shadows.lg).toBe(antdScalars.boxShadowSecondary);
+  expect(resolved.respectReducedMotion).toBe(true);
   expect(theme.components?.Input?.defaultProps?.size).toBe("sm");
-  expect(theme.components?.Button?.defaultProps?.size).toBe("sm");
   expect(theme.components?.Button?.defaultProps?.variant).toBe("default");
 });
 
 test("maps popup chrome to Ant elevation", () => {
-  const menuDefaults = theme.components?.Menu?.defaultProps as
-    { shadow?: string; radius?: string; zIndex?: number } | undefined;
-
-  expect(menuDefaults).toMatchObject({
+  expect(theme.components?.Menu?.defaultProps).toMatchObject({
     shadow: "md",
     radius: "lg",
     zIndex: 1400,
   });
 
-  const selectDefaults = theme.components?.Select?.defaultProps as
-    | {
-        comboboxProps?: {
-          shadow?: string;
-          radius?: string;
-          withinPortal?: boolean;
-        };
-      }
-    | undefined;
-
-  expect(selectDefaults?.comboboxProps).toMatchObject({
+  // Select-like inputs inherit Combobox defaults and add the panel styles.
+  expect(theme.components?.Combobox?.defaultProps).toMatchObject({
     withinPortal: true,
     shadow: "md",
     radius: "lg",
   });
+
+  const selectStyles = theme.components?.Select?.styles as
+    { dropdown?: { border?: string } } | undefined;
+
+  expect(selectStyles?.dropdown?.border).toContain(
+    antdColorVars.colorBorderSecondary,
+  );
+
+  // HoverCard styles under its own selector, so it needs the panel chrome too.
+  expect(theme.components?.HoverCard?.styles).toEqual(
+    theme.components?.Popover?.styles,
+  );
+});
+
+test("uses the DuBois mask behind modals and drawers", () => {
+  for (const name of ["Modal", "Drawer"] as const) {
+    const defaults = theme.components?.[name]?.defaultProps as
+      | { overlayProps?: { color?: string; backgroundOpacity?: number } }
+      | undefined;
+
+    expect(defaults?.overlayProps).toMatchObject({
+      color: antdColorVars.colorBgMask,
+      backgroundOpacity: 1,
+    });
+  }
+  expect(resolveVar(antdColorVars.colorBgMask, "light")).toBe(
+    "rgba(0, 0, 0, 0.26)",
+  );
 });
 
 test("styles line tabs and table headers like Ant", () => {
-  const tabsDefaults = theme.components?.Tabs?.defaultProps as
-    { variant?: string; radius?: number; color?: string } | undefined;
-
-  expect(tabsDefaults).toMatchObject({
+  expect(theme.components?.Tabs?.defaultProps).toMatchObject({
     variant: "default",
     radius: 0,
     color: "blue",
@@ -92,67 +148,102 @@ test("styles line tabs and table headers like Ant", () => {
     { th?: { fontWeight?: number; fontSize?: string } } | undefined;
 
   expect(tableStyles?.th?.fontWeight).toBe(600);
-  expect(tableStyles?.th?.fontSize).toBe(`${antdScalars.fontSize}px`);
-
-  const tableDefaults = theme.components?.Table?.defaultProps as
-    { highlightOnHoverColor?: string } | undefined;
-
-  expect(tableDefaults?.highlightOnHoverColor).toBe(antdScalars.colorFillHover);
-
-  const resolved = mergeMantineTheme(DEFAULT_THEME, theme);
-  const variables = cssVariablesResolver(resolved);
+  expect(tableStyles?.th?.fontSize).toBe(antdSizeVars.fontSize);
 
   expect(variables.variables["--antd-tab-gap"]).toBe("16px");
-  expect(variables.variables["--antd-tab-color"]).toBe(
-    antdScalars.colorTextSecondary,
+  expect(resolveVar("var(--antd-tab-color)", "light")).toBe(
+    lightColors.colorTextSecondary,
   );
-  expect(variables.variables["--antd-tab-hover-color"]).toBe(
-    antdScalars.colorText,
-  );
-  expect(variables.variables["--antd-tab-ink"]).toBe(ANTD_COLOR_PRIMARY);
+  expect(resolveVar("var(--antd-tab-ink)", "light")).toBe(ANTD_COLOR_PRIMARY);
   expect(variables.variables["--antd-tab-ink-height"]).toBe("3px");
 });
 
-test("resolves light text, borders, and 32px controls", () => {
-  const resolved = mergeMantineTheme(DEFAULT_THEME, theme);
-  const variables = cssVariablesResolver(resolved);
+describe.each(["light", "dark"] as const)("%s scheme", (scheme) => {
+  const colors = scheme === "dark" ? darkColors : lightColors;
 
-  expect(variables.variables["--antd-control-height"]).toBe("32px");
-  expect(variables.variables["--antd-control-height-sm"]).toBe("24px");
-  expect(variables.variables["--antd-control-height-lg"]).toBe("40px");
-  expect(variables.light["--mantine-color-body"]).toBe("#ffffff");
-  expect(variables.light["--mantine-color-text"]).toBe("#161616");
-  expect(variables.light["--mantine-color-anchor"]).toBe(ANTD_COLOR_PRIMARY);
-  expect(variables.light["--mantine-color-default-border"]).toBe("#cbcbcb");
-  expect(variables.light["--mantine-color-error"]).toBe(ANTD_COLOR_ERROR);
-  expect(variables.light["--mantine-color-success"]).toBe(ANTD_COLOR_SUCCESS);
-  expect(variables.light["--mantine-color-blue-filled"]).toBe(
-    ANTD_COLOR_PRIMARY,
-  );
-  expect(variables.light["--mantine-color-blue-filled-hover"]).toBe(
-    antdPalettes.blue[6],
-  );
-  expect(variables.light["--mantine-color-blue-light"]).toBe(
-    antdPalettes.blue[0],
-  );
-  expect(variables.light["--mantine-color-red-filled"]).toBe(ANTD_COLOR_ERROR);
-  expect(variables.light["--mantine-color-gray-light-color"]).toBe(
-    antdScalars.colorTextSecondary,
-  );
-  expect(variables.variables["--antd-input-focus-border"]).toBe(
-    ANTD_COLOR_PRIMARY,
-  );
-  expect(variables.variables["--antd-input-focus-shadow"]).toBe(
-    "0 0 0 2px rgba(34, 114, 180, 0.2)",
-  );
-  expect(variables.variables["--antd-tab-selected-color"]).toBe(
-    antdScalars.colorText,
+  test("sets surface, text and disabled colors", () => {
+    const map = variables[scheme];
+
+    expect(map["--mantine-color-body"]).toBe(colors.colorBgContainer);
+    expect(map["--mantine-color-text"]).toBe(colors.colorText);
+    expect(map["--mantine-color-anchor"]).toBe(colors.colorLink);
+    expect(map["--mantine-color-default-border"]).toBe(colors.colorBorder);
+    expect(map["--mantine-color-error"]).toBe(colors.colorError);
+    expect(map["--mantine-color-disabled"]).toBe(
+      colors.colorBgContainerDisabled,
+    );
+    expect(map["--mantine-color-disabled-color"]).toBe(
+      colors.colorTextDisabled,
+    );
+    expect(map["--antd-color-bg-container"]).toBe(colors.colorBgContainer);
+    expect(map["--mantine-shadow-md"]).toBe(colors.boxShadowSecondary);
+  });
+
+  test("keeps body and secondary text at 4.5:1 or more", () => {
+    const body = colors.colorBgContainer;
+    for (const text of [colors.colorText, colors.colorTextSecondary]) {
+      expect(contrast(text, body, body)).toBeGreaterThan(4.5);
+    }
+    expect(contrast(colors.colorLink, body, body)).toBeGreaterThan(4.5);
+    expect(contrast(colors.colorError, body, body)).toBeGreaterThan(4.5);
+  });
+
+  test.each(Object.keys(antdPaletteRoles))(
+    "keeps %s variant labels at 4.5:1 or more",
+    (color) => {
+      const body = colors.colorBgContainer;
+      const resolve = (variant: string) => {
+        const result = resolved.variantColorResolver({
+          color,
+          theme: resolved,
+          variant,
+        });
+        return {
+          background: resolveVar(result.background, scheme),
+          color: resolveVar(result.color, scheme),
+          border: resolveVar(result.border, scheme),
+        };
+      };
+
+      const filled = resolve("filled");
+      expect(contrast(filled.color, filled.background, body)).toBeGreaterThan(
+        4.5,
+      );
+
+      const light = resolve("light");
+      expect(contrast(light.color, light.background, body)).toBeGreaterThan(
+        4.5,
+      );
+
+      const outline = resolve("outline");
+      expect(contrast(outline.color, body, body)).toBeGreaterThan(4.5);
+      expect(outline.border).toContain(outline.color);
+
+      expect(
+        contrast(
+          resolveVar(`var(--mantine-color-${color}-text)`, scheme),
+          body,
+          body,
+        ),
+      ).toBeGreaterThan(4.5);
+    },
   );
 });
 
-test("reads the page background from theme.other", () => {
-  const resolved = mergeMantineTheme(DEFAULT_THEME, theme);
-  const variables = cssVariablesResolver({
+test("resolves filled variants to palette steps", () => {
+  const primary = resolved.variantColorResolver({
+    color: "blue",
+    theme: resolved,
+    variant: "filled",
+  });
+
+  expect(resolveVar(primary.background, "light")).toBe(ANTD_COLOR_PRIMARY);
+  expect(resolveVar(primary.hover, "light")).toBe(antdPalettes.blue[6]);
+  expect(resolveVar(primary.background, "dark")).toBe(ANTD_COLOR_PRIMARY);
+});
+
+test("reads light colors from theme.other", () => {
+  const custom = cssVariablesResolver({
     ...resolved,
     other: {
       ...resolved.other,
@@ -160,32 +251,68 @@ test("reads the page background from theme.other", () => {
     },
   });
 
-  expect(variables.light["--mantine-color-body"]).toBe("#eeeeee");
+  expect(custom.light["--mantine-color-body"]).toBe("#eeeeee");
 });
 
-test("resolves Ant filled and light variant colors", () => {
-  const resolved = mergeMantineTheme(DEFAULT_THEME, theme);
-  const primary = resolved.variantColorResolver({
-    color: "blue",
-    theme: resolved,
-    variant: "filled",
-  });
-  const error = resolved.variantColorResolver({
-    color: "red",
-    theme: resolved,
-    variant: "filled",
-  });
-  const info = resolved.variantColorResolver({
-    color: "blue",
-    theme: resolved,
-    variant: "light",
+test("keeps input padding in error and success states", () => {
+  const styles = theme.components?.Input?.styles as (
+    theme: unknown,
+    props: Record<string, unknown>,
+  ) => { wrapper: Record<string, string> };
+
+  const padding = (props: Record<string, unknown>) =>
+    styles(resolved, props).wrapper["--input-padding"];
+
+  expect(padding({})).toBe("7px");
+  expect(padding({ error: true })).toBe("7px");
+  expect(padding({ success: true })).toBe("7px");
+  expect(padding({ variant: "filled" })).toBe("7px");
+  expect(padding({ variant: "unstyled" })).toBeUndefined();
+  expect(styles(resolved, { error: true }).wrapper["--input-bd"]).toBe(
+    undefined,
+  );
+});
+
+describe("density", () => {
+  test.each([
+    ["compact", "13px", "32px", "24px"],
+    ["comfortable", "14px", "36px", "28px"],
+  ] as const)(
+    "%s sets type and control sizes",
+    (density, font, control, sm) => {
+      const densityTheme = mergeMantineTheme(
+        DEFAULT_THEME,
+        createAppTheme(density),
+      );
+      const vars = cssVariablesResolver(densityTheme).variables;
+
+      expect(densityTheme.fontSizes.sm).toBe(font);
+      expect(vars["--antd-control-height"]).toBe(control);
+      expect(vars["--antd-control-height-sm"]).toBe(sm);
+    },
+  );
+
+  test("sizes segmented items from the control height", () => {
+    const vars = theme.components?.SegmentedControl?.vars as (
+      theme: unknown,
+      props: Record<string, unknown>,
+    ) => { root: Record<string, string> };
+
+    expect(vars(resolved, {}).root["--sc-padding-sm"]).toBe(
+      "calc((var(--antd-control-height) - 24px) / 2) 10px",
+    );
   });
 
-  expect(primary.background).toBe(ANTD_COLOR_PRIMARY);
-  expect(primary.hover).toBe(antdPalettes.blue[6]);
-  expect(error.background).toBe(ANTD_COLOR_ERROR);
-  expect(error.hover).toBe(antdPalettes.red[6]);
-  expect(info.background).toBe(antdPalettes.blue[0]);
-  expect(info.hover).toBe(antdPalettes.blue[1]);
-  expect(info.color).toBe(ANTD_COLOR_PRIMARY);
+  test("keeps component overrides on size variables", () => {
+    const comfortable = mergeMantineTheme(
+      DEFAULT_THEME,
+      createAppTheme("comfortable"),
+    );
+
+    expect(comfortable.components.Table?.styles).toEqual(
+      resolved.components.Table?.styles,
+    );
+    expect(comfortable.other.density).toBe("comfortable");
+    expect(resolved.other.density).toBe("compact");
+  });
 });

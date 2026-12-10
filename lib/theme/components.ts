@@ -25,13 +25,14 @@ import {
 
 import {
   ANTD_PRIMARY_SHADE,
+  antdColorVars,
   antdComponentTokens,
-  antdScalars,
+  antdSizeVars,
   isAntdPaletteName,
   paletteActiveColor,
 } from "./antd-tokens";
 import { displayComponents } from "./display-components";
-import { elevatedDropdownPanelStyles, selectComboboxProps } from "./dropdown";
+import { elevatedDropdownPanelStyles } from "./dropdown";
 import { formComponents } from "./form-components";
 import { navigationComponents } from "./navigation-components";
 import {
@@ -48,9 +49,9 @@ const extendedControlSize = {
 } as const;
 
 const controlSizeVariables = (prefix: string) => ({
-  [`--${prefix}-xs`]: `${antdScalars.controlHeightSM}px`,
-  [`--${prefix}-sm`]: `${antdScalars.controlHeight}px`,
-  [`--${prefix}-md`]: `${antdScalars.controlHeightLG}px`,
+  [`--${prefix}-xs`]: antdSizeVars.controlHeightSM,
+  [`--${prefix}-sm`]: antdSizeVars.controlHeight,
+  [`--${prefix}-md`]: antdSizeVars.controlHeightLG,
   [`--${prefix}-lg`]: extendedControlSize.lg,
   [`--${prefix}-xl`]: extendedControlSize.xl,
 });
@@ -77,16 +78,21 @@ export const themeComponents = createTheme({
         return {
           wrapper: {
             ...controlSizeVariables("input-height"),
-            ...(quiet
-              ? {
-                  "--input-bd": antdScalars.colorBorder,
-                  "--input-bd-focus":
-                    antdComponentTokens.Input.activeBorderColor,
+            // Padding is the same in every state so text does not shift on error.
+            ...(variant === "unstyled"
+              ? {}
+              : {
                   "--input-padding": `${
                     props.size === "xs"
                       ? antdComponentTokens.Input.paddingInlineSM
                       : antdComponentTokens.Input.paddingInline
                   }px`,
+                }),
+            ...(quiet
+              ? {
+                  "--input-bd": antdColorVars.colorBorder,
+                  "--input-bd-focus":
+                    antdComponentTokens.Input.activeBorderColor,
                 }
               : {}),
           },
@@ -142,7 +148,7 @@ export const themeComponents = createTheme({
       }),
       vars: (_theme, { color }) => ({
         root: {
-          "--sc-padding-sm": `${Segmented.itemPaddingBlock}px ${Segmented.itemPaddingInline}px`,
+          "--sc-padding-sm": `${Segmented.itemPaddingBlock} ${Segmented.itemPaddingInline}px`,
           "--sc-color": color ? undefined : Segmented.itemSelectedBg,
           "--sc-label-color": color ? undefined : Segmented.itemSelectedColor,
         },
@@ -153,8 +159,12 @@ export const themeComponents = createTheme({
         size: "sm",
         variant: "subtle",
       },
-      vars: () => ({
-        root: controlSizeVariables("ai-size-input"),
+      vars: (_theme, { size }) => ({
+        root: {
+          ...controlSizeVariables("ai-size-input"),
+          /** Default icon buttons meet the 24px minimum target. */
+          "--ai-size": size === "sm" ? antdSizeVars.controlHeightSM : undefined,
+        },
       }),
     }),
     CloseButton: CloseButton.extend({
@@ -163,17 +173,11 @@ export const themeComponents = createTheme({
     TextInput: TextInput.extend({ defaultProps: inputDefaults }),
     NumberInput: NumberInput.extend({ defaultProps: inputDefaults }),
     Select: Select.extend({
-      defaultProps: {
-        ...inputDefaults,
-        comboboxProps: selectComboboxProps,
-      },
+      defaultProps: inputDefaults,
       styles: elevatedDropdownPanelStyles,
     }),
     MultiSelect: MultiSelect.extend({
-      defaultProps: {
-        ...inputDefaults,
-        comboboxProps: selectComboboxProps,
-      },
+      defaultProps: inputDefaults,
       styles: elevatedDropdownPanelStyles,
     }),
     NativeSelect: NativeSelect.extend({ defaultProps: inputDefaults }),
@@ -220,9 +224,9 @@ export const themeComponents = createTheme({
         th: {
           backgroundColor: antdComponentTokens.Table.headerBg,
           color: antdComponentTokens.Table.headerColor,
-          fontSize: `${antdScalars.fontSize}px`,
+          fontSize: antdSizeVars.fontSize,
           fontWeight: 600,
-          lineHeight: String(antdScalars.lineHeight),
+          lineHeight: antdSizeVars.lineHeight,
         },
       },
     }),
@@ -247,8 +251,8 @@ export const themeComponents = createTheme({
       },
       styles: {
         root: {
-          backgroundColor: antdScalars.colorBgContainer,
-          borderColor: antdScalars.colorBorderSecondary,
+          backgroundColor: antdColorVars.colorBgContainer,
+          borderColor: antdColorVars.colorBorderSecondary,
         },
       },
     }),
@@ -258,7 +262,7 @@ export const themeComponents = createTheme({
       },
       vars: () => ({
         root: {
-          "--pagination-control-fz": `${antdScalars.fontSize}px`,
+          "--pagination-control-fz": antdSizeVars.fontSize,
         },
       }),
     }),

@@ -12,20 +12,31 @@ import {
   Tour,
 } from "@mantine/core";
 
-import { antdComponentTokens, antdScalars } from "./antd-tokens";
+import {
+  antdColorVars,
+  antdComponentTokens,
+  antdScalars,
+  antdSizeVars,
+} from "./antd-tokens";
 import {
   dropdownZIndex,
   elevatedDropdownPanelStyles,
   elevatedDropdownProps,
+  popoverPanelStyles,
 } from "./dropdown";
 
 const OVERLAY_Z_INDEX = {
   modal: 1300,
   menu: dropdownZIndex,
   popover: dropdownZIndex,
-  stackedModal: 1500,
   tooltip: 1600,
-  notification: 1700,
+} as const;
+
+/** DuBois overlay behind modals and drawers; the mask color carries the opacity. */
+const maskOverlayProps = {
+  color: antdColorVars.colorBgMask,
+  backgroundOpacity: 1,
+  blur: 0,
 } as const;
 
 /** Ant elevated panels use `borderRadiusLG` (theme `lg`). */
@@ -36,9 +47,9 @@ export const defaultControlSize = "sm" as const;
 
 const tooltipPanelStyles = {
   tooltip: {
-    fontSize: `${antdScalars.fontSize}px`,
+    fontSize: antdSizeVars.fontSize,
     padding: `${antdScalars.paddingXS - 2}px ${antdScalars.paddingXS}px`,
-    boxShadow: antdScalars.boxShadowSecondary,
+    boxShadow: "var(--mantine-shadow-md)",
   },
 } as const;
 
@@ -49,19 +60,16 @@ export const overlayComponents = {
   Modal: Modal.extend({
     defaultProps: {
       zIndex: OVERLAY_Z_INDEX.modal,
-      radius: "xl",
+      radius: elevatedRadius,
       centered: true,
       size: 520,
       padding: modalTokens.paddingInline,
-      overlayProps: {
-        backgroundOpacity: 0.45,
-        blur: 0,
-      },
+      overlayProps: maskOverlayProps,
     },
     styles: {
       content: {
         backgroundColor: modalTokens.contentBg,
-        boxShadow: antdScalars.boxShadowCard,
+        boxShadow: "var(--mantine-shadow-xl)",
       },
       header: {
         backgroundColor: modalTokens.contentBg,
@@ -84,15 +92,12 @@ export const overlayComponents = {
       radius: 0,
       offset: 0,
       padding: "lg",
-      overlayProps: {
-        backgroundOpacity: 0.45,
-        blur: 0,
-      },
+      overlayProps: maskOverlayProps,
     },
     styles: {
       header: {
-        backgroundColor: antdScalars.colorBgContainer,
-        borderBottom: `1px solid ${antdScalars.colorBorderSecondary}`,
+        backgroundColor: antdColorVars.colorBgContainer,
+        borderBottom: `1px solid ${antdColorVars.colorBorderSecondary}`,
         minHeight: "auto",
         paddingBlock: antdScalars.padding,
       },
@@ -120,17 +125,17 @@ export const overlayComponents = {
     styles: {
       ...elevatedDropdownPanelStyles,
       item: {
-        fontSize: `${antdScalars.fontSize}px`,
+        fontSize: antdSizeVars.fontSize,
         borderRadius: `${antdScalars.borderRadiusSM}px`,
-        minHeight: antdScalars.controlHeight,
-        "--menu-item-hover": antdScalars.controlItemBgHover,
+        minHeight: antdSizeVars.controlHeight,
+        "--menu-item-hover": antdColorVars.controlItemBgHover,
       },
       label: {
-        fontSize: `${antdScalars.fontSizeSM}px`,
-        color: antdScalars.colorTextDescription,
+        fontSize: antdSizeVars.fontSizeSM,
+        color: antdColorVars.colorTextDescription,
       },
       divider: {
-        borderColor: antdScalars.colorBorderSecondary,
+        borderColor: antdColorVars.colorBorderSecondary,
         marginTop: antdScalars.paddingXXS,
         marginBottom: antdScalars.paddingXXS,
       },
@@ -142,20 +147,16 @@ export const overlayComponents = {
       ...elevatedDropdownProps,
       radius: elevatedRadius,
     },
-    styles: {
-      dropdown: {
-        ...elevatedDropdownPanelStyles.dropdown,
-        padding: antdScalars.paddingSM,
-        borderRadius: antdScalars.borderRadiusLG,
-      },
-    },
+    styles: popoverPanelStyles,
   }),
+  /** HoverCard reads Popover defaults but styles under its own selector. */
   HoverCard: HoverCard.extend({
     defaultProps: {
       zIndex: OVERLAY_Z_INDEX.popover,
       ...elevatedDropdownProps,
       radius: elevatedRadius,
     },
+    styles: popoverPanelStyles,
   }),
   Dialog: Dialog.extend({
     defaultProps: {
@@ -167,15 +168,15 @@ export const overlayComponents = {
   Tour: Tour.extend({
     defaultProps: {
       zIndex: OVERLAY_Z_INDEX.tooltip,
-      overlayColor: antdScalars.colorBgMask,
+      overlayColor: antdColorVars.colorBgMask,
       tooltipShadow: elevatedShadow,
     },
     styles: {
       tooltip: {
-        backgroundColor: antdScalars.colorBgElevated,
+        backgroundColor: antdColorVars.colorBgElevated,
         borderRadius: antdScalars.borderRadiusLG,
       },
-      title: { fontSize: antdScalars.fontSizeLG, fontWeight: 600 },
+      title: { fontSize: antdSizeVars.fontSizeLG, fontWeight: 600 },
     },
   }),
   ActionBar: ActionBar.extend({
@@ -189,7 +190,7 @@ export const overlayComponents = {
       offset: 4,
       radius: "md",
       withArrow: true,
-      color: antdScalars.colorBgSpotlight,
+      color: antdColorVars.colorBgSpotlight,
       transitionProps: elevatedDropdownProps.transitionProps,
       events: { hover: true, focus: true, touch: false },
     },
@@ -203,15 +204,15 @@ export const overlayComponents = {
   AppShell: AppShell.extend({
     styles: {
       header: {
-        backgroundColor: antdScalars.colorBgContainer,
-        borderBottom: `1px solid ${antdScalars.colorBorderSecondary}`,
+        backgroundColor: antdColorVars.colorBgContainer,
+        borderBottom: `1px solid ${antdColorVars.colorBorderSecondary}`,
       },
       navbar: {
-        backgroundColor: antdScalars.colorBgContainer,
-        borderRight: `1px solid ${antdScalars.colorBorderSecondary}`,
+        backgroundColor: antdColorVars.colorBgContainer,
+        borderRight: `1px solid ${antdColorVars.colorBorderSecondary}`,
       },
       main: {
-        backgroundColor: antdScalars.colorBgContainer,
+        backgroundColor: antdColorVars.colorBgContainer,
       },
     },
   }),

@@ -30,7 +30,7 @@ body {
   }
 
   &:is(:disabled, [data-disabled]):not([data-loading]) {
-    border-color: var(--antd-color-border);
+    border-color: var(--mantine-color-disabled-border);
   }
 }
 
@@ -149,6 +149,16 @@ body {
   }
 }
 
+/* Keep the 4px track but give pointer users a 24px target. */
+:is(.mantine-Slider-root, .mantine-RangeSlider-root):not(
+  [data-orientation="vertical"]
+),
+:is(.mantine-Slider-trackContainer, .mantine-RangeSlider-trackContainer):not(
+  [data-orientation="vertical"]
+) {
+  height: var(--antd-control-height-sm);
+}
+
 .mantine-Tree-label {
   min-height: var(--antd-control-height-sm);
   border-radius: var(--mantine-radius-sm);
@@ -260,4 +270,12 @@ body {
   .mantine-Button-root {
     transition: none;
   }
+}
+
+/* Personal setting: reduce motion regardless of the system setting. */
+:root[data-motion="reduce"] :is(*, ::before, ::after) {
+  transition-duration: 0s !important;
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
 }

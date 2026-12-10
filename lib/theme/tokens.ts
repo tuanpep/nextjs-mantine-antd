@@ -1,6 +1,13 @@
-import { createTheme } from "@mantine/core";
+import { createTheme, type MantineThemeOverride } from "@mantine/core";
 
-import { ANTD_PRIMARY_SHADE, antdPalettes, antdScalars } from "./antd-tokens";
+import {
+  ANTD_PRIMARY_SHADE,
+  antdPalettes,
+  antdScalars,
+  darkColors,
+  densitySizes,
+  type Density,
+} from "./antd-tokens";
 import { antdVariantColorResolver } from "./variant-colors";
 
 /** DuBois system stack. Weights in product chrome stay 400 and 600. */
@@ -9,9 +16,49 @@ const adminFontStack = `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "
 const { borderRadius, borderRadiusSM, borderRadiusLG, borderRadiusXS } =
   antdScalars;
 
+/** Mantine font sizes and line heights for a density. */
+function densityTypeScale(density: Density) {
+  const size = densitySizes[density];
+  return {
+    fontSizes: {
+      xs: `${size.fontSizeSM}px`,
+      sm: `${size.fontSize}px`,
+      md: `${size.fontSizeLG}px`,
+      lg: `${size.fontSizeXL}px`,
+      xl: `${size.fontSizeHeading3}px`,
+    },
+    lineHeights: {
+      xs: String(size.lineHeightSM / size.fontSizeSM),
+      sm: String(size.lineHeightBase / size.fontSize),
+      md: String(size.lineHeightLG / size.fontSizeLG),
+      lg: String(size.lineHeightXL / size.fontSizeXL),
+      xl: String(size.lineHeightHeading3 / size.fontSizeHeading3),
+    },
+  };
+}
+
 /**
- * Compact palettes, type and spacing from `antd-tokens.ts`.
- * Control heights are mapped to Mantine's component-local variables in `antd.css`.
+ * Theme values that change with density. `theme.other.antd` carries the
+ * density's control heights to `cssVariablesResolver`.
+ */
+export function densityTheme(density: Density): MantineThemeOverride {
+  const size = densitySizes[density];
+  return {
+    ...densityTypeScale(density),
+    other: {
+      density,
+      antd: {
+        ...antdScalars,
+        ...size,
+        lineHeight: size.lineHeightBase / size.fontSize,
+      },
+    },
+  };
+}
+
+/**
+ * Palettes, type and spacing from `antd-tokens.ts` (compact density).
+ * Control heights are mapped to Mantine's component-local variables in `components.ts`.
  */
 export const themeTokens = createTheme({
   primaryColor: "blue",
@@ -25,21 +72,7 @@ export const themeTokens = createTheme({
   fontFamily: adminFontStack,
   fontFamilyMonospace:
     '"SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace',
-  fontSizes: {
-    xs: `${antdScalars.fontSizeSM}px`,
-    sm: `${antdScalars.fontSize}px`,
-    md: `${antdScalars.fontSizeLG}px`,
-    lg: `${antdScalars.fontSizeXL}px`,
-    xl: `${antdScalars.fontSizeHeading3}px`,
-  },
-  /** Line boxes (DuBois): 16, 20, 20, 24 and 28px. */
-  lineHeights: {
-    xs: String(16 / antdScalars.fontSizeSM),
-    sm: String(antdScalars.lineHeight),
-    md: String(20 / antdScalars.fontSizeLG),
-    lg: String(24 / antdScalars.fontSizeXL),
-    xl: String(28 / antdScalars.fontSizeHeading3),
-  },
+  ...densityTypeScale("compact"),
   radius: {
     xs: `${borderRadiusXS}px`,
     sm: `${borderRadiusSM}px`,
@@ -62,6 +95,19 @@ export const themeTokens = createTheme({
     },
   },
   colors: {
+    /** DuBois dark greys, used by Mantine internals in the dark scheme. */
+    dark: [
+      "#e8ecf0",
+      "#c0cdd8",
+      "#92a4b3",
+      "#5f7281",
+      "#445461",
+      "#37444f",
+      "#283035",
+      "#1f272d",
+      "#11171c",
+      "#0b0f12",
+    ],
     blue: [...antdPalettes.blue],
     cyan: [...antdPalettes.cyan],
     grape: [...antdPalettes.grape],
@@ -84,7 +130,9 @@ export const themeTokens = createTheme({
     xl: antdScalars.boxShadowCard,
   },
   other: {
+    density: "compact",
     antd: antdScalars,
+    antdDark: darkColors,
   },
   /** DuBois 4px grid: 4, 8, 12, 16 and 24px. */
   spacing: {

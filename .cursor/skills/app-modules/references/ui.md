@@ -2,7 +2,7 @@
 
 [placement](placement.md) · theme `lib/theme/`, `antd.css`.
 
-Mantine first; overrides in `lib/theme/`. Feature screens in `modules/<feature>/components/`; shared chrome in `modules/ui/` with **plain props only**.
+Mantine first; overrides in `lib/theme/`. Overrides read colors from `antdColorVars` and sizes from `antdSizeVars` (CSS variables), never fixed hex or px, so dark mode and comfortable density apply everywhere. Feature screens in `modules/<feature>/components/`; shared chrome in `modules/ui/` with **plain props only**.
 
 `"use client"` on screen file when it handles input/portal/forms. Extend `modules/ui` when **two** features share a control. No `@gitlab/ui` unless asked.
 

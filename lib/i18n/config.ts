@@ -4,6 +4,12 @@ export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "vi";
 
+/** Each language in its own name. */
+export const localeLabels: Record<Locale, string> = {
+  vi: "Tiếng Việt",
+  en: "English",
+};
+
 export const localeCookie = "DX_LOCALE";
 
 export function isLocale(value: unknown): value is Locale {

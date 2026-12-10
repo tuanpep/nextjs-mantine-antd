@@ -442,7 +442,7 @@ export function Playground() {
                           bg={
                             user
                               ? "var(--mantine-color-blue-light)"
-                              : "var(--mantine-color-gray-0)"
+                              : "var(--antd-color-bg-layout)"
                           }
                         >
                           <Text size="xs" c="dimmed" mb={2}>
