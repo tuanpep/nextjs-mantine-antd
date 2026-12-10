@@ -30,7 +30,13 @@ http://localhost:3000
 
 ## Theming
 
-Mantine renders the UI. The light theme maps [Ant Design design tokens](https://ant.design/docs/react/customize-theme/) to [Mantine's theme and Styles API](https://mantine.dev/styles/styles-api/) without installing `antd`. Token values follow the classic light theme of Databricks’ DuBois design system (`@databricks/design-system`): primary blue `#2272B4` (hover `#0E538B`), neutral text and borders (`#161616`, `#6F6F6F`, `#CBCBCB`, `#EBEBEB`), a system font stack, 13px body text, 32px controls (24px small, 40px large), 32px navigation rows, a 4px radius and a 4px spacing grid (4–24px). Status colors are DuBois green `#277C43`, warning `#DE7921` and danger `#C82D4C`. Default buttons and inputs turn blue on hover, as in DuBois. All of these come from `lib/theme/antd-tokens.ts`.
+Mantine renders the UI with [Ant Design token names](https://ant.design/docs/react/customize-theme/) mapped to [Mantine's theme and Styles API](https://mantine.dev/styles/styles-api/), without installing `antd`. The values are this project's own:
+
+- **Color:** every ramp comes from a seed in `lib/theme/palette.ts` (brand `#3E57D0`), generated with `@ant-design/colors`. Neutrals are tinted with the brand hue. Filled, text and dark-mode text shades are chosen by contrast, so changing a seed keeps labels at 4.5:1 or more.
+- **Schemes and density:** light and dark color sets, and compact (13px text, 32px controls) or comfortable (14px, 36px) sizes, all exposed as CSS variables (`antdColorVars`, `antdSizeVars`).
+- **Shape and spacing:** system font stack, 4px radius and a 4px spacing grid.
+
+Third-party sources are listed in `THIRD_PARTY_NOTICES.md`.
 
 Bare `Button` uses the outlined Ant-style default; set `variant="filled"` for a primary action.
 

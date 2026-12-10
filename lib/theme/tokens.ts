@@ -1,4 +1,8 @@
-import { createTheme, type MantineThemeOverride } from "@mantine/core";
+import {
+  createTheme,
+  type MantineColorsTuple,
+  type MantineThemeOverride,
+} from "@mantine/core";
 
 import {
   ANTD_PRIMARY_SHADE,
@@ -8,9 +12,14 @@ import {
   densitySizes,
   type Density,
 } from "./antd-tokens";
+import { neutralDark } from "./palette";
+
+/** Generated ramps always have 10 steps. */
+const tuple = (ramp: readonly string[]) =>
+  [...ramp] as unknown as MantineColorsTuple;
 import { antdVariantColorResolver } from "./variant-colors";
 
-/** DuBois system stack. Weights in product chrome stay 400 and 600. */
+/** System font stack. Weights in product chrome stay 400 and 600. */
 const adminFontStack = `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif`;
 
 const { borderRadius, borderRadiusSM, borderRadiusLG, borderRadiusXS } =
@@ -95,32 +104,21 @@ export const themeTokens = createTheme({
     },
   },
   colors: {
-    /** DuBois dark greys, used by Mantine internals in the dark scheme. */
-    dark: [
-      "#e8ecf0",
-      "#c0cdd8",
-      "#92a4b3",
-      "#5f7281",
-      "#445461",
-      "#37444f",
-      "#283035",
-      "#1f272d",
-      "#11171c",
-      "#0b0f12",
-    ],
-    blue: [...antdPalettes.blue],
-    cyan: [...antdPalettes.cyan],
-    grape: [...antdPalettes.grape],
-    gray: [...antdPalettes.gray],
-    green: [...antdPalettes.green],
-    indigo: [...antdPalettes.indigo],
-    lime: [...antdPalettes.lime],
-    orange: [...antdPalettes.orange],
-    pink: [...antdPalettes.pink],
-    red: [...antdPalettes.red],
-    teal: [...antdPalettes.teal],
-    violet: [...antdPalettes.violet],
-    yellow: [...antdPalettes.yellow],
+    /** Brand-tinted dark neutrals, used by Mantine internals in the dark scheme. */
+    dark: tuple(neutralDark),
+    blue: tuple(antdPalettes.blue),
+    cyan: tuple(antdPalettes.cyan),
+    grape: tuple(antdPalettes.grape),
+    gray: tuple(antdPalettes.gray),
+    green: tuple(antdPalettes.green),
+    indigo: tuple(antdPalettes.indigo),
+    lime: tuple(antdPalettes.lime),
+    orange: tuple(antdPalettes.orange),
+    pink: tuple(antdPalettes.pink),
+    red: tuple(antdPalettes.red),
+    teal: tuple(antdPalettes.teal),
+    violet: tuple(antdPalettes.violet),
+    yellow: tuple(antdPalettes.yellow),
   },
   shadows: {
     xs: antdScalars.boxShadowTertiary,
@@ -134,7 +132,7 @@ export const themeTokens = createTheme({
     antd: antdScalars,
     antdDark: darkColors,
   },
-  /** DuBois 4px grid: 4, 8, 12, 16 and 24px. */
+  /** 4px grid: 4, 8, 12, 16 and 24px. */
   spacing: {
     xs: `${antdScalars.paddingXXS}px`,
     sm: `${antdScalars.paddingXS}px`,
