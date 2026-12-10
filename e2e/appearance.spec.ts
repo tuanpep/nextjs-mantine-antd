@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import en from "../messages/en.json";
+import { darkColors, rgb } from "./colors";
 
 const t = en.PersonalSettings.appearance;
 
@@ -30,7 +31,7 @@ test("dark mode is kept after a reload", async ({ page }) => {
   await expect(html).toHaveAttribute("data-mantine-color-scheme", "dark");
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(17, 23, 28)",
+    rgb(darkColors.colorBgContainer),
   );
 
   await page.reload();

@@ -83,8 +83,8 @@ test("uses compact AI-console tokens", () => {
   expect(resolved.autoContrast).toBe(true);
   expect(resolved.fontFamily).toContain("-apple-system");
   expect(resolved.colors.blue[ANTD_PRIMARY_SHADE]).toBe(ANTD_COLOR_PRIMARY);
-  expect(resolved.colors.green[ANTD_PRIMARY_SHADE]).toBe(ANTD_COLOR_SUCCESS);
-  expect(resolved.colors.red[ANTD_PRIMARY_SHADE]).toBe(ANTD_COLOR_ERROR);
+  expect(resolved.colors.green).toContain(ANTD_COLOR_SUCCESS);
+  expect(resolved.colors.red).toContain(ANTD_COLOR_ERROR);
   expect(resolved.colors.dark[8]).toBe(darkColors.colorBgContainer);
   expect(resolved.fontSizes.sm).toBe("13px");
   expect(resolved.fontSizes.lg).toBe(`${antdScalars.fontSizeXL}px`);
@@ -121,7 +121,7 @@ test("maps popup chrome to Ant elevation", () => {
   );
 });
 
-test("uses the DuBois mask behind modals and drawers", () => {
+test("uses the mask color behind modals and drawers", () => {
   for (const name of ["Modal", "Drawer"] as const) {
     const defaults = theme.components?.[name]?.defaultProps as
       | { overlayProps?: { color?: string; backgroundOpacity?: number } }
@@ -133,7 +133,7 @@ test("uses the DuBois mask behind modals and drawers", () => {
     });
   }
   expect(resolveVar(antdColorVars.colorBgMask, "light")).toBe(
-    "rgba(0, 0, 0, 0.26)",
+    lightColors.colorBgMask,
   );
 });
 
@@ -228,6 +228,23 @@ describe.each(["light", "dark"] as const)("%s scheme", (scheme) => {
       ).toBeGreaterThan(4.5);
     },
   );
+});
+
+test("links follow the scheme's anchor color", () => {
+  const defaults = theme.components?.Anchor?.defaultProps as
+    { c?: string } | undefined;
+
+  expect(defaults?.c).toBeUndefined();
+  for (const scheme of ["light", "dark"] as const) {
+    const colors = scheme === "dark" ? darkColors : lightColors;
+    expect(
+      contrast(
+        colors.colorLink,
+        colors.colorBgContainer,
+        colors.colorBgContainer,
+      ),
+    ).toBeGreaterThanOrEqual(7);
+  }
 });
 
 test("resolves filled variants to palette steps", () => {

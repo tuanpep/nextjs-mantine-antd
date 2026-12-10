@@ -1,156 +1,166 @@
 /**
- * AI-console tokens modelled on Databricks DuBois (`@databricks/design-system`
- * `dubois-colors.less`, light and dark). Ant Design token names, DuBois values:
- * blue `#2272B4` primary, neutral greys, 4px radius, a 4px spacing grid, and
- * compact (13px text, 32px controls) or comfortable density.
- * DuBois ramps have 8 steps (100–800); two darker steps are appended so
- * Mantine gets 10, with the seed at index 5.
+ * Design tokens for the AI console. Ant Design token names (MIT) on Mantine,
+ * with this project's own values: colors generated in `palette.ts` from the
+ * brand seed, a 4px radius, a 4px spacing grid, and compact (13px text, 32px
+ * controls) or comfortable density.
  */
-
-/** DuBois `blue600`: primary action, link and focus. */
-export const ANTD_COLOR_PRIMARY = "#2272b4";
-
-/** DuBois `green600` (`textValidationSuccess`). */
-export const ANTD_COLOR_SUCCESS = "#277c43";
-
-/** DuBois `red600` (danger primary action and `textValidationDanger`). */
-export const ANTD_COLOR_ERROR = "#c82d4c";
-
-/** DuBois `yellow500`. Warning text uses `yellow600`. */
-export const ANTD_COLOR_WARNING = "#de7921";
+import {
+  BRAND_SEED,
+  composite,
+  DARK_SURFACE,
+  generatedPalettes,
+  neutralDark,
+  neutralLight,
+  paletteRoles,
+  withAlpha,
+  type PaletteName,
+} from "./palette";
 
 /** Palette index of each seed color. */
 export const ANTD_PRIMARY_SHADE = 5;
 
-const normalizeShadow = (value: string) =>
-  value.replace(/\s+/g, " ").replace(/,\s+/g, ", ").trim();
+export const antdPalettes = generatedPalettes;
+export type AntdPaletteName = PaletteName;
 
-/** DuBois `textSecondary` / `textPlaceholder`. */
-const textSecondary = "#6f6f6f";
+/**
+ * Filled, light-text and dark-text indexes per palette, picked by contrast
+ * (see `paletteRoles`). Hover is one step darker than filled; active is two.
+ */
+export const antdPaletteRoles = Object.fromEntries(
+  Object.entries(antdPalettes).map(([name, palette]) => [
+    name,
+    paletteRoles(palette),
+  ]),
+) as Record<AntdPaletteName, ReturnType<typeof paletteRoles>>;
+
+const shade = (name: AntdPaletteName, index: number) =>
+  antdPalettes[name][index] ?? BRAND_SEED;
+const role = (
+  name: AntdPaletteName,
+  key: "filled" | "text" | "darkText" | "darkTintText",
+) => shade(name, antdPaletteRoles[name][key]);
+
+export const ANTD_COLOR_PRIMARY = BRAND_SEED;
+/** Success, error and warning text on the light surface. */
+export const ANTD_COLOR_SUCCESS = role("green", "text");
+export const ANTD_COLOR_ERROR = role("red", "text");
+export const ANTD_COLOR_WARNING = role("orange", "text");
+
+const n = (index: number) => neutralLight[index] ?? "#000000";
+const d = (index: number) => neutralDark[index] ?? "#000000";
 
 /**
  * Colors that change with the color scheme. Components read them through
  * `antdColorVars` (CSS variables) so light and dark share one set of overrides.
  */
 export const lightColors = {
-  colorPrimary: ANTD_COLOR_PRIMARY,
-  colorLink: ANTD_COLOR_PRIMARY,
-  /** Primary text on hover and press, such as default buttons (`blue700/800`). */
-  colorPrimaryTextHover: "#0e538b",
-  colorPrimaryTextActive: "#04355d",
-  /** DuBois `textPrimary`. */
-  colorText: "#161616",
-  colorTextSecondary: textSecondary,
-  colorTextTertiary: textSecondary,
-  colorTextDescription: textSecondary,
-  colorTextPlaceholder: textSecondary,
-  /** Disabled controls: recessed fill, lighter border and text (`neutral100/200/400`). */
-  colorBgContainerDisabled: "#ebebeb",
-  colorBorderDisabled: "#d8d8d8",
-  colorTextDisabled: "#a2a2a2",
-  /** DuBois default action border (`neutral300`). */
-  colorBorder: "#cbcbcb",
-  /** DuBois `border` / `borderDecorative` (`neutral100`). */
-  colorBorderSecondary: "#ebebeb",
-  /** Hovered control border: DuBois default action border hover (`blue600`). */
-  colorBorderHover: ANTD_COLOR_PRIMARY,
-  /** Pressed control border (`blue800`). */
-  colorBorderActive: "#04355d",
-  /** DuBois `borderAccessible`: unchecked checkboxes and radios. */
-  colorStrokeAccessible: textSecondary,
-  /** Row and nav hover: DuBois table row hover rgba(82,82,82,0.04) on white. */
-  colorFillHover: "#f8f8f8",
-  /** Selected nav item fill (`neutral100`). */
-  colorFillSelected: "#ebebeb",
-  /** DuBois `backgroundSecondary` (`neutral050`). */
-  colorBgLayout: "#f7f7f7",
-  /** Recessed control fill, such as the segmented track (`neutral100`). */
-  colorBgInset: "#ebebeb",
+  colorPrimary: BRAND_SEED,
+  colorLink: role("blue", "text"),
+  /** Primary text on hover and press, such as default buttons. */
+  colorPrimaryTextHover: shade("blue", 6),
+  colorPrimaryTextActive: shade("blue", 7),
+  colorText: n(9),
+  colorTextSecondary: n(6),
+  colorTextTertiary: n(6),
+  colorTextDescription: n(6),
+  colorTextPlaceholder: n(6),
+  /** Disabled controls: recessed fill, lighter border and text. */
+  colorBgContainerDisabled: n(1),
+  colorBorderDisabled: n(2),
+  colorTextDisabled: n(4),
+  /** Control border. */
+  colorBorder: n(3),
+  /** Dividers, card and table borders. */
+  colorBorderSecondary: n(1),
+  colorBorderHover: BRAND_SEED,
+  colorBorderActive: shade("blue", 7),
+  /** Unchecked checkboxes and radios: 3:1 against the surface. */
+  colorStrokeAccessible: n(6),
+  /** Row and nav hover. */
+  colorFillHover: n(0),
+  /** Selected nav item fill. */
+  colorFillSelected: n(1),
+  colorBgLayout: n(0),
+  /** Recessed control fill, such as the segmented track. */
+  colorBgInset: n(1),
   /** Page, header, sidebar, and cards. One surface so the shell stays consistent. */
   colorBgContainer: "#ffffff",
   /** Elevated floaters (dropdown, menu, modal). */
   colorBgElevated: "#ffffff",
-  colorFillSecondary: "rgba(82, 82, 82, 0.08)",
+  colorFillSecondary: withAlpha(n(7), 0.08),
   /** Collapse (accordion) header fill. Table headers stay on `colorBgContainer`. */
-  colorFillAlter: "rgba(82, 82, 82, 0.04)",
-  /** DuBois `overlay` behind modals, drawers and tours. */
-  colorBgMask: "rgba(0, 0, 0, 0.26)",
-  /** DuBois tooltip surface. */
-  colorBgSpotlight: "#161616",
+  colorFillAlter: withAlpha(n(7), 0.04),
+  /** Backdrop behind modals, drawers and tours. */
+  colorBgMask: withAlpha(n(9), 0.32),
+  /** Tooltip surface. */
+  colorBgSpotlight: n(9),
   colorSuccess: ANTD_COLOR_SUCCESS,
   colorError: ANTD_COLOR_ERROR,
   colorWarning: ANTD_COLOR_WARNING,
-  controlItemBgHover: "rgba(82, 82, 82, 0.04)",
-  /** Active option fill (`blue100`). */
-  controlItemBgActive: "#f0f8ff",
-  controlItemBgActiveHover: "#d7edfe",
-  /** Focus ring around the `blue600` border. */
-  controlOutline: "rgba(34, 114, 180, 0.2)",
-  /** DuBois `elevation-selected`. */
-  boxShadowTertiary: normalizeShadow(
-    "0 1px 2px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06)",
-  ),
-  /** DuBois `elevation-med`: dropdowns, menus and popovers. */
-  boxShadowSecondary: normalizeShadow(
-    "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)",
-  ),
-  /** DuBois `elevation-high`: dialogs and drawers. */
-  boxShadowCard: normalizeShadow(
-    "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)",
-  ),
+  controlItemBgHover: withAlpha(n(7), 0.05),
+  /** Selected option fill. */
+  controlItemBgActive: shade("blue", 0),
+  controlItemBgActiveHover: shade("blue", 1),
+  /** Focus ring around the primary border. */
+  controlOutline: withAlpha(BRAND_SEED, 0.22),
+  boxShadowTertiary:
+    "0 1px 2px rgba(17, 19, 26, 0.08), 0 1px 3px rgba(17, 19, 26, 0.06)",
+  /** Dropdowns, menus and popovers. */
+  boxShadowSecondary:
+    "0 6px 16px -4px rgba(17, 19, 26, 0.12), 0 2px 6px -2px rgba(17, 19, 26, 0.08)",
+  /** Dialogs and drawers. */
+  boxShadowCard:
+    "0 16px 32px -8px rgba(17, 19, 26, 0.16), 0 4px 10px -4px rgba(17, 19, 26, 0.08)",
 };
 
 export type SchemeColors = Record<keyof typeof lightColors, string>;
 export type SchemeColorKey = keyof SchemeColors;
 
 /**
- * DuBois dark theme: grey800 surfaces, grey100 text and lighter blue for
- * links and focus. Filled actions keep the light-scheme blue.
+ * Dark scheme: brand-tinted dark neutrals, lighter brand steps for links and
+ * focus. Filled actions keep the light-scheme fills.
  */
 export const darkColors: SchemeColors = {
-  colorPrimary: ANTD_COLOR_PRIMARY,
-  colorLink: "#8acaff",
-  colorPrimaryTextHover: "#8acaff",
-  colorPrimaryTextActive: "#bae1fc",
-  colorText: "#e8ecf0",
-  colorTextSecondary: "#92a4b3",
-  colorTextTertiary: "#92a4b3",
-  colorTextDescription: "#92a4b3",
-  colorTextPlaceholder: "#92a4b3",
-  colorBgContainerDisabled: "#1f272d",
-  colorBorderDisabled: "#283035",
-  colorTextDisabled: "#5f7281",
-  colorBorder: "#445461",
-  colorBorderSecondary: "#283035",
-  colorBorderHover: "#4299e0",
-  colorBorderActive: "#8acaff",
-  colorStrokeAccessible: "#92a4b3",
-  colorFillHover: "#182026",
-  colorFillSelected: "#283035",
-  colorBgLayout: "#1f272d",
-  colorBgInset: "#283035",
-  colorBgContainer: "#11171c",
-  colorBgElevated: "#1f272d",
-  colorFillSecondary: "rgba(255, 255, 255, 0.08)",
-  colorFillAlter: "rgba(255, 255, 255, 0.04)",
-  colorBgMask: "rgba(0, 0, 0, 0.6)",
-  colorBgSpotlight: "#37444f",
-  colorSuccess: "#3ba65e",
-  colorError: "#e65b77",
-  colorWarning: "#f2be88",
-  controlItemBgHover: "rgba(255, 255, 255, 0.04)",
-  controlItemBgActive: "rgba(66, 153, 224, 0.16)",
-  controlItemBgActiveHover: "rgba(66, 153, 224, 0.24)",
-  controlOutline: "rgba(66, 153, 224, 0.4)",
-  boxShadowTertiary: normalizeShadow(
+  colorPrimary: BRAND_SEED,
+  colorLink: role("blue", "darkText"),
+  colorPrimaryTextHover: shade("blue", 3),
+  colorPrimaryTextActive: shade("blue", 2),
+  colorText: d(0),
+  colorTextSecondary: d(2),
+  colorTextTertiary: d(2),
+  colorTextDescription: d(2),
+  colorTextPlaceholder: d(2),
+  colorBgContainerDisabled: d(7),
+  colorBorderDisabled: d(6),
+  colorTextDisabled: d(3),
+  colorBorder: d(5),
+  colorBorderSecondary: d(6),
+  colorBorderHover: shade("blue", 4),
+  colorBorderActive: shade("blue", 3),
+  colorStrokeAccessible: d(2),
+  colorFillHover: composite(withAlpha(d(0), 0.04), DARK_SURFACE),
+  colorFillSelected: d(6),
+  colorBgLayout: d(7),
+  colorBgInset: d(6),
+  colorBgContainer: DARK_SURFACE,
+  colorBgElevated: d(7),
+  colorFillSecondary: withAlpha(d(0), 0.08),
+  colorFillAlter: withAlpha(d(0), 0.04),
+  colorBgMask: withAlpha(d(9), 0.64),
+  colorBgSpotlight: d(5),
+  colorSuccess: role("green", "darkText"),
+  colorError: role("red", "darkText"),
+  colorWarning: role("orange", "darkText"),
+  controlItemBgHover: withAlpha(d(0), 0.05),
+  controlItemBgActive: withAlpha(shade("blue", 4), 0.18),
+  controlItemBgActiveHover: withAlpha(shade("blue", 4), 0.26),
+  controlOutline: withAlpha(shade("blue", 4), 0.4),
+  boxShadowTertiary:
     "0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3)",
-  ),
-  boxShadowSecondary: normalizeShadow(
-    "0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.4)",
-  ),
-  boxShadowCard: normalizeShadow(
-    "0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4)",
-  ),
+  boxShadowSecondary:
+    "0 6px 16px -4px rgba(0, 0, 0, 0.5), 0 2px 6px -2px rgba(0, 0, 0, 0.4)",
+  boxShadowCard:
+    "0 16px 32px -8px rgba(0, 0, 0, 0.55), 0 4px 10px -4px rgba(0, 0, 0, 0.4)",
 };
 
 const kebab = (key: string) =>
@@ -171,19 +181,17 @@ export const densities = ["compact", "comfortable"] as const;
 export type Density = (typeof densities)[number];
 
 /**
- * Type scale and control heights per density. Compact is the DuBois default
+ * Type scale and control heights per density. Compact is the default
  * (13px text, 32px controls); comfortable is one step larger.
  */
 export const densitySizes = {
   compact: {
-    /** DuBois `font-size-base`. */
     fontSize: 13,
     fontSizeSM: 12,
-    /** DuBois `font-size-md`. */
     fontSizeLG: 14,
-    /** Ant `fontSizeXL`: section titles (DuBois `font-size-xl`). */
+    /** Ant `fontSizeXL`: section titles. */
     fontSizeXL: 16,
-    /** Ant `fontSizeHeading3`: page titles (DuBois `font-size-2xl`). */
+    /** Ant `fontSizeHeading3`: page titles. */
     fontSizeHeading3: 20,
     /** Line boxes: 16, 20, 20, 24 and 28px. */
     lineHeightSM: 16,
@@ -249,230 +257,27 @@ export const antdSizeVars = {
   lineHeight: "var(--mantine-line-height-sm)",
 } as const;
 
-export const antdPalettes = {
-  /** DuBois blue100–800. Hover `blue700`, pressed `blue800`. */
-  blue: [
-    "#f0f8ff",
-    "#d7edfe",
-    "#bae1fc",
-    "#8acaff",
-    "#4299e0",
-    ANTD_COLOR_PRIMARY,
-    "#0e538b",
-    "#04355d",
-    "#03253f",
-    "#021a2d",
-  ],
-  /** DuBois green100–800. */
-  green: [
-    "#f3fcf6",
-    "#d4f7df",
-    "#b1ecc5",
-    "#8ddda8",
-    "#3ba65e",
-    ANTD_COLOR_SUCCESS,
-    "#115026",
-    "#093919",
-    "#062a12",
-    "#041c0c",
-  ],
-  /** DuBois red100–800. Danger hover `red700`, pressed `red800`. */
-  red: [
-    "#fff5f7",
-    "#fde2e8",
-    "#fbd0d8",
-    "#f792a6",
-    "#e65b77",
-    ANTD_COLOR_ERROR,
-    "#9e102c",
-    "#630316",
-    "#45020f",
-    "#2e010a",
-  ],
-  /** DuBois yellow100–800 (Mantine `orange`). Warning text is `yellow600`. */
-  orange: [
-    "#fff9eb",
-    "#fceaca",
-    "#f8d4a5",
-    "#f2be88",
-    ANTD_COLOR_WARNING,
-    "#be501e",
-    "#93320b",
-    "#5f1b02",
-    "#421301",
-    "#2c0d01",
-  ],
-  cyan: [
-    "#e6fffb",
-    "#b5f5ec",
-    "#87e8de",
-    "#5cdbd3",
-    "#36cfc9",
-    "#13c2c2",
-    "#08979c",
-    "#006d75",
-    "#00474f",
-    "#002329",
-  ],
-  /** DuBois neutral050–800 for fills and borders. Text roles stay on the scalars. */
-  gray: [
-    "#f7f7f7",
-    "#ebebeb",
-    "#d8d8d8",
-    "#cbcbcb",
-    "#a2a2a2",
-    "#939393",
-    "#6f6f6f",
-    "#525252",
-    "#262626",
-    "#161616",
-  ],
-  yellow: [
-    "#feffe6",
-    "#ffffb8",
-    "#fffb8f",
-    "#fff566",
-    "#ffec3d",
-    "#fadb14",
-    "#d4b106",
-    "#ad8b00",
-    "#876800",
-    "#614700",
-  ],
-  lime: [
-    "#fcffe6",
-    "#f4ffb8",
-    "#eaff8f",
-    "#d3f261",
-    "#bae637",
-    "#a0d911",
-    "#7cb305",
-    "#5b8c00",
-    "#3f6600",
-    "#254000",
-  ],
-  /**
-   * Ant has no teal preset. Generated with `@ant-design/colors` `generate()`
-   * from `#20c997` so the seed stays at index 5.
-   */
-  teal: [
-    "#f0fff8",
-    "#cafce7",
-    "#99f0cd",
-    "#6de3b8",
-    "#45d6a6",
-    "#20c997",
-    "#12a37c",
-    "#077d62",
-    "#015746",
-    "#003028",
-  ],
-  /** Ant `geekblue` preset. */
-  indigo: [
-    "#f0f5ff",
-    "#d6e4ff",
-    "#adc6ff",
-    "#85a5ff",
-    "#597ef7",
-    "#2f54eb",
-    "#1d39c4",
-    "#10239e",
-    "#061178",
-    "#030852",
-  ],
-  /** Ant `purple` preset. */
-  grape: [
-    "#f9f0ff",
-    "#efdbff",
-    "#d3adf7",
-    "#b37feb",
-    "#9254de",
-    "#722ed1",
-    "#531dab",
-    "#391085",
-    "#22075e",
-    "#120338",
-  ],
-  /**
-   * Ant has no violet preset. Generated with `generate()` from `#7c3aed`
-   * so it stays distinct from `grape` (`purple`).
-   */
-  violet: [
-    "#f8f0ff",
-    "#f0e0ff",
-    "#d9b8ff",
-    "#bf8fff",
-    "#a064fa",
-    "#7c3aed",
-    "#5b26c7",
-    "#4016a1",
-    "#290b7a",
-    "#190754",
-  ],
-  /** Ant `magenta` preset. */
-  pink: [
-    "#fff0f6",
-    "#ffd6e7",
-    "#ffadd2",
-    "#ff85c0",
-    "#f759ab",
-    "#eb2f96",
-    "#c41d7f",
-    "#9e1068",
-    "#780650",
-    "#520339",
-  ],
-} as const;
-
-export type AntdPaletteName = keyof typeof antdPalettes;
-
-/**
- * Filled color index and on-light text index.
- * Hover is one step darker than filled. Active is two steps darker.
- * Text (light, subtle, outline) and filled labels keep 4.5:1 contrast:
- * bright ramps use a darker text step, and mid-tone ramps fill one step
- * darker so their white labels stay readable.
- */
-export const antdPaletteRoles = {
-  blue: { filled: ANTD_PRIMARY_SHADE, text: ANTD_PRIMARY_SHADE },
-  green: { filled: ANTD_PRIMARY_SHADE, text: ANTD_PRIMARY_SHADE },
-  red: { filled: ANTD_PRIMARY_SHADE, text: ANTD_PRIMARY_SHADE },
-  orange: { filled: ANTD_PRIMARY_SHADE, text: ANTD_PRIMARY_SHADE },
-  cyan: { filled: ANTD_PRIMARY_SHADE, text: 7 },
-  yellow: { filled: ANTD_PRIMARY_SHADE, text: 8 },
-  lime: { filled: ANTD_PRIMARY_SHADE, text: 8 },
-  teal: { filled: ANTD_PRIMARY_SHADE, text: 7 },
-  indigo: { filled: ANTD_PRIMARY_SHADE, text: ANTD_PRIMARY_SHADE },
-  grape: { filled: ANTD_PRIMARY_SHADE, text: ANTD_PRIMARY_SHADE },
-  violet: { filled: ANTD_PRIMARY_SHADE, text: 6 },
-  pink: { filled: 6, text: 6 },
-  gray: { filled: 6, text: 6 },
-} as const satisfies Record<AntdPaletteName, { filled: number; text: number }>;
-
 export const isAntdPaletteName = (value: string): value is AntdPaletteName =>
   value in antdPaletteRoles;
-
-/** Dark-scheme text index: light enough for 4.5:1 on dark surfaces. */
-export const antdDarkTextShade = 3;
 
 export const paletteTextColor = (
   name: AntdPaletteName,
   colors: Pick<SchemeColors, "colorTextSecondary"> = lightColors,
-) =>
-  name === "gray"
-    ? colors.colorTextSecondary
-    : antdPalettes[name][antdPaletteRoles[name].text];
+) => (name === "gray" ? colors.colorTextSecondary : role(name, "text"));
 
 export const paletteDarkTextColor = (
   name: AntdPaletteName,
   colors: Pick<SchemeColors, "colorTextSecondary"> = darkColors,
-) =>
-  name === "gray"
-    ? colors.colorTextSecondary
-    : antdPalettes[name][antdDarkTextShade];
+) => (name === "gray" ? colors.colorTextSecondary : role(name, "darkText"));
+
+/** Colored text on the dark light-variant tint, such as badge labels. */
+export const paletteDarkTintTextColor = (
+  name: AntdPaletteName,
+  colors: Pick<SchemeColors, "colorTextSecondary"> = darkColors,
+) => (name === "gray" ? colors.colorTextSecondary : role(name, "darkTintText"));
 
 export const paletteActiveColor = (name: AntdPaletteName) =>
-  antdPalettes[name][antdPaletteRoles[name].filled + 2];
+  shade(name, Math.min(antdPaletteRoles[name].filled + 2, 9));
 
 const V = antdColorVars;
 const S = antdSizeVars;
@@ -485,7 +290,7 @@ export const antdComponentTokens = {
   Button: {
     paddingInline: antdScalars.paddingSM - 1,
     paddingInlineSM: antdScalars.paddingXS - 1,
-    /** DuBois default action: surface fill, blue border and dark-blue text on hover. */
+    /** Default action: surface fill, primary border and darker primary text on hover. */
     defaultHoverBg: V.colorBgContainer,
     defaultHoverColor: V.colorPrimaryTextHover,
     defaultHoverBorderColor: V.colorBorderHover,

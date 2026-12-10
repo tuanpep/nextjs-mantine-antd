@@ -114,9 +114,9 @@ body {
   background-color: var(--mantine-color-default);
 
   &[data-active] {
-    border-color: var(--pagination-active-bg);
+    border-color: var(--antd-color-link);
     background-color: var(--mantine-color-default);
-    color: var(--pagination-active-bg);
+    color: var(--antd-color-link);
     font-weight: 600;
   }
 
