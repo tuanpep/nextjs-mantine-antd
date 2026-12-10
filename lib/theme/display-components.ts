@@ -13,14 +13,19 @@ import {
   Timeline,
 } from "@mantine/core";
 
-import { antdComponentTokens, antdScalars } from "./antd-tokens";
+import {
+  antdColorVars,
+  antdComponentTokens,
+  antdScalars,
+  antdSizeVars,
+} from "./antd-tokens";
 
 /** Ant-inspired defaults, without overriding per-instance colors or variants. */
 export const displayComponents = {
   Card: Card.extend({
     defaultProps: {
       withBorder: true,
-      radius: "xl",
+      radius: "lg",
       padding: antdScalars.paddingSM,
     },
     styles: {
@@ -33,21 +38,21 @@ export const displayComponents = {
       root: {
         padding: `${antdScalars.paddingXS}px ${antdScalars.paddingSM}px`,
       },
-      label: { fontSize: antdScalars.fontSize },
+      label: { fontSize: antdSizeVars.fontSize },
       message: {
-        fontSize: antdScalars.fontSize,
-        lineHeight: antdScalars.lineHeight,
+        fontSize: antdSizeVars.fontSize,
+        lineHeight: antdSizeVars.lineHeight,
       },
     },
   }),
   Notification: Notification.extend({
     defaultProps: { radius: "lg", withBorder: false },
     styles: {
-      root: { boxShadow: antdScalars.boxShadowSecondary },
-      title: { fontSize: antdScalars.fontSizeLG },
+      root: { boxShadow: "var(--mantine-shadow-md)" },
+      title: { fontSize: antdSizeVars.fontSizeLG },
       description: {
-        fontSize: antdScalars.fontSize,
-        lineHeight: antdScalars.lineHeight,
+        fontSize: antdSizeVars.fontSize,
+        lineHeight: antdSizeVars.lineHeight,
       },
     },
   }),
@@ -60,11 +65,11 @@ export const displayComponents = {
   Skeleton: Skeleton.extend({ defaultProps: { radius: "sm" } }),
   Loader: Loader.extend({ defaultProps: { size: "sm" } }),
   Divider: Divider.extend({
-    defaultProps: { color: antdScalars.colorBorderSecondary },
+    defaultProps: { color: antdColorVars.colorBorderSecondary },
   }),
   DataList: DataList.extend({
     styles: {
-      itemLabel: { color: antdScalars.colorTextDescription },
+      itemLabel: { color: antdColorVars.colorTextDescription },
     },
   }),
   Timeline: Timeline.extend({

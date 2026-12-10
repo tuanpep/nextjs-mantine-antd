@@ -2,11 +2,12 @@
 
 import { Anchor, Group, NativeSelect, Text } from "@mantine/core";
 import { useMounted } from "@mantine/hooks";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { useState, useTransition, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
-import { setLocale } from "@/lib/i18n/actions";
+import { localeLabels, locales } from "@/lib/i18n/config";
+import { useSetLocale } from "@/lib/i18n/use-set-locale";
 
 import classes from "./app-header.module.css";
 
@@ -22,9 +23,7 @@ export function AppHeader({
   trailing?: ReactNode;
 }) {
   const t = useTranslations("App");
-  const locale = useLocale();
-  const [pending, startTransition] = useTransition();
-  const [languageError, setLanguageError] = useState(false);
+  const { locale, pending, failed, change } = useSetLocale();
   const mounted = useMounted();
 
   return (
@@ -49,26 +48,16 @@ export function AppHeader({
             disabled={!mounted || pending}
             size="xs"
             w={110}
-            data={[
-              { value: "vi", label: "Tiếng Việt" },
-              { value: "en", label: "English" },
-            ]}
-            onChange={(event) => {
-              const nextLocale = event.currentTarget.value;
-              setLanguageError(false);
-              startTransition(async () => {
-                try {
-                  await setLocale(nextLocale);
-                } catch {
-                  setLanguageError(true);
-                }
-              });
-            }}
+            data={locales.map((value) => ({
+              value,
+              label: localeLabels[value],
+            }))}
+            onChange={(event) => change(event.currentTarget.value)}
           />
           {trailing}
         </Group>
       </Group>
-      {languageError && (
+      {failed && (
         <Text role="alert" c="red" size="sm" px="md" pb="xs">
           {t("languageError")}
         </Text>

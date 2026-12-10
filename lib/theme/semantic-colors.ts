@@ -1,20 +1,20 @@
 import type { MantineColor, MantineTheme } from "@mantine/core";
 
-import { isAntdPaletteName, paletteTextColor } from "./antd-tokens";
+import { isAntdPaletteName } from "./antd-tokens";
 
 const SHADED_PALETTE = /^([a-z]+)\.(\d+)$/;
 
 /**
- * On-surface semantic text (light background).
- * Indexes live on `antdPaletteRoles`. Gray uses `colorTextSecondary`.
+ * Readable text for a palette name, such as `c="cyan"`. Mantine maps bare
+ * palette names to the filled shade; this reads the per-scheme text variable.
  */
-export const semanticTextHex = (
+export const semanticTextColor = (
   color: MantineColor | string,
   theme?: MantineTheme,
 ): string | undefined => {
   const key = String(color);
   if (isAntdPaletteName(key)) {
-    return paletteTextColor(key, theme?.other?.antd);
+    return `var(--mantine-color-${key}-text)`;
   }
   const shaded = SHADED_PALETTE.exec(key);
   if (shaded && theme) {
@@ -35,9 +35,9 @@ export const semanticTextStyle = (
   if (typeof color !== "string") {
     return {};
   }
-  const hex = semanticTextHex(color, theme);
-  if (!hex) {
+  const value = semanticTextColor(color, theme);
+  if (!value) {
     return {};
   }
-  return { root: { color: hex } };
+  return { root: { color: value } };
 };

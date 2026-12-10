@@ -1,4 +1,4 @@
-import { antdScalars } from "./antd-tokens";
+import { antdColorVars, antdScalars } from "./antd-tokens";
 
 export const dropdownZIndex = 1400;
 
@@ -6,19 +6,26 @@ export const elevatedDropdownProps = {
   shadow: "md",
   radius: "lg",
   offset: 4,
-  transitionProps: { duration: 200 },
+  transitionProps: { duration: antdScalars.motionDurationMid * 1000 },
 } as const;
 
+/**
+ * Dropdown panel chrome. Select-like inputs render their Combobox under their
+ * own static selector, so they need these styles too; Combobox theme defaults
+ * already cover portal, shadow, radius and z-index.
+ */
 export const elevatedDropdownPanelStyles = {
   dropdown: {
-    backgroundColor: antdScalars.colorBgElevated,
-    border: `1px solid ${antdScalars.colorBorderSecondary}`,
+    backgroundColor: antdColorVars.colorBgElevated,
+    border: `1px solid ${antdColorVars.colorBorderSecondary}`,
     padding: antdScalars.paddingXXS,
   },
 } as const;
 
-export const selectComboboxProps = {
-  withinPortal: true,
-  ...elevatedDropdownProps,
-  zIndex: dropdownZIndex,
+/** Popover and HoverCard panels: same chrome with roomier padding. */
+export const popoverPanelStyles = {
+  dropdown: {
+    ...elevatedDropdownPanelStyles.dropdown,
+    padding: antdScalars.paddingSM,
+  },
 } as const;

@@ -10,7 +10,12 @@ import {
   Tree,
 } from "@mantine/core";
 
-import { antdComponentTokens, antdScalars } from "./antd-tokens";
+import {
+  antdColorVars,
+  antdComponentTokens,
+  antdScalars,
+  antdSizeVars,
+} from "./antd-tokens";
 
 const { NavLink: navTokens } = antdComponentTokens;
 
@@ -21,8 +26,8 @@ export const navigationComponents = {
       root: {
         display: "grid",
         placeItems: "center",
-        minWidth: antdScalars.controlHeight,
-        minHeight: antdScalars.controlHeight,
+        minWidth: antdSizeVars.controlHeight,
+        minHeight: antdSizeVars.controlHeight,
         borderRadius: antdScalars.borderRadius,
       },
     },
@@ -32,21 +37,21 @@ export const navigationComponents = {
     styles: (_theme, { variant }) =>
       variant === "contained"
         ? {
-            item: { borderColor: antdScalars.colorBorder },
+            item: { borderColor: antdColorVars.colorBorder },
             control: {
-              backgroundColor: antdScalars.colorFillAlter,
+              backgroundColor: antdColorVars.colorFillAlter,
               padding: `${antdScalars.paddingXS}px ${antdScalars.paddingSM}px`,
             },
-            panel: { backgroundColor: antdScalars.colorBgContainer },
+            panel: { backgroundColor: antdColorVars.colorBgContainer },
             content: { padding: antdScalars.paddingSM },
           }
         : {},
   }),
   Breadcrumbs: Breadcrumbs.extend({
     styles: {
-      root: { fontSize: antdScalars.fontSize },
+      root: { fontSize: antdSizeVars.fontSize },
       separator: {
-        color: antdScalars.colorTextTertiary,
+        color: antdColorVars.colorTextTertiary,
         marginInline: antdScalars.marginXS,
       },
     },
@@ -59,17 +64,17 @@ export const navigationComponents = {
         minHeight: navTokens.height,
         borderRadius: antdScalars.borderRadius,
         backgroundColor: active ? navTokens.selectedBg : undefined,
-        color: active ? navTokens.selectedColor : antdScalars.colorText,
+        color: active ? navTokens.selectedColor : antdColorVars.colorText,
       },
       label: {
-        fontSize: antdScalars.fontSize,
+        fontSize: antdSizeVars.fontSize,
         fontWeight: active ? 600 : 400,
         color: active ? navTokens.selectedColor : undefined,
       },
       section: {
         color: active
           ? navTokens.indicatorColor
-          : antdScalars.colorTextSecondary,
+          : antdColorVars.colorTextSecondary,
       },
     }),
   }),
@@ -81,7 +86,7 @@ export const navigationComponents = {
   Stepper: Stepper.extend({
     defaultProps: { size: "sm", iconSize: antdScalars.controlHeight },
     styles: {
-      stepDescription: { color: antdScalars.colorTextDescription },
+      stepDescription: { color: antdColorVars.colorTextDescription },
     },
   }),
   Tree: Tree.extend({
@@ -93,7 +98,7 @@ export const navigationComponents = {
   Splitter: Splitter.extend({
     defaultProps: {
       lineSize: 1,
-      handleColor: antdScalars.colorBorderSecondary,
+      handleColor: antdColorVars.colorBorderSecondary,
     },
   }),
 };

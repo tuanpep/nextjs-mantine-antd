@@ -1,13 +1,30 @@
-import { mergeThemeOverrides, type CSSVariablesResolver } from "@mantine/core";
+import {
+  mergeThemeOverrides,
+  type CSSVariablesResolver,
+  type MantineThemeOverride,
+} from "@mantine/core";
 
-import { antdComponentTokens } from "./antd-tokens";
+import {
+  antdColorVars,
+  antdComponentTokens,
+  type Density,
+} from "./antd-tokens";
 import { themeComponents } from "./components";
-import { themeTokens } from "./tokens";
-import { antdColorSchemeVariables, readAntdScalars } from "./variant-colors";
+import { densityTheme, themeTokens } from "./tokens";
+import { antdSchemeVariables, readAntdScalars } from "./variant-colors";
 
+/** Compact theme; `createAppTheme` swaps the density. */
 export const theme = mergeThemeOverrides(themeTokens, themeComponents);
 
+const themes: Record<Density, MantineThemeOverride> = {
+  compact: theme,
+  comfortable: mergeThemeOverrides(theme, densityTheme("comfortable")),
+};
+
+export const createAppTheme = (density: Density) => themes[density];
+
 const { Button, Card, Input, NavLink, Select, Tabs } = antdComponentTokens;
+const V = antdColorVars;
 
 export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
   const antd = readAntdScalars(theme);
@@ -17,13 +34,11 @@ export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
       "--antd-control-height-sm": `${antd.controlHeightSM}px`,
       "--antd-control-height": `${antd.controlHeight}px`,
       "--antd-control-height-lg": `${antd.controlHeightLG}px`,
-      "--antd-motion-duration-mid": "0.2s",
-      "--antd-motion-ease": "cubic-bezier(0.645, 0.045, 0.355, 1)",
-      "--antd-color-border": antd.colorBorder,
-      "--antd-color-border-secondary": antd.colorBorderSecondary,
-      "--antd-color-bg-text-hover": antd.colorFillSecondary,
-      "--antd-icon-color": antd.colorTextTertiary,
-      "--antd-icon-hover-bg": antd.colorFillSecondary,
+      "--antd-motion-duration-mid": `${antd.motionDurationMid}s`,
+      "--antd-motion-ease": antd.motionEaseInOut,
+      "--antd-color-bg-text-hover": V.colorFillSecondary,
+      "--antd-icon-color": V.colorTextTertiary,
+      "--antd-icon-hover-bg": V.colorFillSecondary,
       "--antd-button-hover-bg": Button.defaultHoverBg,
       "--antd-button-hover-border": Button.defaultHoverBorderColor,
       "--antd-button-active-bg-default": Button.defaultActiveBg,
@@ -34,8 +49,8 @@ export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
       "--antd-input-focus-shadow": Input.activeShadow,
       "--antd-input-focus-border": Input.activeBorderColor,
       "--antd-input-hover-border": Input.hoverBorderColor,
-      "--antd-stroke-accessible": antd.colorStrokeAccessible,
-      "--antd-nav-height": `${NavLink.height}px`,
+      "--antd-stroke-accessible": V.colorStrokeAccessible,
+      "--antd-nav-height": NavLink.height,
       "--antd-nav-hover-bg": NavLink.hoverBg,
       "--antd-nav-selected-bg": NavLink.selectedBg,
       "--antd-nav-selected-color": NavLink.selectedColor,
@@ -43,14 +58,13 @@ export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
       "--antd-nav-indicator-width": `${NavLink.indicatorWidth}px`,
       "--antd-card-hover-border": Card.hoverBorderColor,
       "--antd-card-hover-shadow": Card.hoverShadow,
-      "--antd-control-item-bg-hover": antd.controlItemBgHover,
       "--antd-option-active-bg": Select.optionActiveBg,
       "--antd-option-selected-bg": Select.optionSelectedBg,
-      "--antd-option-selected-hover-bg": antd.controlItemBgActiveHover,
+      "--antd-option-selected-hover-bg": V.controlItemBgActiveHover,
       "--antd-option-selected-color": Select.optionSelectedColor,
       "--antd-option-selected-weight": String(Select.optionSelectedFontWeight),
       "--antd-option-padding": Select.optionPadding,
-      "--antd-option-height": `${Select.optionHeight}px`,
+      "--antd-option-height": Select.optionHeight,
       "--antd-tab-color": Tabs.itemColor,
       "--antd-tab-hover-color": Tabs.itemHoverColor,
       "--antd-tab-selected-color": Tabs.itemSelectedColor,
@@ -60,21 +74,7 @@ export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
       "--antd-tab-ink-hover": Tabs.inkBarHoverColor,
       "--antd-tab-ink-height": `${Tabs.inkBarHeight}px`,
     },
-    light: {
-      "--mantine-color-body": antd.colorBgContainer,
-      "--mantine-color-text": antd.colorText,
-      "--mantine-color-dimmed": antd.colorTextTertiary,
-      "--mantine-color-anchor": antd.colorLink,
-      "--mantine-color-placeholder": antd.colorTextPlaceholder,
-      "--mantine-color-default": antd.colorBgContainer,
-      "--mantine-color-default-hover": antd.controlItemBgHover,
-      "--mantine-color-default-color": antd.colorText,
-      "--mantine-color-default-border": antd.colorBorder,
-      "--mantine-color-disabled": antd.controlItemBgHover,
-      "--mantine-color-disabled-border": antd.colorBorder,
-      "--mantine-color-disabled-color": antd.colorTextPlaceholder,
-      ...antdColorSchemeVariables(theme),
-    },
-    dark: {},
+    light: antdSchemeVariables(theme, "light"),
+    dark: antdSchemeVariables(theme, "dark"),
   };
 };

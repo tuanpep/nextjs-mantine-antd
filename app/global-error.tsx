@@ -1,6 +1,7 @@
 "use client";
 
 import "@mantine/core/styles.layer.css";
+import "@/antd.css";
 
 import { Button, MantineProvider } from "@mantine/core";
 import { useEffect } from "react";
@@ -27,7 +28,7 @@ export default function GlobalError({
         <MantineProvider
           theme={theme}
           cssVariablesResolver={cssVariablesResolver}
-          forceColorScheme="light"
+          defaultColorScheme="light"
         >
           <StatusScreen
             title="Đã xảy ra lỗi / Something went wrong"

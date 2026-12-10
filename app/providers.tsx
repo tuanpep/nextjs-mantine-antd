@@ -6,32 +6,45 @@ import NextTopLoader from "nextjs-toploader";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import type { ReactNode } from "react";
 
+import type { Density } from "@/lib/appearance/config";
 import { getQueryClient } from "@/lib/query/get-query-client";
 import { PortalProvider } from "@/modules/portal/provider";
-import { ANTD_COLOR_PRIMARY, cssVariablesResolver, theme } from "@/theme";
+import {
+  ANTD_COLOR_PRIMARY,
+  createAppTheme,
+  cssVariablesResolver,
+} from "@/theme";
 
 /** Theme and data providers shared by the app and tests. */
 export function BaseProviders({
   children,
   queryClient,
+  density = "compact",
 }: {
   children: ReactNode;
   queryClient: QueryClient;
+  density?: Density;
 }) {
   return (
     <MantineProvider
-      theme={theme}
+      theme={createAppTheme(density)}
       cssVariablesResolver={cssVariablesResolver}
-      forceColorScheme="light"
+      defaultColorScheme="light"
     >
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     </MantineProvider>
   );
 }
 
-export function AppProviders({ children }: { children: ReactNode }) {
+export function AppProviders({
+  children,
+  density,
+}: {
+  children: ReactNode;
+  density: Density;
+}) {
   return (
-    <BaseProviders queryClient={getQueryClient()}>
+    <BaseProviders queryClient={getQueryClient()} density={density}>
       <NextTopLoader
         color={ANTD_COLOR_PRIMARY}
         height={2}

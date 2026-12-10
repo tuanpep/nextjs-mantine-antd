@@ -31,6 +31,7 @@
       "settings": "Cài đặt"
     },
     "account": "Tài khoản",
+    "personalSettings": "Cài đặt cá nhân",
     "projectSettings": "Cài đặt dự án",
     "resetDemo": "Đặt lại dữ liệu demo",
     "resetTitle": "Đặt lại dữ liệu demo?",
@@ -517,6 +518,26 @@
         "key": "Nhập ít nhất 8 ký tự.",
         "type": "Chọn một loại."
       }
+    }
+  },
+  "PersonalSettings": {
+    "title": "Cài đặt cá nhân",
+    "appearance": {
+      "title": "Giao diện",
+      "colorScheme": "Chế độ màu",
+      "colorSchemes": {
+        "light": "Sáng",
+        "dark": "Tối",
+        "auto": "Theo hệ thống"
+      },
+      "density": "Mật độ",
+      "densities": {
+        "compact": "Gọn",
+        "comfortable": "Thoải mái"
+      },
+      "reduceMotion": "Giảm chuyển động",
+      "reduceMotionHint": "Khi tắt, sẽ theo cài đặt của hệ thống.",
+      "saveError": "Không lưu được cài đặt này. Hãy thử lại."
     }
   }
 }

@@ -8,7 +8,7 @@
 
 ## Present now
 
-`app/` (layout, providers, env, `(workspace)/` routes) · `lib/i18n`, `lib/query`, `lib/theme` · `modules/{models,deployments,playground,portal,projects,ui}` · `messages` (`App`, `Status`, `Console`, `Overview`, `Models`, `Deployments`, `Playground`) · `test-utils/render.tsx` · colocated `*.test.ts(x)` · `cacheComponents` + `partialPrefetching`
+`app/` (layout, providers, env, `(workspace)/` routes) · `lib/appearance` (density and motion cookies), `lib/i18n`, `lib/query`, `lib/theme` (light and dark schemes, compact and comfortable density) · `modules/{models,deployments,evaluations,personal-settings,playground,portal,projects,ui}` · `messages` (`App`, `Status`, `Console`, `Overview`, `Models`, `Deployments`, `Playground`, `Evaluations`, `Settings`, `PersonalSettings`) · `test-utils/render.tsx` · colocated `*.test.ts(x)` · `cacheComponents` + `partialPrefetching`
 
 ## Absent until needed
 

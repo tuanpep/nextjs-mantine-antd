@@ -20,12 +20,12 @@ import {
   TreeSelect,
 } from "@mantine/core";
 
-import { antdScalars } from "./antd-tokens";
-import { elevatedDropdownPanelStyles, selectComboboxProps } from "./dropdown";
+import { antdColorVars } from "./antd-tokens";
+import { elevatedDropdownPanelStyles } from "./dropdown";
 
 const controlSize = { defaultProps: { size: "sm" as const } };
 const selectDropdown = {
-  defaultProps: { size: "sm" as const, comboboxProps: selectComboboxProps },
+  defaultProps: { size: "sm" as const },
   styles: elevatedDropdownPanelStyles,
 };
 
@@ -57,7 +57,7 @@ export const formComponents = {
   Rating: Rating.extend({ defaultProps: { color: "yellow" } }),
   ColorPicker: ColorPicker.extend(controlSize),
   Fieldset: Fieldset.extend({
-    styles: { root: { borderColor: antdScalars.colorBorder } },
+    styles: { root: { borderColor: antdColorVars.colorBorder } },
   }),
   Chip: Chip.extend({ defaultProps: { size: "sm", radius: "sm" } }),
 };
