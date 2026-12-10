@@ -230,6 +230,23 @@ describe.each(["light", "dark"] as const)("%s scheme", (scheme) => {
   );
 });
 
+test("links follow the scheme's anchor color", () => {
+  const defaults = theme.components?.Anchor?.defaultProps as
+    { c?: string } | undefined;
+
+  expect(defaults?.c).toBeUndefined();
+  for (const scheme of ["light", "dark"] as const) {
+    const colors = scheme === "dark" ? darkColors : lightColors;
+    expect(
+      contrast(
+        colors.colorLink,
+        colors.colorBgContainer,
+        colors.colorBgContainer,
+      ),
+    ).toBeGreaterThanOrEqual(7);
+  }
+});
+
 test("resolves filled variants to palette steps", () => {
   const primary = resolved.variantColorResolver({
     color: "blue",

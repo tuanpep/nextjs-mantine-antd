@@ -18,8 +18,17 @@ export const WARNING_SEED = "#e07b16";
 /** Light page surface and dark page surface, used for contrast decisions. */
 export const LIGHT_SURFACE = "#ffffff";
 
-/** Minimum contrast for text and labels (WCAG AA, normal text). */
+/** Minimum contrast for labels on filled controls (WCAG AA, normal text). */
 export const MIN_TEXT_CONTRAST = 4.5;
+
+/**
+ * Target for colored text (links, status labels, badge text). The console
+ * uses 12–13px type, so aim for WCAG AAA rather than the AA minimum.
+ */
+export const TEXT_CONTRAST_TARGET = 7;
+
+/** Colored text on a dark tint (badges): AA with headroom, still saturated. */
+export const DARK_TINT_CONTRAST = 5.5;
 
 /** Mantine's default `luminanceThreshold` for `autoContrast`. */
 const LUMINANCE_THRESHOLD = 0.3;
@@ -59,15 +68,15 @@ const brandHue = new FastColor(BRAND_SEED).toHsl().h;
 /** Light-scheme neutrals: fills, borders and text. */
 export const neutralLight = neutralRamp(
   brandHue,
-  0.12,
-  [0.975, 0.945, 0.9, 0.84, 0.7, 0.58, 0.44, 0.33, 0.2, 0.11],
+  0.07,
+  [0.975, 0.945, 0.9, 0.84, 0.7, 0.58, 0.4, 0.3, 0.19, 0.1],
 );
 
 /** Dark-scheme neutrals, lightest first (Mantine's `dark` palette order). */
 export const neutralDark = neutralRamp(
   brandHue,
-  0.14,
-  [0.93, 0.8, 0.68, 0.5, 0.36, 0.28, 0.21, 0.155, 0.105, 0.075],
+  0.08,
+  [0.86, 0.76, 0.66, 0.5, 0.36, 0.28, 0.21, 0.155, 0.105, 0.075],
 );
 
 /** Dark page surface (`dark[8]`). */
@@ -120,9 +129,13 @@ const firstIndex = (
 /**
  * Shade roles chosen by contrast so any seed stays readable:
  * - `filled`: the seed (5) or darker, until its label reaches 4.5:1;
- * - `text`: on white and on the step-0 tint (light variant);
- * - `darkText`: lightest-needed step at or above 5 on the dark surface and on
- *   a 16% tint of the filled color (dark light variant).
+ * - `text`: darkest-needed step from 5 reaching `TEXT_CONTRAST_TARGET` on
+ *   white and on the step-0 tint (light variant);
+ * - `darkText`: lightest-needed step from 5 reaching the target on the dark
+ *   surface, for links and colored text. Checking the surface only keeps
+ *   these saturated instead of washing them out to pastels;
+ * - `darkTintText`: the same on a 24% tint of the filled color (the dark
+ *   light variant, such as badges), held to `DARK_TINT_CONTRAST`.
  */
 export const paletteRoles = (palette: Ramp) => {
   const filled = firstIndex(
@@ -135,8 +148,8 @@ export const paletteRoles = (palette: Ramp) => {
     palette,
     5,
     (color) =>
-      contrastRatio(color, LIGHT_SURFACE) >= MIN_TEXT_CONTRAST &&
-      contrastRatio(color, tint) >= MIN_TEXT_CONTRAST,
+      contrastRatio(color, LIGHT_SURFACE) >= TEXT_CONTRAST_TARGET &&
+      contrastRatio(color, tint) >= TEXT_CONTRAST_TARGET,
   );
   const darkTint = composite(
     withAlpha(palette[filled] ?? BRAND_SEED, 0.24),
@@ -145,10 +158,16 @@ export const paletteRoles = (palette: Ramp) => {
   const darkText = firstIndex(
     palette,
     5,
-    (color) =>
-      contrastRatio(color, DARK_SURFACE) >= MIN_TEXT_CONTRAST &&
-      contrastRatio(color, darkTint) >= MIN_TEXT_CONTRAST,
+    (color) => contrastRatio(color, DARK_SURFACE) >= TEXT_CONTRAST_TARGET,
     -1,
   );
-  return { filled, text, darkText };
+  const darkTintText = firstIndex(
+    palette,
+    5,
+    (color) =>
+      contrastRatio(color, DARK_SURFACE) >= TEXT_CONTRAST_TARGET &&
+      contrastRatio(color, darkTint) >= DARK_TINT_CONTRAST,
+    -1,
+  );
+  return { filled, text, darkText, darkTintText };
 };

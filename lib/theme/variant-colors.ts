@@ -15,6 +15,7 @@ import {
   darkColors,
   isAntdPaletteName,
   paletteDarkTextColor,
+  paletteDarkTintTextColor,
   paletteTextColor,
   type AntdPaletteName,
   type AntdScalars,
@@ -70,7 +71,8 @@ const paletteVariables = (
     variables[`--mantine-color-${name}-filled-hover`] =
       palette[role.filled + 1] ?? "";
     variables[`--mantine-color-${name}-text`] = text;
-    variables[`--mantine-color-${name}-light-color`] = text;
+    variables[`--mantine-color-${name}-light-color`] =
+      scheme === "dark" ? paletteDarkTintTextColor(name, colors) : text;
     variables[`--mantine-color-${name}-outline`] = text;
 
     if (scheme === "dark") {
